@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 3 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech9.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech7.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech7.html#tailguidech7.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguidech8.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#guidech8.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='chapterHead' id='deepsky-objects'><span class='titlemark'><span class='ptmr8t-'>8.</span></span> <a id='x12-1940008'></a><span class='ptmr8t-'>Deep-Sky Objects</span></h2><!-- l. 7 -->
+  <p class='noindent'><span class='ptmr8t-'>Since version 0.10.0
+  Stellarium uses the “json” cataloguing system of configuring
+  textures. At the same time the Simbad online catalogue was added
+  to the search feature, making the catalog somewhat redundant and
+  used now only as a first search point or if there is no Internet
+  connection.</span></p><!-- l. 13 -->
+  <p class='indent'><span class='ptmr8t-'>If the object has a name
+  (not just a catalogue number), you should add one or more records
+  to the file </span><span class='ectt-1000'>.../nebulae/default/names.dat </span><span class='ptmr8t-'>(where </span><span class='ectt-1000'>...
+  </span><span class='ptmr8t-'>is either the installation directory or
+  (preferably) the user directory). See
+  section </span><a href='#modifying-namesdat'><span class='ptmr8t-'>8.1.2</span>
+  <!-- tex4ht:ref: sec:dso:modifyingNamesDat  --></a> <span class='ptmr8t-'>Modifying </span><span class='ectt-1000'>names.dat </span><span class='ptmr8t-'>for details of
+  the file format.</span></p><!-- l. 19 -->
+  <p class='indent'><span class='ptmr8t-'>If you wish to associate
+  a texture (image) with the object, you must add a record to the
+  file </span><span class='ectt-1000'>.../nebulae/default/textures.json</span><span class='ptmr8t-'>. See section </span><a href='#modifying-texturesjson'><span class='ptmr8t-'>8.1.3</span>
+  <!-- tex4ht:ref: sec:dso:modifyingTexturesJson  --></a>
+  <span class='ptmr8t-'>for details.</span></p><!-- l. 23 -->
+  <p class='indent'><span class='ptmr8t-'>If you wish to associate
+  an outline with the object, you must add the series of lines to
+  the file </span><span class='ectt-1000'>.../nebulae/default/outlines.dat</span><span class='ptmr8t-'>. See section </span><a href='#modifying-outlinesdat'><span class='ptmr8t-'>8.1.4</span>
+  <!-- tex4ht:ref: sec:dso:modifyingOutlines  --></a> <span class='ptmr8t-'>for details.</span></p>
+  <h3 class='sectionHead' id='stellarium-dso-catalog'><span class='titlemark'><span class='ptmr8t-'>8.1</span></span> <a id='x12-1950008.1'></a><span class='ptmr8t-'>Stellarium DSO
+  Catalog</span></h3><!-- l. 31 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium’s DSO
+  Catalog contains over 94000 objects</span><span class='footnote-mark'><a href='#fn1x9' id='fn1x9-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x12-195001f1'></a>
+  <span class='ptmr8t-'>(up to </span><span class='zptmcm7t-'>15</span><span class='zptmcm7m-'>.</span><span class='zptmcm7t-'>5</span><sup><span class='zptmcm7m-x-x-74'>m</span></sup> <span class='ptmr8t-'>for
+  galaxies) and is available for end users as collection of
+  files:</span></p><!-- l. 35 -->
+  <p class='noindent'></p>
+  <table class='tabular' id='TBL-18'>
+    <colgroup id='TBL-18-1g'>
+      <col id='TBL-18-1' />
+      <col id='TBL-18-2' />
+    </colgroup>
+    <tr id='TBL-18-1-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-18-1-1' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>catalog.txt</span></td>
+      <td class='td11' id='TBL-18-1-2' style='white-space:normal; text-align:left;'>
+        <!-- l. 41 -->
+        <p class='noindent'><span class='ptmr8t-'>Stellarium DSO
+        Catalog in ASCII format for editing data</span></p>
+      </td>
+    </tr>
+    <tr id='TBL-18-2-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-18-2-1' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>catalog.dat</span></td>
+      <td class='td11' id='TBL-18-2-2' style='white-space:normal; text-align:left;'>
+        <!-- l. 41 -->
+        <p class='noindent'><span class='ptmr8t-'>Stellarium DSO
+        Catalog in zipped binary format for usage within
+        Stellarium</span><span class='footnote-mark'><a href='#fn2x9'><sup class='textsuperscript'>2</sup></a></span></p>
+      </td>
+    </tr>
+    <tr id='TBL-18-3-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-18-3-1' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>names.dat</span></td>
+      <td class='td11' id='TBL-18-3-2' style='white-space:normal; text-align:left;'>
+        <!-- l. 41 -->
+        <p class='noindent'><span class='ptmr8t-'>List of proper
+        names of the objects from file </span><span class='ectt-1000'>catalog.dat</span></p>
+      </td>
+    </tr>
+  </table><p><a id='x12-195002f2'></a></p> <!-- l. 43 -->
+  <p class='indent'><span class='ptmr8t-'>An edited ASCII file can
+  be converted into binary format through enabling an option in the
+  file </span><span class='ectt-1000'>config.ini
+  </span><span class='ptmr8t-'>(See</span> <a href='guidech5.html#the-main-configuration-file'><span class='ptmr8t-'>5.4</span>
+  <!-- tex4ht:ref: sec:ConfigurationFile  --></a><span class='ptmr8t-'>):</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x12-195003r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>devel</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x12-195004r2'></a></span><span style='color:#000000'><span class='ectt-1000'>convert_dso_catalog</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>true</span></span>
+   
+<span class='label'><a id='x12-195005r3'></a></span></pre>
+<!-- l. 49 -->
+  <p class='indent'><span class='ptmr8t-'>The file
+  </span><span class='ectt-1000'>catalog.txt </span><span class='ptmr8t-'>should be put into the directory </span><span class='ectt-1000'>.../nebulae/default/ </span><span class='ptmr8t-'>and
+  you should create an empty file </span><span class='ectt-1000'>catalog.pack </span><span class='ptmr8t-'>to storing
+  the binary catalog. After converting the data into binary format
+  you should gzip them by the command</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x12-195006r1'></a></span><span style='color:#000000'><span class='ectt-1000'>gzip</span></span><span style='color:#000000'> <span class='ectt-1000'>-</span></span><span style='color:#000000'><span class='ectt-1000'>nc</span></span><span style='color:#000000'> <span class='ectt-1000'>catalog</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#000000'><span class='ectt-1000'>pack</span></span><span style='color:#000000'> <span class='ectt-1000'>&gt;</span></span><span style='color:#000000'> <span class='ectt-1000'>catalog</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#000000'><span class='ectt-1000'>dat</span></span>
+   
+<span class='label'><a id='x12-195007r2'></a></span></pre>
+<!-- l. 57 -->
+  <p class='indent'><span class='ptmr8t-'>Stellarium DSO Catalog
+  contains data and supports the designations for follow
+  catalogs</span><span class='footnote-mark'><a href='#fn3x9' id='fn3x9-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x12-195008f3'></a><span class='ptmr8t-'>:</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>NGC</span></dt>
+    <dd class='description'>
+      <!-- l. 61 -->
+      <p class='noindent'><span class='ptmr8t-'>New General
+      Catalogue</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>IC</span></dt>
+    <dd class='description'>
+      <!-- l. 62 -->
+      <p class='noindent'><span class='ptmr8t-'>Index
+      Catalogue</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>M</span></dt>
+    <dd class='description'>
+      <!-- l. 63 -->
+      <p class='noindent'><span class='ptmr8t-'>Messier
+      Catalog</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>C</span></dt>
+    <dd class='description'>
+      <!-- l. 64 -->
+      <p class='noindent'><span class='ptmr8t-'>Caldwell
+      Catalogue</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>B</span></dt>
+    <dd class='description'>
+      <!-- l. 65 -->
+      <p class='noindent'><span class='ptmr8t-'>Barnard
+      Catalogue (</span><a id='x12-195009'></a><span class='ptmr8t-'>Barnard,</span> <a href='guideli2.html#cite.0@1927cdos.book.....B'><span class='ptmr8t-'>1927</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>SH2</span></dt>
+    <dd class='description'>
+      <!-- l. 66 -->
+      <p class='noindent'><span class='ptmr8t-'>Sharpless
+      Catalogue (</span><a id='x12-195010'></a><span class='ptmr8t-'>Sharpless,</span> <a href='guideli2.html#cite.0@1959ApJS....4..257S'><span class='ptmr8t-'>1959</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>vdB</span></dt>
+    <dd class='description'>
+      <!-- l. 67 -->
+      <p class='noindent'><span class='ptmr8t-'>van den Bergh
+      Catalogue of reflection nebulae (</span><a id='x12-195011'></a><span class='ptmr8t-'>van den Bergh,</span>
+      <a href='guideli2.html#cite.0@1966AJ.....71..990V'><span class='ptmr8t-'>1966</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>RCW</span></dt>
+    <dd class='description'>
+      <!-- l. 68 -->
+      <p class='noindent'><span class='ptmr8t-'>A catalogue of
+      H</span><span class='zptmcm7m-'>α</span><span class='ptmr8t-'>-emission regions in the southern Milky
+      Way (</span><a id='x12-195012'></a><span class='ptmr8t-'>Rodgers, Campbell, and Whiteoak,</span> <a href='guideli2.html#cite.0@1960MNRAS.121..103R'><span class='ptmr8t-'>1960</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>LDN</span></dt>
+    <dd class='description'>
+      <!-- l. 69 -->
+      <p class='noindent'><span class='ptmr8t-'>Lynds’ Catalogue of
+      Dark Nebulae (</span><a id='x12-195013'></a><span class='ptmr8t-'>Lynds,</span> <a href='guideli2.html#cite.0@1962ApJS....7....1L'><span class='ptmr8t-'>1962</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>LBN</span></dt>
+    <dd class='description'>
+      <!-- l. 70 -->
+      <p class='noindent'><span class='ptmr8t-'>Lynds’ Catalogue of
+      Bright Nebulae (</span><a id='x12-195014'></a><span class='ptmr8t-'>Lynds,</span> <a href='guideli2.html#cite.0@1965ApJS...12..163L'><span class='ptmr8t-'>1965</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>Cr</span></dt>
+    <dd class='description'>
+      <!-- l. 71 -->
+      <p class='noindent'><span class='ptmr8t-'>Collinder
+      Catalogue (</span><a id='x12-195015'></a><span class='ptmr8t-'>Collinder,</span> <a href='guideli2.html#cite.0@1931AnLun...2....1C'><span class='ptmr8t-'>1931</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>Mel</span></dt>
+    <dd class='description'>
+      <!-- l. 72 -->
+      <p class='noindent'><span class='ptmr8t-'>Melotte Catalogue
+      of Deep Sky Objects (</span><a id='x12-195016'></a><span class='ptmr8t-'>Melotte,</span>
+      <a href='guideli2.html#cite.0@1915MmRAS..60..175M'><span class='ptmr8t-'>1915</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>PGC</span></dt>
+    <dd class='description'>
+      <!-- l. 73 -->
+      <p class='noindent'><span class='ptmr8t-'>HYPERLEDA. I.
+      Catalog of galaxies</span><span class='footnote-mark'><a href='#fn4x9' id='fn4x9-bk'><sup class='textsuperscript'>4</sup></a></span><a id='x12-195017f4'></a></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>UGC</span></dt>
+    <dd class='description'>
+      <!-- l. 74 -->
+      <p class='noindent'><span class='ptmr8t-'>The Uppsala General
+      Catalogue of Galaxies</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>Ced</span></dt>
+    <dd class='description'>
+      <!-- l. 75 -->
+      <p class='noindent'><span class='ptmr8t-'>Cederblad Catalog
+      of bright diffuse Galactic nebulae (</span><a id='x12-195018'></a><span class='ptmr8t-'>Cederblad,</span>
+      <a href='guideli2.html#cite.0@1946MeLuS.119....1C'><span class='ptmr8t-'>1946</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>Arp</span></dt>
+    <dd class='description'>
+      <!-- l. 76 -->
+      <p class='noindent'><span class='ptmr8t-'>Atlas of peculiar
+      galaxies</span><span class='footnote-mark'><a href='#fn5x9' id='fn5x9-bk'><sup class='textsuperscript'>5</sup></a></span><a id='x12-195019f5'></a><span class='ptmr8t-'> (</span><a id='x12-195020'></a><span class='ptmr8t-'>Arp,</span> <a href='guideli2.html#cite.0@1966ApJS...14....1A'><span class='ptmr8t-'>1966</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>VV</span></dt>
+    <dd class='description'>
+      <!-- l. 77 -->
+      <p class='noindent'><span class='ptmr8t-'>The catalogue of
+      interacting galaxies by
+      Vorontsov-Velyaminov (</span><a id='x12-195021'></a><span class='ptmr8t-'>Vorontsov-Velyaminov,
+      Noskova, and Arkhipova,</span> <a href='guideli2.html#cite.0@2001A&amp;AT...20..717V'><span class='ptmr8t-'>2001</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>PK</span></dt>
+    <dd class='description'>
+      <!-- l. 78 -->
+      <p class='noindent'><span class='ptmr8t-'>Version 2000 of the
+      Catalogue of Galactic Planetary Nebulae (</span><a id='x12-195022'></a><span class='ptmr8t-'>Kohoutek,</span>
+      <a href='guideli2.html#cite.0@2001A&amp;A...378..843K'><span class='ptmr8t-'>2001</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>PN G</span></dt>
+    <dd class='description'>
+      <!-- l. 79 -->
+      <p class='noindent'><span class='ptmr8t-'>The Strasbourg-ESO
+      Catalogue of Galactic Planetary Nebulae</span><span class='footnote-mark'><a href='#fn6x9' id='fn6x9-bk'><sup class='textsuperscript'>6</sup></a></span><a id='x12-195023f6'></a><span class='ptmr8t-'> (</span><a id='x12-195024'></a><span class='ptmr8t-'>Acker et al.,</span>
+      <a href='guideli2.html#cite.0@1992secg.book.....A'><span class='ptmr8t-'>1992</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>SNR G</span></dt>
+    <dd class='description'>
+      <!-- l. 80 -->
+      <p class='noindent'><span class='ptmr8t-'>A catalogue of
+      Galactic supernova remnants (</span><a id='x12-195025'></a><span class='ptmr8t-'>Green,</span> <a href='guideli2.html#cite.0@2025JApA...46...14G'><span class='ptmr8t-'>2025</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>Abell</span></dt>
+    <dd class='description'>
+      <!-- l. 81 -->
+      <p class='noindent'><span class='ptmr8t-'>A Catalog of Rich
+      Clusters of Galaxies (</span><a id='x12-195026'></a><span class='ptmr8t-'>Abell, Corwin, and
+      Olowin,</span> <a href='guideli2.html#cite.0@1989ApJS...70....1A'><span class='ptmr8t-'>1989</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>HCG</span></dt>
+    <dd class='description'>
+      <!-- l. 82 -->
+      <p class='noindent'><span class='ptmr8t-'>Atlas of compact
+      groups of galaxies (</span><a id='x12-195027'></a><span class='ptmr8t-'>Hickson,</span>
+      <a href='guideli2.html#cite.0@1993ApL....29....1H'><span class='ptmr8t-'>1993</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>ESO</span></dt>
+    <dd class='description'>
+      <!-- l. 83 -->
+      <p class='noindent'><span class='ptmr8t-'>ESO/Uppsala Survey
+      of the ESO(B) Atlas (</span><a id='x12-195028'></a><span class='ptmr8t-'>Lauberts,</span>
+      <a href='guideli2.html#cite.0@1982ESO...C......0L'><span class='ptmr8t-'>1982</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>vdBH</span></dt>
+    <dd class='description'>
+      <!-- l. 84 -->
+      <p class='noindent'><span class='ptmr8t-'>Catalogue of
+      southern stars embedded in nebulosity</span><span class='footnote-mark'><a href='#fn7x9' id='fn7x9-bk'><sup class='textsuperscript'>7</sup></a></span><a id='x12-195029f7'></a><span class='ptmr8t-'> (</span><a id='x12-195030'></a><span class='ptmr8t-'>van den Bergh and
+      Herbst,</span> <a href='guideli2.html#cite.0@1975AJ.....80..208V'><span class='ptmr8t-'>1975</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>DWB</span></dt>
+    <dd class='description'>
+      <!-- l. 85 -->
+      <p class='noindent'><span class='ptmr8t-'>Catalogue and
+      distances of optically visible H II
+      regions (</span><a id='x12-195031'></a><span class='ptmr8t-'>Dickel, Wendker, and Bieritz,</span> <a href='guideli2.html#cite.0@1969A&amp;A.....1..270D'><span class='ptmr8t-'>1969</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>Tr</span></dt>
+    <dd class='description'>
+      <!-- l. 86 -->
+      <p class='noindent'><span class='ptmr8t-'>Trumpler
+      Catalog</span><span class='footnote-mark'><a href='#fn8x9' id='fn8x9-bk'><sup class='textsuperscript'>8</sup></a></span><a id='x12-195032f8'></a></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>St</span></dt>
+    <dd class='description'>
+      <!-- l. 87 -->
+      <p class='noindent'><span class='ptmr8t-'>Stock
+      Catalog</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>Ru</span></dt>
+    <dd class='description'>
+      <!-- l. 88 -->
+      <p class='noindent'><span class='ptmr8t-'>Ruprecht
+      Catalog</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>vdB-Ha</span></dt>
+    <dd class='description'>
+      <!-- l. 89 -->
+      <p class='noindent'><span class='ptmr8t-'>van den Bergh-Hagen
+      Catalog (</span><a id='x12-195033'></a><span class='ptmr8t-'>van den Bergh and Hagen,</span> <a href='guideli2.html#cite.0@1975AJ.....80...11V'><span class='ptmr8t-'>1975</span></a><span class='ptmr8t-'>)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>Other</span></dt>
+    <dd class='description'>
+      <!-- l. 90 -->
+      <p class='noindent'><span class='ptmr8t-'>deep-sky objects
+      without designations and sky regions — by formal rules
+      objects from this list are not included in any catalog known
+      to Stellarium</span></p>
+    </dd>
+  </dl><!-- l. 93 -->
+  <p class='noindent'><span class='ptmr8t-'>Cross-index data for
+  Stellarium’s DSO Catalog is partially obtained from</span> <a id='x12-195034'></a><span class='ptmr8t-'>“Merged catalogue of
+  reflection nebulae” (Magakian,</span> <a href='guideli2.html#cite.0@2003A&amp;A...399..141M'><span class='ptmr8t-'>2003</span></a><span class='ptmr8t-'>) and astronomical
+  databases SIMBAD</span><span class='footnote-mark'><a href='#fn9x9' id='fn9x9-bk'><sup class='textsuperscript'>9</sup></a></span><a id='x12-195035f9'></a><span class='ptmr8t-'> (</span><a id='x12-195036'></a><span class='ptmr8t-'>Wenger et al.,</span>
+  <a href='guideli2.html#cite.0@2000A&amp;AS..143....9W'><span class='ptmr8t-'>2000</span></a><span class='ptmr8t-'>) and
+  NED</span><span class='footnote-mark'><a href='#fn10x9' id='fn10x9-bk'><sup class='textsuperscript'>10</sup></a></span><a id='x12-195037f10'></a><span class='ptmr8t-'>.</span></p><!-- l. 98 -->
+  <p class='noindent'><span class='ptmr8t-'>Distances for some
+  deep-sky objects obtained from</span> <a id='x12-195038'></a><span class='ptmr8t-'>“The Magellanic Cloud
+  Calibration of the Galactic Planetary Nebula Distance Scale”
+  (Stanghellini, Shaw, and Villaver,</span> <a href='guideli2.html#cite.0@2008ApJ...689..194S'><span class='ptmr8t-'>2008</span></a><span class='ptmr8t-'>),</span> <a id='x12-195039'></a><span class='ptmr8t-'>“A 1.4 GHz Arecibo Survey
+  for Pulsars in Globular Clusters” (Hessels et al.,</span>
+  <a href='guideli2.html#cite.0@2007ApJ...670..363H'><span class='ptmr8t-'>2007</span></a><span class='ptmr8t-'>),</span> <a id='x12-195040'></a><span class='ptmr8t-'>“Distance measurements of
+  LYNDS galactic dark nebulae.” (J. Hilton and Lahulla,</span>
+  <a href='guideli2.html#cite.0@1995A&amp;AS..113..325H'><span class='ptmr8t-'>1995</span></a><span class='ptmr8t-'>) and</span>
+  <a id='x12-195041'></a><span class='ptmr8t-'>“A Catalog of
+  Parameters for Globular Clusters in the Milky Way”
+  (Harris,</span> <a href='guideli2.html#cite.0@1996AJ....112.1487H'><span class='ptmr8t-'>1996</span></a><span class='ptmr8t-'>).</span></p>
+  <!-- l. 100 -->
+  <p class='noindent'><span class='ptmr8t-'>Morphological class for
+  many open clusters obtained from</span> <a id='x12-195042'></a><span class='ptmr8t-'>“Classification of open
+  star clusters” (Ruprecht,</span> <a href='guideli2.html#cite.0@1966BAICz..17...33R'><span class='ptmr8t-'>1966</span></a><span class='ptmr8t-'>).</span></p>
+  <!-- l. 102 -->
+  <p class='noindent'><span class='ptmr8t-'>Visual magnitudes for
+  Messier objects obtained from “Revised New General Catalogue and
+  Index Catalogue” by Dr. Wolfgang Steinicke (Version: 2 February
+  2021 — NI2021)</span><span class='footnote-mark'><a href='#fn11x9' id='fn11x9-bk'><sup class='textsuperscript'>11</sup></a></span><a id='x12-195043f11'></a><span class='ptmr8t-'>.</span></p>
+  <!-- l. 104 -->
+  <p class='indent'></p>
+  <h4 class='subsectionHead' id='modifying-catalogdat'><span class='titlemark'><span class='ptmr8t-'>8.1.1</span></span> <a id='x12-1960008.1.1'></a><span class='ptmr8t-'>Modifying
+  catalog.dat</span></h4><!-- l. 108 -->
+  <p class='noindent'><span class='ptmr8t-'>This section describes
+  the inner structure of the files </span><span class='ectt-1000'>catalog.dat </span><span class='ptmr8t-'>(binary
+  format) and </span><span class='ectt-1000'>catalog.txt
+  </span><span class='ptmr8t-'>(ASCII format). Stellarium can convert
+  ASCII file into the binary format file for faster usage within
+  the program.</span></p><!-- l. 113 -->
+  <p class='indent'><span class='ptmr8t-'>Each line contains one
+  record, each record consisting of the following fields
+  with </span><span class='ptmri8t-'>tab </span><span class='ptmr8t-'>char as delimiter:</span></p><!-- l. 116 -->
+  <p class='indent'><a id='x12-196001r1'></a></p><!-- l. 118 -->
+  <div class='longtable'>
+    <table class='longtable' id='TBL-19'>
+      <colgroup id='TBL-19-1g'>
+        <col id='TBL-19-1' />
+      </colgroup>
+      <colgroup id='TBL-19-2g'>
+        <col id='TBL-19-2' />
+      </colgroup>
+      <colgroup id='TBL-19-3g'>
+        <col id='TBL-19-3' />
+      </colgroup>
+      <tr id='TBL-19-1-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-19-1-1' style='white-space:nowrap; text-align:right;'></td>
+      </tr>
+      <tr id='TBL-19-2-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-2-1' style='white-space:nowrap; text-align:right;'><span class='ptmri8t-'>Column</span></td>
+        <td class='td11' id='TBL-19-2-2' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Type</span></td>
+        <td class='td11' id='TBL-19-2-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 118 -->
+          <p class='noindent'><span class='ptmri8t-'>Description</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-3-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-19-3-1' style='white-space:nowrap; text-align:right;'></td>
+      </tr>
+      <tr id='TBL-19-4-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-4-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>1</span></td>
+        <td class='td11' id='TBL-19-4-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-4-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 119 -->
+          <p class='noindent'><span class='ptmr8t-'>Deep-Sky Object
+          Identificator</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-5-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-5-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>2</span></td>
+        <td class='td11' id='TBL-19-5-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-5-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 120 -->
+          <p class='noindent'><span class='ptmr8t-'>RA (decimal
+          degrees)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-6-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-6-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>3</span></td>
+        <td class='td11' id='TBL-19-6-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-6-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 121 -->
+          <p class='noindent'><span class='ptmr8t-'>Dec (decimal
+          degrees)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-7-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-7-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>4</span></td>
+        <td class='td11' id='TBL-19-7-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-7-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 122 -->
+          <p class='noindent'><span class='ptmr8t-'>B
+          magnitude</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-8-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-8-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>5</span></td>
+        <td class='td11' id='TBL-19-8-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-8-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 123 -->
+          <p class='noindent'><span class='ptmr8t-'>V
+          magnitude</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-9-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-9-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>6</span></td>
+        <td class='td11' id='TBL-19-9-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-9-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 124 -->
+          <p class='noindent'><span class='ptmr8t-'>Object type
+          (See section </span><a href='#types-of-objects'><span class='ptmr8t-'>8.1.1.1</span>
+          <!-- tex4ht:ref: sec:dso:types  --></a> <span class='ptmr8t-'>for details).</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-10-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-10-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>7</span></td>
+        <td class='td11' id='TBL-19-10-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-10-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 125 -->
+          <p class='noindent'><span class='ptmr8t-'>Morphological
+          type of object</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-11-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-11-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>8</span></td>
+        <td class='td11' id='TBL-19-11-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-11-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 126 -->
+          <p class='noindent'><span class='ptmr8t-'>Major axis size
+          or radius (arcmin)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-12-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-12-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>9</span></td>
+        <td class='td11' id='TBL-19-12-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-12-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 127 -->
+          <p class='noindent'><span class='ptmr8t-'>Minor axis size
+          (arcmin)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-13-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-13-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>10</span></td>
+        <td class='td11' id='TBL-19-13-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-13-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 128 -->
+          <p class='noindent'><span class='ptmr8t-'>Orientation
+          angle (degrees)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-14-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-14-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>11</span></td>
+        <td class='td11' id='TBL-19-14-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-14-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 129 -->
+          <p class='noindent'><span class='ptmr8t-'>Redshift</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-15-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-15-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>12</span></td>
+        <td class='td11' id='TBL-19-15-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-15-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 130 -->
+          <p class='noindent'><span class='ptmr8t-'>Error of
+          redshift</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-16-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-16-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>13</span></td>
+        <td class='td11' id='TBL-19-16-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-16-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 131 -->
+          <p class='noindent'><span class='ptmr8t-'>Parallax
+          (mas)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-17-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-17-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>14</span></td>
+        <td class='td11' id='TBL-19-17-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-17-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 132 -->
+          <p class='noindent'><span class='ptmr8t-'>Error of
+          parallax (mas)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-18-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-18-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>15</span></td>
+        <td class='td11' id='TBL-19-18-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-18-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 133 -->
+          <p class='noindent'><span class='ptmr8t-'>Non-redshift
+          distance (</span><span class='zptmcm7t-'>Mpc</span><span class='ptmr8t-'> for
+          galaxies, </span><span class='zptmcm7t-'>kpc</span><span class='ptmr8t-'> for
+          other objects)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-19-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-19-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>16</span></td>
+        <td class='td11' id='TBL-19-19-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-19-19-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 134 -->
+          <p class='noindent'><span class='ptmr8t-'>Error of
+          non-redsift distance (</span><span class='zptmcm7t-'>Mpc</span><span class='ptmr8t-'> for
+          galaxies, </span><span class='zptmcm7t-'>kpc</span><span class='ptmr8t-'> for
+          other objects)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-20-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-20-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>17</span></td>
+        <td class='td11' id='TBL-19-20-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-20-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 135 -->
+          <p class='noindent'><span class='ptmr8t-'>NGC number (New
+          General Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-21-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-21-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>18</span></td>
+        <td class='td11' id='TBL-19-21-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-21-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 136 -->
+          <p class='noindent'><span class='ptmr8t-'>IC number
+          (Index Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-22-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-22-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>19</span></td>
+        <td class='td11' id='TBL-19-22-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-22-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 137 -->
+          <p class='noindent'><span class='ptmr8t-'>M number
+          (Messier Catalog)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-23-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-23-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>20</span></td>
+        <td class='td11' id='TBL-19-23-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-23-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 138 -->
+          <p class='noindent'><span class='ptmr8t-'>C number
+          (Caldwell Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-24-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-24-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>21</span></td>
+        <td class='td11' id='TBL-19-24-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-24-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 139 -->
+          <p class='noindent'><span class='ptmr8t-'>B number
+          (Barnard Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-25-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-25-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>22</span></td>
+        <td class='td11' id='TBL-19-25-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-25-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 140 -->
+          <p class='noindent'><span class='ptmr8t-'>SH2 number
+          (Sharpless Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-26-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-26-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>23</span></td>
+        <td class='td11' id='TBL-19-26-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-26-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 141 -->
+          <p class='noindent'><span class='ptmr8t-'>vdB number (van
+          den Bergh Catalogue of reflection nebulae)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-27-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-27-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>24</span></td>
+        <td class='td11' id='TBL-19-27-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-27-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 142 -->
+          <p class='noindent'><span class='ptmr8t-'>RCW number (A
+          catalogue of H</span><span class='zptmcm7m-'>α</span><span class='ptmr8t-'>-emission
+          regions in the southern Milky Way)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-28-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-28-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>25</span></td>
+        <td class='td11' id='TBL-19-28-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-28-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 143 -->
+          <p class='noindent'><span class='ptmr8t-'>LDN number
+          (Lynds’ Catalogue of Dark Nebulae)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-29-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-29-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>26</span></td>
+        <td class='td11' id='TBL-19-29-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-29-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 144 -->
+          <p class='noindent'><span class='ptmr8t-'>LBN number
+          (Lynds’ Catalogue of Bright Nebulae)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-30-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-30-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>27</span></td>
+        <td class='td11' id='TBL-19-30-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-30-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 145 -->
+          <p class='noindent'><span class='ptmr8t-'>Cr number
+          (Collinder Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-31-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-31-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>28</span></td>
+        <td class='td11' id='TBL-19-31-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-31-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 146 -->
+          <p class='noindent'><span class='ptmr8t-'>Mel number
+          (Melotte Catalogue of Deep Sky Objects)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-32-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-32-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>29</span></td>
+        <td class='td11' id='TBL-19-32-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-32-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 147 -->
+          <p class='noindent'><span class='ptmr8t-'>PGC number
+          (HYPERLEDA. I. Catalog of galaxies); partial</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-33-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-33-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>30</span></td>
+        <td class='td11' id='TBL-19-33-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-33-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 148 -->
+          <p class='noindent'><span class='ptmr8t-'>UGC number (The
+          Uppsala General Catalogue of Galaxies);
+          partial</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-34-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-34-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>31</span></td>
+        <td class='td11' id='TBL-19-34-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-34-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 149 -->
+          <p class='noindent'><span class='ptmr8t-'>Ced
+          identificator (Cederblad Catalog of bright diffuse
+          Galactic nebulae)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-35-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-35-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>32</span></td>
+        <td class='td11' id='TBL-19-35-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-35-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 150 -->
+          <p class='noindent'><span class='ptmr8t-'>Arp number
+          (Atlas of Peculiar Galaxies)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-36-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-36-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>33</span></td>
+        <td class='td11' id='TBL-19-36-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-36-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 151 -->
+          <p class='noindent'><span class='ptmr8t-'>VV number (The
+          catalogue of interacting galaxies)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-37-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-37-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>34</span></td>
+        <td class='td11' id='TBL-19-37-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-37-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 152 -->
+          <p class='noindent'><span class='ptmr8t-'>PK
+          identificator (Catalogue of Galactic Planetary
+          Nebulae)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-38-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-38-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>35</span></td>
+        <td class='td11' id='TBL-19-38-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-38-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 153 -->
+          <p class='noindent'><span class='ptmr8t-'>PN G
+          identificator (The Strasbourg-ESO Catalogue of Galactic
+          Planetary Nebulae)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-39-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-39-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>36</span></td>
+        <td class='td11' id='TBL-19-39-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-39-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 154 -->
+          <p class='noindent'><span class='ptmr8t-'>SNR G
+          identificator (A catalogue of Galactic supernova
+          remnants)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-40-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-40-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>37</span></td>
+        <td class='td11' id='TBL-19-40-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-40-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 155 -->
+          <p class='noindent'><span class='ptmr8t-'>Abell
+          identificator (A Catalog of Rich Clusters of
+          Galaxies)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-41-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-41-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>38</span></td>
+        <td class='td11' id='TBL-19-41-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-41-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 156 -->
+          <p class='noindent'><span class='ptmr8t-'>HCG
+          identificator (Atlas of compact groups of
+          galaxies)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-42-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-42-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>39</span></td>
+        <td class='td11' id='TBL-19-42-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-42-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 157 -->
+          <p class='noindent'><span class='ptmr8t-'>ESO
+          identificator (ESO/Uppsala Survey of the ESO(B)
+          Atlas)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-43-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-43-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>40</span></td>
+        <td class='td11' id='TBL-19-43-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-19-43-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 158 -->
+          <p class='noindent'><span class='ptmr8t-'>vdBH
+          identificator (Catalogue of southern stars embedded in
+          nebulosity)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-44-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-44-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>41</span></td>
+        <td class='td11' id='TBL-19-44-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-44-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 159 -->
+          <p class='noindent'><span class='ptmr8t-'>DWB
+          identificator (Catalogue and distances of optically
+          visible H II regions)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-45-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-45-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>42</span></td>
+        <td class='td11' id='TBL-19-45-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-45-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 160 -->
+          <p class='noindent'><span class='ptmr8t-'>Tr
+          identificator (Trumpler Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-46-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-46-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>43</span></td>
+        <td class='td11' id='TBL-19-46-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-46-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 161 -->
+          <p class='noindent'><span class='ptmr8t-'>St
+          identificator (Stock Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-47-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-47-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>44</span></td>
+        <td class='td11' id='TBL-19-47-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-47-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 162 -->
+          <p class='noindent'><span class='ptmr8t-'>Ru
+          identificator (Ruprecht Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-48-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-48-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>45</span></td>
+        <td class='td11' id='TBL-19-48-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-19-48-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 163 -->
+          <p class='noindent'><span class='ptmr8t-'>vdB-Ha
+          identificator (Uniform survey of clusters in the Southern
+          Milky Way — van den Bergh-Hagen Catalogue)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-19-49-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-19-49-1' style='white-space:nowrap; text-align:right;'></td>
+      </tr>
+      
+      
+      
+      
+      <tr id='TBL-19-54-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-19-54-1' style='white-space:nowrap; text-align:right;'></td>
+        <td class='td11' id='TBL-19-54-2' style='white-space:nowrap; text-align:left;'></td>
+        <td class='td11' id='TBL-19-54-3' style='white-space:normal; text-align:left;'></td>
+      </tr>
+    </table>
+  </div><!-- l. 167 -->
+  <p class='noindent'></p>
+  <h5 class='subsubsectionHead' id='types-of-objects'><span class='titlemark'><span class='ptmr8t-'>8.1.1.1</span></span> <a id='x12-1970008.1.1.1'></a><span class='ptmr8t-'>Types of
+  Objects</span></h5><!-- l. 170 -->
+  <p class='noindent'><span class='ptmr8t-'>Possible values for
+  type of objects in the file </span><span class='ectt-1000'>catalog.dat</span><span class='ptmr8t-'>.</span></p>
+  <!-- l. 172 -->
+  <p class='indent'><a id='x12-197001r2'></a></p><!-- l. 174 -->
+  <div class='longtable'>
+    <table class='longtable' id='TBL-20'>
+      <colgroup id='TBL-20-1g'>
+        <col id='TBL-20-1' />
+      </colgroup>
+      <colgroup id='TBL-20-2g'>
+        <col id='TBL-20-2' />
+      </colgroup>
+      <tr id='TBL-20-1-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='2' id='TBL-20-1-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-20-2-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-2-1' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Type</span></td>
+        <td class='td11' id='TBL-20-2-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 174 -->
+          <p class='noindent'><span class='ptmri8t-'>Description</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-3-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='2' id='TBL-20-3-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-20-4-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-4-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>G</span></td>
+        <td class='td11' id='TBL-20-4-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 175 -->
+          <p class='noindent'><span class='ptmr8t-'>Galaxy</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-5-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-5-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>GX</span></td>
+        <td class='td11' id='TBL-20-5-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 176 -->
+          <p class='noindent'><span class='ptmr8t-'>Galaxy</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-6-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-6-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>AGX</span></td>
+        <td class='td11' id='TBL-20-6-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 177 -->
+          <p class='noindent'><span class='ptmr8t-'>Active
+          Galaxy</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-7-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-7-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>RG</span></td>
+        <td class='td11' id='TBL-20-7-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 178 -->
+          <p class='noindent'><span class='ptmr8t-'>Radio
+          Galaxy</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-8-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-8-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>IG</span></td>
+        <td class='td11' id='TBL-20-8-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 179 -->
+          <p class='noindent'><span class='ptmr8t-'>Interacting
+          Galaxy</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-9-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-9-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>GC</span></td>
+        <td class='td11' id='TBL-20-9-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 180 -->
+          <p class='noindent'><span class='ptmr8t-'>Globular
+          Cluster</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-10-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-10-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>OC</span></td>
+        <td class='td11' id='TBL-20-10-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 181 -->
+          <p class='noindent'><span class='ptmr8t-'>Open
+          Cluster</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-11-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-11-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>NB</span></td>
+        <td class='td11' id='TBL-20-11-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 182 -->
+          <p class='noindent'><span class='ptmr8t-'>Nebula</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-12-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-12-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>PN</span></td>
+        <td class='td11' id='TBL-20-12-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 183 -->
+          <p class='noindent'><span class='ptmr8t-'>Planetary
+          Nebula</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-13-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-13-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>DN</span></td>
+        <td class='td11' id='TBL-20-13-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 184 -->
+          <p class='noindent'><span class='ptmr8t-'>Dark
+          Nebula</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-14-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-14-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>RN</span></td>
+        <td class='td11' id='TBL-20-14-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 185 -->
+          <p class='noindent'><span class='ptmr8t-'>Reflection
+          Nebula</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-15-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-15-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>C+N</span></td>
+        <td class='td11' id='TBL-20-15-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 186 -->
+          <p class='noindent'><span class='ptmr8t-'>Cluster
+          associated with nebulosity</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-16-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-16-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>HII</span></td>
+        <td class='td11' id='TBL-20-16-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 187 -->
+          <p class='noindent'><span class='ptmr8t-'>HII
+          Region</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-17-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-17-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>SNR</span></td>
+        <td class='td11' id='TBL-20-17-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 188 -->
+          <p class='noindent'><span class='ptmr8t-'>Supernova
+          Remnant</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-18-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-18-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>SNC</span></td>
+        <td class='td11' id='TBL-20-18-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 189 -->
+          <p class='noindent'><span class='ptmr8t-'>Supernova
+          Candidate</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-19-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-19-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>SNRC</span></td>
+        <td class='td11' id='TBL-20-19-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 190 -->
+          <p class='noindent'><span class='ptmr8t-'>Supernova
+          Remnant Candidate</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-20-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-20-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>BN</span></td>
+        <td class='td11' id='TBL-20-20-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 191 -->
+          <p class='noindent'><span class='ptmr8t-'>Bipolar
+          Nebula</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-21-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-21-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>EN</span></td>
+        <td class='td11' id='TBL-20-21-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 192 -->
+          <p class='noindent'><span class='ptmr8t-'>Emission
+          Nebula</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-22-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-22-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>SA</span></td>
+        <td class='td11' id='TBL-20-22-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 193 -->
+          <p class='noindent'><span class='ptmr8t-'>Stellar
+          Association</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-23-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-23-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>SC</span></td>
+        <td class='td11' id='TBL-20-23-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 194 -->
+          <p class='noindent'><span class='ptmr8t-'>Star
+          Cloud</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-24-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-24-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>CL</span></td>
+        <td class='td11' id='TBL-20-24-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 195 -->
+          <p class='noindent'><span class='ptmr8t-'>Cluster</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-25-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-25-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>IR</span></td>
+        <td class='td11' id='TBL-20-25-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 196 -->
+          <p class='noindent'><span class='ptmr8t-'>Infra-Red
+          Object</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-26-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-26-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>QSO</span></td>
+        <td class='td11' id='TBL-20-26-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 197 -->
+          <p class='noindent'><span class='ptmr8t-'>Quasar</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-27-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-27-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Q?</span></td>
+        <td class='td11' id='TBL-20-27-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 198 -->
+          <p class='noindent'><span class='ptmr8t-'>Possible
+          Quasar</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-28-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-28-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>ISM</span></td>
+        <td class='td11' id='TBL-20-28-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 199 -->
+          <p class='noindent'><span class='ptmr8t-'>Interstellar
+          Matter</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-29-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-29-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>EMO</span></td>
+        <td class='td11' id='TBL-20-29-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 200 -->
+          <p class='noindent'><span class='ptmr8t-'>Emission
+          Object</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-30-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-30-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>LIN</span></td>
+        <td class='td11' id='TBL-20-30-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 201 -->
+          <p class='noindent'><span class='ptmr8t-'>LINEAR-type
+          Active Galaxies</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-31-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-31-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>BLL</span></td>
+        <td class='td11' id='TBL-20-31-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 202 -->
+          <p class='noindent'><span class='ptmr8t-'>BL Lac
+          Object</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-32-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-32-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>BLA</span></td>
+        <td class='td11' id='TBL-20-32-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 203 -->
+          <p class='noindent'><span class='ptmr8t-'>Blazar</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-33-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-33-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>MOC</span></td>
+        <td class='td11' id='TBL-20-33-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 204 -->
+          <p class='noindent'><span class='ptmr8t-'>Molecular
+          Cloud</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-34-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-34-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>YSO</span></td>
+        <td class='td11' id='TBL-20-34-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 205 -->
+          <p class='noindent'><span class='ptmr8t-'>Young Stellar
+          Object</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-35-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-35-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>PN?</span></td>
+        <td class='td11' id='TBL-20-35-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 206 -->
+          <p class='noindent'><span class='ptmr8t-'>Possible
+          Planetary Nebula</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-36-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-36-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>PPN</span></td>
+        <td class='td11' id='TBL-20-36-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 207 -->
+          <p class='noindent'><span class='ptmr8t-'>Protoplanetary
+          Nebula</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-37-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-37-1' style='white-space:nowrap; text-align:left;'><span class='zptmcm7y-'>∗</span></td>
+        <td class='td11' id='TBL-20-37-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 208 -->
+          <p class='noindent'><span class='ptmr8t-'>Star</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-38-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-38-1' style='white-space:nowrap; text-align:left;'><span class='zptmcm7y-'>∗∗</span></td>
+        <td class='td11' id='TBL-20-38-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 209 -->
+          <p class='noindent'><span class='ptmr8t-'>Double
+          Star</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-39-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-39-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>MUL</span></td>
+        <td class='td11' id='TBL-20-39-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 210 -->
+          <p class='noindent'><span class='ptmr8t-'>Multiple
+          Star</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-40-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-40-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>SY</span><span class='zptmcm7y-'>∗</span></td>
+        <td class='td11' id='TBL-20-40-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 211 -->
+          <p class='noindent'><span class='ptmr8t-'>Symbiotic
+          Star</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-41-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-41-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>EM</span><span class='zptmcm7y-'>∗</span></td>
+        <td class='td11' id='TBL-20-41-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 212 -->
+          <p class='noindent'><span class='ptmr8t-'>Emission-line
+          Star</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-42-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-42-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>CLG</span></td>
+        <td class='td11' id='TBL-20-42-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 213 -->
+          <p class='noindent'><span class='ptmr8t-'>Cluster of
+          galaxies</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-43-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-43-1' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>empty</span></td>
+        <td class='td11' id='TBL-20-43-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 214 -->
+          <p class='noindent'><span class='ptmr8t-'>Unknown type,
+          catalog errors, </span><span class='ptmri8t-'>Unidentified Southern Objects
+          </span><span class='ptmr8t-'>etc.</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-20-44-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='2' id='TBL-20-44-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      
+      
+      
+      
+      <tr id='TBL-20-49-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-20-49-1' style='white-space:nowrap; text-align:left;'></td>
+        <td class='td11' id='TBL-20-49-2' style='white-space:normal; text-align:left;'></td>
+      </tr>
+    </table>
+  </div><!-- l. 218 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='modifying-namesdat'><span class='titlemark'><span class='ptmr8t-'>8.1.2</span></span> <a id='x12-1980008.1.2'></a><span class='ptmr8t-'>Modifying
+  names.dat</span></h4><!-- l. 221 -->
+  <p class='noindent'><span class='ptmr8t-'>Each line in the
+  file </span><span class='ectt-1000'>names.dat </span><span class='ptmr8t-'>contains one record. A record relates an extended
+  object catalog number (from </span><span class='ectt-1000'>catalog.dat</span><span class='ptmr8t-'>) with a
+  name. A single catalogue number may have more than one record in
+  this file.</span></p><!-- l. 226 -->
+  <p class='indent'><span class='ptmr8t-'>The record structure is
+  as follows:</span></p><!-- l. 228 -->
+  <p class='noindent'></p>
+  <table class='tabular' id='TBL-23'>
+    <colgroup id='TBL-23-1g'>
+      <col id='TBL-23-1' />
+    </colgroup>
+    <colgroup id='TBL-23-2g'>
+      <col id='TBL-23-2' />
+    </colgroup>
+    <colgroup id='TBL-23-3g'>
+      <col id='TBL-23-3' />
+    </colgroup>
+    <colgroup id='TBL-23-4g'>
+      <col id='TBL-23-4' />
+    </colgroup>
+    <tr id='TBL-23-1-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-23-1-1' style='white-space:nowrap; text-align:right;'><span class='ptmri8t-'>Offset</span></td>
+      <td class='td11' id='TBL-23-1-2' style='white-space:nowrap; text-align:right;'><span class='ptmri8t-'>Length</span></td>
+      <td class='td11' id='TBL-23-1-3' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Type</span></td>
+      <td class='td11' id='TBL-23-1-4' style='white-space:normal; text-align:left;'>
+        <!-- l. 237 -->
+        <p class='noindent'><span class='ptmri8t-'>Description</span></p>
+      </td>
+    </tr>
+    <tr id='TBL-23-2-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-23-2-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>0</span></td>
+      <td class='td11' id='TBL-23-2-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>5</span></td>
+      <td class='td11' id='TBL-23-2-3' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>%5s</span></td>
+      <td class='td11' id='TBL-23-2-4' style='white-space:normal; text-align:left;'>
+        <!-- l. 237 -->
+        <p class='noindent'><span class='ptmr8t-'>Designator for
+        catalog (prefix)</span></p>
+      </td>
+    </tr>
+    <tr id='TBL-23-3-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-23-3-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>5</span></td>
+      <td class='td11' id='TBL-23-3-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>15</span></td>
+      <td class='td11' id='TBL-23-3-3' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>%d</span></td>
+      <td class='td11' id='TBL-23-3-4' style='white-space:normal; text-align:left;'>
+        <!-- l. 237 -->
+        <p class='noindent'><span class='ptmr8t-'>Identificator for
+        object in the catalog</span></p>
+      </td>
+    </tr>
+    <tr id='TBL-23-4-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-23-4-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>20</span></td>
+      <td class='td11' id='TBL-23-4-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>end</span></td>
+      <td class='td11' id='TBL-23-4-3' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>%s</span></td>
+      <td class='td11' id='TBL-23-4-4' style='white-space:normal; text-align:left;'>
+        <!-- l. 237 -->
+        <p class='noindent'><span class='ptmr8t-'>Proper name of
+        the object (translatable) [# references]</span></p>
+      </td>
+    </tr>
+    
+  </table><!-- l. 239 -->
+  <p class='noindent'><span class='ptmr8t-'>If an object has more
+  than one record in the file </span><span class='ectt-1000'>names.dat</span><span class='ptmr8t-'>, the last
+  record in the file will be used for the nebula label.</span></p>
+  <!-- l. 242 -->
+  <p class='noindent'></p>
+  <h5 class='subsubsectionHead' id='too-many-names'><span class='titlemark'><span class='ptmr8t-'>8.1.2.1</span></span> <a id='x12-1990008.1.2.1'></a><span class='ptmr8t-'>Too many
+  names?</span></h5><!-- l. 243 -->
+  <p class='noindent'><span class='ptmr8t-'>Over the
+  years,</span><span class='marginpar'><span class='ptmr8t-'>v
+  25.1</span></span> <span class='ptmr8t-'>a large collection of
+  names from many references has been added. DSO names are not
+  standardized and are generally not used by professional
+  astronomers, but are often used for popularisation of objects.
+  Some of the collected names may be too fanciful for your taste.
+  If you can identify that those names that annoy you all come from
+  a single or just a few entries of the reference list, you can
+  exclude those sources, and thus the names they bring. Note that
+  if a fancy name comes from more than one book, you would have to
+  exclude all books to ban that name from your display.</span></p>
+  <!-- l. 250 -->
+  <p class='indent'><span class='ptmr8t-'>To exclude entries, add
+  the following key to </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x12-199001r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>astro</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x12-199002r2'></a></span><span style='color:#000000'><span class='ectt-1000'>nebula_exclude_references</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>default</span></span><span style='color:#000000'><span class='ectt-1000'>:</span></span><span style='color:#000000'><span class='ectt-1000'>ADI</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'><span class='ectt-1000'>DSC</span></span><span style='color:#000000'><span class='ectt-1000'>-</span></span><span style='color:#000000'><span class='ectt-1000'>HT</span></span>
+   
+<span class='label'><a id='x12-199003r3'></a></span></pre>
+<!-- l. 256 -->
+  <p class='indent'><span class='ptmr8t-'>Here, </span><span class='ectt-1000'>default </span><span class='ptmr8t-'>names the nebula
+  set, and the comma-separated entries are references you want
+  excluded from </span><span class='ectt-1000'>nebulae/default/names.dat</span><span class='ptmr8t-'>.</span></p><!-- l. 258 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='modifying-texturesjson'><span class='titlemark'><span class='ptmr8t-'>8.1.3</span></span> <a id='x12-2000008.1.3'></a><span class='ptmr8t-'>Modifying
+  textures.json</span></h4><!-- l. 261 -->
+  <p class='noindent'><span class='ptmr8t-'>This file is used to
+  describe each nebula image. The file structure follows the JSON
+  format, a detailed description of which may be found at</span>
+  <a class='url' href='www.json.org'><span class='ectt-1000'>www.json.org</span></a><span class='ptmr8t-'>.
+  The </span><span class='ectt-1000'>textures.json
+  </span><span class='ptmr8t-'>file which ships with Stellarium has the
+  following structure:</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>serverCredits (optional)</span></dt>
+    <dd class='description'>
+      <!-- l. 269 -->
+      <p class='noindent'><span class='ptmr8t-'>a structure
+      containing the following key/value pairs:</span></p>
+      <dl class='description'>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>short</span></dt>
+        <dd class='description'>
+          <!-- l. 273 -->
+          <p class='noindent'><span class='ptmr8t-'>a short
+          identifier of a server where the json file is found, e.g.
+          “ESO”</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>full</span></dt>
+        <dd class='description'>
+          <!-- l. 274 -->
+          <p class='noindent'><span class='ptmr8t-'>a longer
+          description of a server, e.g. “ESO Online Digitized Sky
+          Survey Server”</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>infoURL</span></dt>
+        <dd class='description'>
+          <!-- l. 275 -->
+          <p class='noindent'><span class='ptmr8t-'>a URL pointing
+          at a page with information about the server</span></p>
+        </dd>
+      </dl>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>imageCredits</span></dt>
+    <dd class='description'>
+      <!-- l. 277 -->
+      <p class='noindent'><span class='ptmr8t-'>a structure
+      containing the same parts as a serverCredits structure but
+      referring to the image data itself</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>shortName</span></dt>
+    <dd class='description'>
+      <!-- l. 279 -->
+      <p class='noindent'><span class='ptmr8t-'>an identifier for
+      the set of images, to be used inside Stellarium</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>minResolution</span></dt>
+    <dd class='description'>
+      <!-- l. 280 -->
+      <p class='noindent'><span class='ptmr8t-'>minimum resolution,
+      applies to all images in the set, unless otherwise specified
+      at the image level</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>maxBrightness</span></dt>
+    <dd class='description'>
+      <!-- l. 282 -->
+      <p class='noindent'><span class='ptmr8t-'>the maximum
+      brightness of an image, applies to all images in the set,
+      unless otherwise specified at the image level</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>subTiles</span></dt>
+    <dd class='description'>
+      <!-- l. 284 -->
+      <p class='noindent'><span class='ptmr8t-'>a list of
+      structures describing individual image tiles, or referring to
+      another json file. Each subTile may contain:</span></p>
+      <dl class='description'>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>minResolution</span></dt>
+        <dd class='description'>
+          <!-- l. 288 -->
+          <p class='noindent'></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>maxBrightness</span></dt>
+        <dd class='description'>
+          <!-- l. 289 -->
+          <p class='noindent'></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>worldCoords</span></dt>
+        <dd class='description'>
+          <!-- l. 290 -->
+          <p class='noindent'></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>subTiles</span></dt>
+        <dd class='description'>
+          <!-- l. 291 -->
+          <p class='noindent'></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>imageCredits</span></dt>
+        <dd class='description'>
+          <!-- l. 292 -->
+          <p class='noindent'></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>imageUrl</span></dt>
+        <dd class='description'>
+          <!-- l. 293 -->
+          <p class='noindent'></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>textureCoords</span></dt>
+        <dd class='description'>
+          <!-- l. 294 -->
+          <p class='noindent'></p>
+        </dd>
+      </dl>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>shortName</span></dt>
+    <dd class='description'>
+      <!-- l. 296 -->
+      <p class='noindent'><span class='ptmr8t-'>(name for the whole
+      set of images, e.g. “Nebulae”)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>miniResolution</span></dt>
+    <dd class='description'>
+      <!-- l. 297 -->
+      <p class='noindent'><span class='ptmr8t-'>(applies to all
+      images in set)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>alphaBlend</span></dt>
+    <dd class='description'>
+      <!-- l. 298 -->
+      <p class='noindent'><span class='ptmr8t-'>(applies to all
+      images in set)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>subTiles</span></dt>
+    <dd class='description'>
+      <!-- l. 299 -->
+      <p class='noindent'><span class='ptmr8t-'>list of images.
+      Each image record has the following properties:</span></p>
+      <dl class='description'>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>imageCredits</span></dt>
+        <dd class='description'>
+          <!-- l. 302 -->
+          <p class='noindent'><span class='ptmr8t-'>(itself a list
+          of key/pairs)</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>imageUrl</span></dt>
+        <dd class='description'>
+          <!-- l. 303 -->
+          <p class='noindent'><span class='ptmr8t-'>(e.g. file
+          name)</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>worldCoords</span></dt>
+        <dd class='description'>
+          <!-- l. 304 -->
+          <p class='noindent'><span class='ptmr8t-'>(a list of four
+          pairs of coordinates representing the corners of the
+          image)</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>textureCoords</span></dt>
+        <dd class='description'>
+          <!-- l. 305 -->
+          <p class='noindent'><span class='ptmr8t-'>(a list of four
+          pairs of corner descriptions. i.e. which is top left of
+          image etc)</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>minResolution</span></dt>
+        <dd class='description'>
+          <!-- l. 306 -->
+          <p class='noindent'><span class='ptmr8t-'>(over-rides
+          file-level setting)</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>maxBrightness</span></dt>
+        <dd class='description'>
+          <!-- l. 307 -->
+          <p class='noindent'></p>
+        </dd>
+      </dl>
+    </dd>
+  </dl><!-- l. 311 -->
+  <p class='indent'><span class='ptmr8t-'>Items enclosed in
+  Quotation marks are strings for use in the program. Syntax is
+  extremely important. Look at the file with a text editor to see
+  the format. Items in &lt;&gt; are user provided strings and
+  values to suit the texture and source.</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x12-200001r1'></a></span><span style='color:#000000'><span class='ectt-0800'>{</span></span>
+<span class='label'><a id='x12-200002r2'></a></span><span style='color:#000000'>  <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>imageCredits</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'>  <span class='ectt-0800'>:</span></span><span style='color:#000000'> <span class='ectt-0800'>{</span></span><span style='color:#000000'> <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>short</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'> <span class='ectt-0800'>:</span></span><span style='color:#000000'> <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>&lt;</span></span><span style='color:#000000'><span class='ectt-0800'>author</span></span><span style='color:#000000'> <span class='ectt-0800'>name</span></span><span style='color:#000000'><span class='ectt-0800'>&gt;</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'> <span class='ectt-0800'>,</span></span>
+<span class='label'><a id='x12-200003r3'></a></span><span style='color:#000000'>                      <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>infoUrl</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'> <span class='ectt-0800'>:</span></span><span style='color:#000000'> <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>http</span></span><span style='color:#000000'><span class='ectt-0800'>://&lt;</span></span><span style='color:#000000'><span class='ectt-0800'>mysite</span></span><span style='color:#000000'><span class='ectt-0800'>.</span></span><span style='color:#000000'><span class='ectt-0800'>org</span></span><span style='color:#000000'><span class='ectt-0800'>&gt;</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span>
+<span class='label'><a id='x12-200004r4'></a></span><span style='color:#000000'>                    <span class='ectt-0800'>},</span></span>
+<span class='label'><a id='x12-200005r5'></a></span><span style='color:#000000'>  <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>imageUrl</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'>      <span class='ectt-0800'>:</span></span><span style='color:#000000'> <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>&lt;</span></span><span style='color:#000000'><span class='ectt-0800'>myPhoto</span></span><span style='color:#000000'><span class='ectt-0800'>.</span></span><span style='color:#000000'><span class='ectt-0800'>png</span></span><span style='color:#000000'><span class='ectt-0800'>&gt;</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>,</span></span>
+<span class='label'><a id='x12-200006r6'></a></span><span style='color:#000000'>  <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>worldCoords</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'>   <span class='ectt-0800'>:</span></span><span style='color:#000000'> <span class='ectt-0800'>[[[</span></span><span style='color:#000000'> <span class='ectt-0800'>X0</span></span><span style='color:#000000'><span class='ectt-0800'>,</span></span><span style='color:#000000'> <span class='ectt-0800'>Y0</span></span><span style='color:#000000'><span class='ectt-0800'>],</span></span><span style='color:#000000'> <span class='ectt-0800'>[</span></span><span style='color:#000000'> <span class='ectt-0800'>X1</span></span><span style='color:#000000'><span class='ectt-0800'>,</span></span><span style='color:#000000'> <span class='ectt-0800'>Y1</span></span><span style='color:#000000'><span class='ectt-0800'>],</span></span><span style='color:#000000'> <span class='ectt-0800'>[</span></span><span style='color:#000000'> <span class='ectt-0800'>X2</span></span><span style='color:#000000'><span class='ectt-0800'>,</span></span><span style='color:#000000'> <span class='ectt-0800'>Y2</span></span><span style='color:#000000'><span class='ectt-0800'>],</span></span><span style='color:#000000'> <span class='ectt-0800'>[</span></span><span style='color:#000000'> <span class='ectt-0800'>X3</span></span><span style='color:#000000'><span class='ectt-0800'>,</span></span><span style='color:#000000'> <span class='ectt-0800'>Y3</span></span><span style='color:#000000'><span class='ectt-0800'>]</span></span><span style='color:#000000'> <span class='ectt-0800'>]],</span></span>
+<span class='label'><a id='x12-200007r7'></a></span><span style='color:#000000'>  <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>textureCoords</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'> <span class='ectt-0800'>:</span></span><span style='color:#000000'> <span class='ectt-0800'>[[[</span></span><span style='color:#000000'> <span class='ectt-0800'>0,0],[1,0],[1,1],[0,1]]],</span></span>
+<span class='label'><a id='x12-200008r8'></a></span><span style='color:#000000'>  <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>minResolution</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'> <span class='ectt-0800'>:</span></span><span style='color:#000000'> <span class='ectt-0800'>0.2148810463,</span></span>
+<span class='label'><a id='x12-200009r9'></a></span><span style='color:#000000'>  <span class='ectt-0800'>"</span></span><span style='color:#000000'><span class='ectt-0800'>maxBrightness</span></span><span style='color:#000000'><span class='ectt-0800'>"</span></span><span style='color:#000000'> <span class='ectt-0800'>:</span></span><span style='color:#000000'> <span class='ectt-0800'>&lt;</span></span><span style='color:#000000'><span class='ectt-0800'>mag</span></span><span style='color:#000000'><span class='ectt-0800'>&gt;</span></span>
+<span class='label'><a id='x12-200010r10'></a></span><span style='color:#000000'><span class='ectt-0800'>},</span></span>
+   
+<span class='label'><a id='x12-200011r11'></a></span></pre>
+<!-- l. 329 -->
+  <p class='indent'><span class='ptmr8t-'>where</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>worldCoords</span></dt>
+    <dd class='description'>
+      <!-- l. 332 -->
+      <p class='noindent'><span class='ptmr8t-'>Decimal numerical
+      values of the J2000 coordinates (RA and dec both in degrees)
+      of the corners of the texture. These values are usually given
+      to 4 decimal places.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>textureCoords</span></dt>
+    <dd class='description'>
+      <!-- l. 333 -->
+      <p class='noindent'><span class='ptmr8t-'>Where 0,0 is South
+      Left, 1,0 the South Right, 1,1 North Right, 0,1 North Left
+      corners of the texture.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>minResolution</span></dt>
+    <dd class='description'>
+      <!-- l. 334 -->
+      <p class='noindent'><span class='ptmr8t-'>UNDOCUMENTED VALUE!
+      Sorry!</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>maxBrightness</span></dt>
+    <dd class='description'>
+      <!-- l. 335 -->
+      <p class='noindent'><span class='ptmr8t-'>total object
+      brightness, magnitude</span></p>
+    </dd>
+  </dl><!-- l. 339 -->
+  <p class='indent'><span class='ptmr8t-'>Calculating of the
+  coordinates of the corners of the images (plate solving) is a
+  time consuming project and needs to be fine tuned from the screen
+  display. As most images will be two dimensional, display on a
+  spherical display will limit the size to about 1 degree before
+  distortion becomes evident. Larger images should be sectioned
+  into a mosaic of smaller textures for a more accurate
+  display.</span></p><!-- l. 346 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='modifying-outlinesdat'><span class='titlemark'><span class='ptmr8t-'>8.1.4</span></span> <a id='x12-2010008.1.4'></a><span class='ptmr8t-'>Modifying
+  outlines.dat</span></h4><!-- l. 349 -->
+  <p class='noindent'><span class='ptmr8t-'>Each line in the
+  file </span><span class='ectt-1000'>outlines.dat
+  </span><span class='ptmr8t-'>contains three “columns” of data for
+  outline elements. The structure for each line is as
+  follows:</span></p><!-- l. 351 -->
+  <p class='noindent'></p>
+  <table class='tabular' id='TBL-26'>
+    <colgroup id='TBL-26-1g'>
+      <col id='TBL-26-1' />
+    </colgroup>
+    <colgroup id='TBL-26-2g'>
+      <col id='TBL-26-2' />
+    </colgroup>
+    <colgroup id='TBL-26-3g'>
+      <col id='TBL-26-3' />
+    </colgroup>
+    <colgroup id='TBL-26-4g'>
+      <col id='TBL-26-4' />
+    </colgroup>
+    <tr id='TBL-26-1-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-26-1-1' style='white-space:nowrap; text-align:right;'><span class='ptmri8t-'>Offset</span></td>
+      <td class='td11' id='TBL-26-1-2' style='white-space:nowrap; text-align:right;'><span class='ptmri8t-'>Length</span></td>
+      <td class='td11' id='TBL-26-1-3' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Type</span></td>
+      <td class='td11' id='TBL-26-1-4' style='white-space:normal; text-align:left;'>
+        <!-- l. 360 -->
+        <p class='noindent'><span class='ptmri8t-'>Description</span></p>
+      </td>
+    </tr>
+    <tr id='TBL-26-2-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-26-2-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>0</span></td>
+      <td class='td11' id='TBL-26-2-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>8</span></td>
+      <td class='td11' id='TBL-26-2-3' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>%d</span></td>
+      <td class='td11' id='TBL-26-2-4' style='white-space:normal; text-align:left;'>
+        <!-- l. 360 -->
+        <p class='noindent'><span class='ptmr8t-'>Right ascension
+        (decimal hours)</span></p>
+      </td>
+    </tr>
+    <tr id='TBL-26-3-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-26-3-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>10</span></td>
+      <td class='td11' id='TBL-26-3-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>18</span></td>
+      <td class='td11' id='TBL-26-3-3' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>%d</span></td>
+      <td class='td11' id='TBL-26-3-4' style='white-space:normal; text-align:left;'>
+        <!-- l. 360 -->
+        <p class='noindent'><span class='ptmr8t-'>Declination
+        (decimal degrees)</span></p>
+      </td>
+    </tr>
+    <tr id='TBL-26-4-' style='vertical-align:baseline;'>
+      <td class='td11' id='TBL-26-4-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>20</span></td>
+      <td class='td11' id='TBL-26-4-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>60</span></td>
+      <td class='td11' id='TBL-26-4-3' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>%s</span></td>
+      <td class='td11' id='TBL-26-4-4' style='white-space:normal; text-align:left;'>
+        <!-- l. 360 -->
+        <p class='noindent'><span class='ptmr8t-'>Command</span></p>
+      </td>
+    </tr>
+    
+  </table><!-- l. 362 -->
+  <p class='noindent'><span class='ptmr8t-'>Coordinates for each
+  point of outline is represented in the equatorial coordinate
+  system for epoch J2000.0. The possible values of the third
+  “column” (</span><span class='ptmri8t-'>Command</span><span class='ptmr8t-'>) are:</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>start</span></dt>
+    <dd class='description'>
+      <!-- l. 365 -->
+      <p class='noindent'><span class='ptmr8t-'>This command marks
+      a start point of the outline. This command should also
+      contain the designation of the deep-sky object.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>vertex</span></dt>
+    <dd class='description'>
+      <!-- l. 366 -->
+      <p class='noindent'><span class='ptmr8t-'>This command marks
+      an intermediate point of the outline.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>end</span></dt>
+    <dd class='description'>
+      <!-- l. 367 -->
+      <p class='noindent'><span class='ptmr8t-'>This command marks
+      an end point of the outline.</span></p>
+    </dd>
+  </dl><!-- l. 371 -->
+  <p class='indent'><span class='ptmr8t-'>Example for outline of
+  M42:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x12-201001r1'></a></span><span style='color:#000000'><span class='ectt-1000'>05.56401</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.49880</span></span><span style='color:#000000'> <span class='ectt-1000'>start</span></span><span style='color:#000000'>  <span class='ectt-1000'>M</span></span><span style='color:#000000'> <span class='ectt-1000'>42</span></span>
+<span class='label'><a id='x12-201002r2'></a></span><span style='color:#000000'><span class='ectt-1000'>05.56759</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.39201</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201003r3'></a></span><span style='color:#000000'><span class='ectt-1000'>05.56635</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.31749</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201004r4'></a></span><span style='color:#000000'><span class='ectt-1000'>05.57158</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.21922</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201005r5'></a></span><span style='color:#000000'><span class='ectt-1000'>05.57601</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.21716</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201006r6'></a></span><span style='color:#000000'><span class='ectt-1000'>05.58830</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.30164</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201007r7'></a></span><span style='color:#000000'><span class='ectt-1000'>05.59140</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.34341</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201008r8'></a></span><span style='color:#000000'><span class='ectt-1000'>05.59028</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.37076</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201009r9'></a></span><span style='color:#000000'><span class='ectt-1000'>05.59008</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.38175</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201010r10'></a></span><span style='color:#000000'><span class='ectt-1000'>05.59581</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.37159</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201011r11'></a></span><span style='color:#000000'><span class='ectt-1000'>05.59943</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.47123</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201012r12'></a></span><span style='color:#000000'><span class='ectt-1000'>05.59912</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.65838</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201013r13'></a></span><span style='color:#000000'><span class='ectt-1000'>05.59520</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.73212</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201014r14'></a></span><span style='color:#000000'><span class='ectt-1000'>05.58490</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.68102</span></span><span style='color:#000000'> <span class='ectt-1000'>vertex</span></span>
+<span class='label'><a id='x12-201015r15'></a></span><span style='color:#000000'><span class='ectt-1000'>05.56948</span></span><span style='color:#000000'> <span class='ectt-1000'>-05.57675</span></span><span style='color:#000000'> <span class='ectt-1000'>end</span></span>
+   
+<span class='label'><a id='x12-201016r16'></a></span></pre>
+<!-- l. 390 -->
+  <p class='indent'><span class='ptmr8t-'>The format of the
+  file </span><span class='ectt-1000'>outlines.dat
+  </span><span class='ptmr8t-'>is compatible with the similar file of
+  the </span><span class='pagd8t-'>SkyChart (Cartes du Ciel)
+  </span><span class='ptmr8t-'>planetarium.</span></p><!-- l. 393 -->
+  <p class='indent'></p>
+  <h3 class='sectionHead' id='adding-extra-nebula-images'><span class='titlemark'><span class='ptmr8t-'>8.2</span></span> <a id='x12-2020008.2'></a><span class='ptmr8t-'>Adding Extra Nebula
+  Images</span></h3><!-- l. 396 -->
+  <p class='noindent'><span class='ptmr8t-x-x-120'>Glenn
+  Newell</span></p>
+  <figure class='figure' id='-screen-shot-of-nebula-images-displayed-in-stellarium'>
+    <a id='x12-202001r1'></a> <!-- l. 399 -->
+    <p class='noindent'><img alt='PIC' height='189' src='Images//nebula-display.jpg' width='443' /></p>
+    <figcaption class='caption'>
+      <span class='id'>Figure 8.1: </span><span class='content'>Screen shot of nebula images displayed in
+      Stellarium</span>
+    </figcaption><!-- tex4ht:label?: x12-202001r1  -->
+  </figure><!-- l. 405 -->
+  <p class='noindent'><span class='ptmr8t-'>In previous versions of
+  this guide, the technique for preparing Deep Space Object (DSO)
+  images for inclusion in Stellarium involved </span><span class='ptmri8t-'>plate solving </span><span class='ptmr8t-'>the image
+  to find its center on the sky, and then calculating the corners
+  of the image in the World Coordinate System
+  (WCS</span><span class='footnote-mark'><a href='#fn12x9' id='fn12x9-bk'><sup class='textsuperscript'>12</sup></a></span><a id='x12-202002f12'></a><span class='ptmr8t-'>)
+  using the scale of the image, arc-seconds/pixel.</span></p>
+  <!-- l. 413 -->
+  <p class='indent'><span class='ptmr8t-'>The problem with that
+  approach is that it did not account for any spatial distortion in
+  the image, due to telescope optics or sensor tilt, etc. This
+  resulted in a labor intensive manual process of trial and error
+  to adjust the WCS corners of the image until the stars in the
+  image aligned with those displayed in Stellarium.</span></p>
+  <!-- l. 419 -->
+  <p class='indent'><span class='ptmr8t-'>Fortunately, this problem
+  has been solved for us by astronomers with similar needs,
+  extending </span><span class='ptmri8t-'>FITS</span><span class='footnote-mark'><a href='#fn13x9' id='fn13x9-bk'><sup class='textsuperscript'>13</sup></a></span><a id='x12-202003f13'></a>
+  <span class='ptmr8t-'>file headers to include information on how
+  to map every pixel in an image correctly onto WCS coordinates.
+  This information can be added to your image when you plate solve
+  it on </span><span class='pagd8t-'>nova.astrometry.net</span><span class='ptmr8t-'>, or
+  similar services (local copies of </span><span class='pagd8t-'>astrometry.net</span><span class='ptmr8t-'>, such
+  as </span><span class='pagd8t-'>ansvr</span><span class='ptmr8t-'>, or in </span><span class='pagd8t-'>Pixinsight</span><span class='ptmr8t-'>, etc.). This
+  system of correcting for distortions in astronomical images was
+  refined for the Spitzer Space Telescope</span><span class='footnote-mark'><a href='#fn14x9' id='fn14x9-bk'><sup class='textsuperscript'>14</sup></a></span><a id='x12-202004f14'></a><span class='ptmr8t-'>.</span></p>
+  <!-- l. 431 -->
+  <p class='indent'><span class='ptmr8t-'>It is now possible to
+  utilize this pixel to WCS transformation data included in plate
+  solved images to prepare images for Stellarium that map perfectly
+  to the Stellarium sky without manual WCS corner
+  adjustments.</span></p><!-- l. 436 -->
+  <p class='indent'><span class='ptmr8t-'>There are
+  </span><span class='pagd8t-'>Python </span><span class='ptmr8t-'>libraries, namely </span><span class='pagd8t-'>astropy </span><span class='ptmr8t-'>and a related
+  “channel” </span><span class='pagd8t-'>astroquery</span><span class='ptmr8t-'>, that can
+  automate some or all of the needed steps, and there are both
+  manual and fully automated scripts for that purpose available on
+  Stellarium’s GitHub site. These scripts can be run on Windows,
+  Mac, or Linux platforms, using the </span><span class='pagd8t-'>Anaconda Python </span><span class='ptmr8t-'>distribution.</span></p><!-- l. 443 -->
+  <p class='indent'><span class='ptmr8t-'>Nowadays, you can quickly
+  plate solve deep space images and add them to the custom texture
+  module using the Nebula Textures plugin (see section</span>
+  <a href='guidech13.html#nebula-textures-plugin'><span class='ptmr8t-'>13.12</span>
+  <!-- tex4ht:ref: sec:plugins:NebulaTextures  --></a><span class='ptmr8t-'>).</span></p>
+  <h4 class='subsectionHead' id='image-requirements-for-inclusion-in-stellarium'><span class='titlemark'><span class='ptmr8t-'>8.2.1</span></span> <a id='x12-2030008.2.1'></a><span class='ptmr8t-'>Image requirements
+  for inclusion in Stellarium</span></h4><!-- l. 449 -->
+  <p class='noindent'><span class='ptmr8t-'>The final image must be
+  aligned with the equatorial (J2000.0) coordinate system so that
+  north is directly up and not inverted side to side or up and down
+  as can happen with photos taken with a diagonal mirror in the
+  path (In the WCS system, “Parity” must be 1.)</span></p>
+  <!-- l. 454 -->
+  <p class='indent'><span class='ptmr8t-'>Next you will need to
+  crop and/or re-scale the picture, setting the main feature at the
+  center and making the cropped size a power of 2, e.g. 64,
+  128, 256, 512, 1024 or 2048 pixels square (or elongated
+  like </span><span class='zptmcm7t-'>512</span><span class='zptmcm7y-'>×</span><span class='zptmcm7t-'>1024</span><span class='ptmr8t-'>). If this
+  requirement is not met, your textures may not be visible, or
+  graphics performance may be seriously impacted on some systems.
+  Textures larger than 2048 may only be supported on high-end
+  hardware. Images must be in PNG format. When cropping, make sure
+  you leave at least six prominent background stars for
+  </span><span class='ptmri8t-'>plate solving</span><span class='ptmr8t-'>). The next step is to process your photo to make the
+  background black, really black. This will ensure that your
+  background will meld with the Stellarium background and not be
+  noticed as ugly gray square. Do not use “transparent” pixels
+  available in the PNG format as they will show as white, not
+  black, in Stellarium.</span></p><!-- l. 468 -->
+  <p class='indent'><span class='ptmr8t-'>Images covering more than
+  10 degrees of sky should be divided into separate images, and
+  images with pixel scales less than 1 arc-sec per pixel should be
+  re-scaled so as to have a pixel scale of 1 arc-sec per pixel or
+  larger.</span></p><!-- l. 473 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='processing-requirements'><span class='titlemark'><span class='ptmr8t-'>8.2.2</span></span> <a id='x12-2040008.2.2'></a><span class='ptmr8t-'>Processing
+  requirements</span></h4>
+  <ul class='itemize1'>
+    <li class='itemize'><span class='pagd8t-'>Python 3.7
+      </span><span class='ptmr8t-'>(Anaconda 64 bit
+      installer</span><span class='footnote-mark'><a href='#fn15x9' id='fn15x9-bk'><sup class='textsuperscript'>15</sup></a></span><a id='x12-204001f15'></a><span class='ptmr8t-'>) During
+      installation, follow directions, taking defaults to install
+      for just your user (vs. everyone on your
+      computer)</span></li>
+    <li class='itemize'><span class='pagd8t-'>Astropy
+      </span><span class='ptmr8t-'>(included in Anaconda)</span></li>
+    <li class='itemize'>
+      <!-- l. 482 -->
+      <p class='noindent'><span class='pagd8t-'>Astroquery
+      </span><span class='ptmr8t-'>(latest version) To install on Windows,
+      open an “Anaconda Prompt”. On Mac and Linux, just open a
+      terminal. At the prompt, enter:</span></p>
+      <pre class='listings'>
+<span class='label'><a id='x12-204002r1'></a></span><span style='color:#000000'>    <span class='ectt-1000'>pip</span></span><span style='color:#000000'> <span class='ectt-1000'>install</span></span><span style='color:#000000'> <span class='ectt-1000'>--</span></span><span style='color:#000000'><span class='ectt-1000'>pre</span></span><span style='color:#000000'> <span class='ectt-1000'>--</span></span><span style='color:#000000'><span class='ectt-1000'>upgrade</span></span><span style='color:#000000'> <span class='ectt-1000'>astroquery</span></span>
+<span class='label'><a id='x12-204003r2'></a></span><span style='color:#000000'>  
+     
+</span><span class='label'><a id='x12-204004r3'></a></span></pre>
+    </li>
+    <li class='itemize'>
+      <!-- l. 488 -->
+      <p class='noindent'><span class='ptmr8t-'>For the fully
+      automated process:</span></p>
+      <ul class='itemize2'>
+        <li class='itemize'>
+          <!-- l. 490 -->
+          <p class='noindent'><span class='ptmr8t-'>An API Key from
+          your account at</span> <a class='url' href='https://nova.astrometry.net'><span class='ectt-1000'>https://nova.astrometry.net</span></a><span class='ptmr8t-'>:</span></p>
+          <ul class='itemize3'>
+            <li class='itemize'><span class='ptmr8t-'>Create an
+              account (or log in with google, etc.) at</span>
+              <a class='url' href='https://nova.astrometry.net'><span class='ectt-1000'>https://nova.astrometry.net</span></a></li>
+            <li class='itemize'><span class='ptmr8t-'>On the API
+              tab, copy your API key (shown in green)</span></li>
+            <li class='itemize'><span class='ptmr8t-'>Using a
+              text editor (e.g., </span><span class='pagd8t-'>Notepad++ </span><span class='ptmr8t-'>on
+              Windows, </span><span class='pagd8t-'>BBEdit
+              </span><span class='ptmr8t-'>on macOS), paste that key over
+              the </span><span class='ectt-1000'>X</span><span class='ptmr8t-'>’s
+              in </span><span class='ectt-1000'>Stellarium_Nebulae_Images_Prep.py</span><span class='ptmr8t-'>’s
+              </span><span class='ectt-1000'>ast.api_key =
+              ’XXXXXXXXXXXXXXXX’</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class='itemize'>
+      <!-- l. 500 -->
+      <p class='noindent'><span class='ptmr8t-'>For the more manual
+      process:</span></p>
+      <ul class='itemize2'>
+        <li class='itemize'><span class='ptmr8t-'>Images plate
+          solved at</span> <a class='url' href='https://nova.astrometry.net'><span class='ectt-1000'>https://nova.astrometry.net</span></a>
+          <span class='ptmr8t-'>(or </span><span class='pagd8t-'>Pixinsight </span><span class='ptmr8t-'>– not
+          yet tested) so that WCS data is created</span></li>
+        <li class='itemize'><span class='ptmr8t-'>Graphics
+          software to flip, rotate, scale, etc. and save as
+          </span><span class='ectt-1000'>.png</span><span class='ptmr8t-'>, e.g., </span><span class='pagd8t-'>Photoshop</span><span class='ptmr8t-'>,
+          </span><span class='pagd8t-'>GIMP</span><span class='ptmr8t-'>, </span><span class='pagd8t-'>Pixinsight</span><span class='ptmr8t-'>,
+          etc.</span></li>
+      </ul>
+    </li>
+  </ul><!-- l. 507 -->
+  <p class='noindent'></p>
+  <h5 class='subsubsectionHead' id='script-and-shortcut-placement'><span class='titlemark'><span class='ptmr8t-'>8.2.2.1</span></span> <a id='x12-2050008.2.2.1'></a><span class='ptmr8t-'>Script and Shortcut
+  placement</span></h5><!-- l. 509 -->
+  <p class='noindent'><span class='ptmr8t-'>Download the Python
+  scripts from Stellarium’s site at Github</span><span class='footnote-mark'><a href='#fn16x9' id='fn16x9-bk'><sup class='textsuperscript'>16</sup></a></span><a id='x12-205001f16'></a><span class='ptmr8t-'>:</span></p>
+  <ul class='itemize1'>
+    <li class='itemize'><span class='ectt-1000'>WCS_corners.py </span><span class='ptmr8t-'>script</span></li>
+    <li class='itemize'><span class='ectt-1000'>Stellarium_Nebulae_Image_Prep.py
+      </span><span class='ptmr8t-'>script</span></li>
+  </ul>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Windows</span></dt>
+    <dd class='description'>
+      <!-- l. 515 -->
+      <p class='noindent'></p>
+      <ul class='itemize1'>
+        <li class='itemize'><span class='ptmr8t-'>Place the
+          two </span><span class='ectt-1000'>.py
+          </span><span class='ptmr8t-'>and </span><span class='ectt-1000'>.bat </span><span class='ptmr8t-'>scripts
+          into </span><span class='ectt-1000'>%USERPROFILE%\Anaconda3\</span></li>
+        <li class='itemize'><span class='ptmr8t-'>Place the two
+          Shortcuts on your desktop or an </span><span class='ectt-1000'>astro tools </span><span class='ptmr8t-'>folder (optional)</span></li>
+        <li class='itemize'><span class='ptmr8t-'>You can now
+          drag and drop one or more images or </span><span class='ectt-1000'>wcs.fits </span><span class='ptmr8t-'>files
+          onto the shortcuts (or </span><span class='ectt-1000'>.bat </span><span class='ptmr8t-'>scripts)
+          for processing</span></li>
+      </ul>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Mac</span></dt>
+    <dd class='description'>
+      <!-- l. 521 -->
+      <p class='noindent'></p>
+      <ul class='itemize1'>
+        <li class='itemize'><span class='ptmr8t-'>Place the
+          two </span><span class='ectt-1000'>.py
+          </span><span class='ptmr8t-'>script files in the
+          </span><span class='ectt-1000'>anaconda3 </span><span class='ptmr8t-'>directory, which should be inside your home
+          directory (the directory with your username).</span></li>
+        <li class='itemize'><span class='ptmr8t-'>Place the
+          two </span><span class='ectt-1000'>.app
+          </span><span class='ptmr8t-'>files on your desktop or an
+          </span><span class='ectt-1000'>astro tools </span><span class='ptmr8t-'>folder (optional)</span></li>
+        <li class='itemize'><span class='ptmr8t-'>You can now
+          drag and drop one or more images or </span><span class='ectt-1000'>wcs.fits </span><span class='ptmr8t-'>files
+          onto the </span><span class='pagd8t-'>Automator
+          </span><span class='ptmr8t-'>app icons for processing</span></li>
+      </ul>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Linux</span></dt>
+    <dd class='description'>
+      <!-- l. 527 -->
+      <p class='noindent'></p>
+      <ul class='itemize1'>
+        <li class='itemize'><span class='ptmr8t-'>Place the
+          two </span><span class='ectt-1000'>.py
+          </span><span class='ptmr8t-'>script files in the
+          </span><span class='ectt-1000'>anaconda3 </span><span class='ptmr8t-'>directory, which should be inside your home
+          directory (the directory with your username).</span></li>
+        <li class='itemize'><span class='ptmr8t-'>Place the
+          two </span><span class='ectt-1000'>.desktop
+          </span><span class='ptmr8t-'>files on your desktop or an
+          </span><span class='ectt-1000'>astro tools </span><span class='ptmr8t-'>folder (optional)</span></li>
+        <li class='itemize'><span class='ptmr8t-'>You can now
+          drag and drop one or more images or </span><span class='ectt-1000'>wcs.fits </span><span class='ptmr8t-'>files
+          onto the desktop icons for processing</span></li>
+      </ul>
+    </dd>
+  </dl><!-- l. 535 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='manual-processing'><span class='titlemark'><span class='ptmr8t-'>8.2.3</span></span> <a id='x12-2060008.2.3'></a><span class='ptmr8t-'>Manual
+  processing</span></h4><!-- l. 538 -->
+  <p class='noindent'><span class='ptmr8t-'>We present the more
+  manual of the two workflows and script first, </span><span class='pagd8t-'>WCS_Corners.py</span><span class='ptmr8t-'>, so you
+  understand the process, before introducing the completely
+  automated image processing pipeline. It is also possible that if
+  plate solving fails in the fully automated script, you could
+  continue, using this manual process:</span></p>
+  <figure class='figure' id='-online-plate-solving'>
+    <a id='x12-206001r2'></a> <!-- l. 545 -->
+    <p class='noindent'><img alt='PIC' height='287' src='Images//dso-add-1.jpg' width='443' /></p>
+    <figcaption class='caption'>
+      <span class='id'>Figure 8.2: </span><span class='content'>Online plate solving</span>
+    </figcaption><!-- tex4ht:label?: x12-206001r2  -->
+  </figure>
+  <figure class='figure' id='-python-processing-if-you-just-leave-a-space-after-python-wcscornerspy-you-can-drag-and-drop-your-wcsfits-file-into-windows-anaconda-prompt-window'>
+    <a id='x12-206002r3'></a> <!-- l. 550 -->
+    <p class='noindent'><img alt='PIC' height='186' src='Images//dso-add-2.png' width='443' /></p>
+    <figcaption class='caption'>
+      <span class='id'>Figure 8.3: </span><span class='content'>Python processing. If you just leave a space after
+      <span class='ectt-1095'>python WCS_corners.py</span>, you can
+      drag and drop your <span class='ectt-1095'>wcs.fits</span>
+      file into Windows’ Anaconda Prompt window.</span>
+    </figcaption><!-- tex4ht:label?: x12-206002r3  -->
+  </figure>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Plate Solve</span></dt>
+    <dd class='description'>
+      <!-- l. 557 -->
+      <p class='noindent'></p>
+      <ul class='itemize1'>
+        <li class='itemize'><span class='ptmr8t-'>Plate solve
+          your image @</span> <a class='url' href='nova.astrometry.net'><span class='ectt-1000'>nova.astrometry.net</span></a><span class='ptmr8t-'>(Fig. </span><a href='#-online-plate-solving'><span class='ptmr8t-'>8.2</span>
+          <!-- tex4ht:ref: fig:dso:adding_images:manual:plate-solving  --></a><span class='ptmr8t-'>)</span></li>
+        <li class='itemize'><span class='ptmr8t-'>Note
+          </span><span class='ptmri8t-'>pixel scale </span><span class='ptmr8t-'>and </span><span class='ptmri8t-'>orientation</span></li>
+      </ul>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Adjust Parity</span></dt>
+    <dd class='description'>
+      <!-- l. 562 -->
+      <p class='noindent'></p>
+      <ul class='itemize1'>
+        <li class='itemize'><span class='ptmr8t-'>Download
+          the </span><span class='ectt-1000'>wcs.fits
+          </span><span class='ptmr8t-'>file from the “Results” page and
+          run </span><span class='pagd8t-'>WCS_Corners.py
+          </span><span class='ptmr8t-'>on it (Fig. </span><a href='#-python-processing-if-you-just-leave-a-space-after-python-wcscornerspy-you-can-drag-and-drop-your-wcsfits-file-into-windows-anaconda-prompt-window'><span class='ptmr8t-'>8.3</span>
+          <!-- tex4ht:ref: fig:dso:adding_images:manual:python  --></a><span class='ptmr8t-'>).</span></li>
+        <li class='itemize'><span class='ptmr8t-'>If
+          </span><span class='ptmri8t-'>Parity </span><span class='ptmr8t-'>is -1, flip your image horizontally (do this
+          before rotate step below)</span></li>
+      </ul>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Rotate</span></dt>
+    <dd class='description'>
+      <!-- l. 567 -->
+      <p class='noindent'><span class='ptmr8t-'>Rotate your image
+      so “up” is exactly “North”. i.e., if the orientation of your
+      image was “261 degrees East of North” then rotate your image
+      261 degrees CW.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>“Blacken” Sky</span></dt>
+    <dd class='description'>
+      <!-- l. 569 -->
+      <p class='noindent'><span class='ptmr8t-'>Fill in the blank
+      areas of your rotated image with black pixels, and set your
+      “sky” background to be black.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Crop</span></dt>
+    <dd class='description'>
+      <!-- l. 571 -->
+      <p class='noindent'><span class='ptmr8t-'>Crop your image so
+      that both </span><span class='zptmcm7m-'>x
+      </span><span class='ptmr8t-'>and </span><span class='zptmcm7m-'>y </span><span class='ptmr8t-'>dimensions are
+      powers of two pixels, e.g. </span><span class='zptmcm7t-'>512</span><span class='zptmcm7y-'>×</span><span class='zptmcm7t-'>512</span><span class='ptmr8t-'>,
+      </span><span class='zptmcm7t-'>1024</span><span class='zptmcm7y-'>×</span><span class='zptmcm7t-'>1024</span><span class='ptmr8t-'>,
+      </span><span class='zptmcm7t-'>2048</span><span class='zptmcm7y-'>×</span><span class='zptmcm7t-'>2048</span><span class='ptmr8t-'>,
+      </span><span class='zptmcm7t-'>1024</span><span class='zptmcm7y-'>×</span><span class='zptmcm7t-'>2048</span><span class='ptmr8t-'>,
+      etc.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Save PNG</span></dt>
+    <dd class='description'>
+      <!-- l. 573 -->
+      <p class='noindent'></p>
+      <ul class='itemize1'>
+        <li class='itemize'><span class='ptmr8t-'>Save your image
+          as </span><span class='ectt-1000'>.png
+          </span><span class='ptmr8t-'>file</span></li>
+        <li class='itemize'><span class='ptmr8t-'>Place a copy
+          into the </span><span class='ectt-1000'>%USERDIR%/nebulae/default </span><span class='ptmr8t-'>directory</span></li>
+      </ul>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Plate Solve final image</span></dt>
+    <dd class='description'>
+      <!-- l. 578 -->
+      <p class='noindent'></p>
+      <ul class='itemize1'>
+        <li class='itemize'><span class='ptmr8t-'>Plate Solve
+          your flipped, rotated, and cropped image again @</span>
+          <a class='url' href='nova.astrometry.net'><span class='ectt-1000'>nova.astrometry.net</span></a></li>
+        <li class='itemize'><span class='ptmr8t-'>Download the
+          new </span><span class='ectt-1000'>wcs.fits
+          </span><span class='ptmr8t-'>file.</span></li>
+      </ul>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Calculate WCS corners</span></dt>
+    <dd class='description'>
+      <!-- l. 583 -->
+      <p class='noindent'></p>
+      <ul class='itemize1'>
+        <li class='itemize'><span class='ptmr8t-'>Run
+          </span><span class='pagd8t-'>WCS_Corners.py </span><span class='ptmr8t-'>on the final </span><span class='ectt-1000'>wcs.fits </span><span class='ptmr8t-'>file</span></li>
+        <li class='itemize'><span class='ptmr8t-'>Edit
+          Stellarium’s </span><span class='ectt-1000'>textures.json </span><span class='ptmr8t-'>with the image file name and the generated
+          world coordinates</span></li>
+      </ul>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Finalize image</span></dt>
+    <dd class='description'>
+      <!-- l. 588 -->
+      <p class='noindent'><span class='ptmr8t-'>Try to minimize the
+      number of stars visible around your nebula in your image.
+      Stellarium draws its own stars, and a rectangle of excessive
+      stars may look bad. Just blacken them out.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Restart Stellarium</span></dt>
+    <dd class='description'>
+      <!-- l. 590 -->
+      <p class='noindent'><span class='ptmr8t-'>View your image in
+      Stellarium (and adjust </span><span class='ectt-1000'>maxBrightness </span><span class='ptmr8t-'>in </span><span class='ectt-1000'>textures.json </span><span class='ptmr8t-'>if
+      needed)</span></p>
+    </dd>
+  </dl><!-- l. 595 -->
+  <p class='indent'><span class='ptmr8t-'>Some additional
+  information you should be aware of:</span></p>
+  <ul class='itemize1'>
+    <li class='itemize'>
+      <!-- l. 597 -->
+      <p class='noindent'><span class='ptmr8t-'>Images in
+      Stellarium are NOT tied to an object, just placed on the sky
+      by </span><span class='ectt-1000'>worldCoords</span></p>
+      <ul class='itemize2'>
+        <li class='itemize'><span class='ptmr8t-'>So multiple
+          image can overlap. E.g., the bubble nebula has
+          overlapping textures</span></li>
+        <li class='itemize'><span class='ptmr8t-'>Black is
+          rendered transparent</span></li>
+        <li class='itemize'><span class='ptmr8t-'>“Transparent”
+          areas of </span><span class='ectt-1000'>.png
+          </span><span class='ptmr8t-'>show as white</span></li>
+      </ul>
+    </li>
+    <li class='itemize'><span class='ptmr8t-'>See
+      section </span><a href='guidech5.html#directories'><span class='ptmr8t-'>5.1</span>
+      <!-- tex4ht:ref: sec:Directories  --></a> <span class='ptmr8t-'>on Directories for where to put your own copy of
+      the default images + yours, so yours won’t get overwritten by
+      Stellarium Updates</span></li>
+    <li class='itemize'><span class='ptmr8t-'>If plate solve
+      fails: adjust gamma/blackpoint so “only” stars are showing
+      (Fig. </span><a href='#-reduce-gamma-to-temporarily-help-the-plate-solving-algorithm-finding-stars'><span class='ptmr8t-'>8.4</span>
+      <!-- tex4ht:ref: fig:dso:adding_images:manual:gamma  --></a><span class='ptmr8t-'>)</span></li>
+  </ul>
+  <figure class='figure' id='-reduce-gamma-to-temporarily-help-the-plate-solving-algorithm-finding-stars'>
+    <a id='x12-206003r4'></a>
+    <div class='tabular'>
+      <table class='tabular' id='TBL-27'>
+        <colgroup id='TBL-27-1g'>
+          <col id='TBL-27-1' />
+          <col id='TBL-27-2' />
+          <col id='TBL-27-3' />
+        </colgroup>
+        <tr id='TBL-27-1-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-27-1-1' style='white-space:nowrap; text-align:center;'><img alt='PIC' height='168' src='Images//dso-add-gamma1.png' width='168' /></td>
+          <td class='td11' id='TBL-27-1-2' style='white-space:nowrap; text-align:center;'><span class='zptmcm7y-x-x-109'>→</span></td>
+          <td class='td11' id='TBL-27-1-3' style='white-space:nowrap; text-align:center;'><img alt='PIC' height='168' src='Images//dso-add-gamma2.png' width='168' /></td>
+        </tr>
+      </table>
+    </div>
+    <figcaption class='caption'>
+      <span class='id'>Figure 8.4: </span><span class='content'>Reduce gamma to temporarily help the plate solving
+      algorithm finding stars.</span>
+    </figcaption><!-- tex4ht:label?: x12-206003r4  -->
+  </figure><!-- l. 617 -->
+  <p class='indent'><span class='ptmr8t-'>Stellarium keyboard
+  shortcuts you may find useful when adding images:</span></p>
+  <div class='tabular'>
+    <table class='tabular' id='TBL-28'>
+      <colgroup id='TBL-28-1g'>
+        <col id='TBL-28-1' />
+        <col id='TBL-28-2' />
+      </colgroup>
+      <tr id='TBL-28-1-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-28-1-1' style='white-space:nowrap; text-align:center;'><span class='fbox'><span class='pagd8t-'>F3</span></span></td>
+        <td class='td11' id='TBL-28-1-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>brings up
+        object search – Tab through search results</span></td>
+      </tr>
+      <tr id='TBL-28-2-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-28-2-1' style='white-space:nowrap; text-align:center;'><span class='fbox'><span class='pagd8t-'>G</span></span></td>
+        <td class='td11' id='TBL-28-2-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>to remove
+        ground (in case your object is currently behind the
+        landscape)</span></td>
+      </tr>
+      <tr id='TBL-28-3-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-28-3-1' style='white-space:nowrap; text-align:center;'><span class='fbox'><span class='pagd8t-'>A</span></span></td>
+        <td class='td11' id='TBL-28-3-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>to remove
+        atmosphere (in case it is daytime)</span></td>
+      </tr>
+      <tr id='TBL-28-4-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-28-4-1' style='white-space:nowrap; text-align:center;'><span class='fbox'><span class='pagd8t-'>I</span></span></td>
+        <td class='td11' id='TBL-28-4-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>to toggle
+        nebulae images on and off – use to test star
+        alignment</span></td>
+      </tr>
+      <tr id='TBL-28-5-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-28-5-1' style='white-space:nowrap; text-align:center;'><span class='fbox'><span class='pagd8t-'>M</span></span></td>
+        <td class='td11' id='TBL-28-5-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>to toggle
+        Milky Way on and off</span></td>
+      </tr>
+      <tr id='TBL-28-6-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-28-6-1' style='white-space:nowrap; text-align:center;'><span class='fbox'><span class='pagd8t-'>/</span></span></td>
+        <td class='td11' id='TBL-28-6-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>to zoom
+        into selected object</span></td>
+      </tr>
+      <tr id='TBL-28-7-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-28-7-1' style='white-space:nowrap; text-align:center;'><span class='fbox'><span class='pagd8t-'>'</span></span></td>
+        <td class='td11' id='TBL-28-7-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>to zoom
+        back out</span></td>
+      </tr>
+    </table>
+  </div>
+  <h4 class='subsectionHead' id='automated-processing'><span class='titlemark'><span class='ptmr8t-'>8.2.4</span></span> <a id='x12-2070008.2.4'></a><span class='ptmr8t-'>Automated
+  processing</span></h4>
+  <figure class='figure' id='-automated-python-processing-with-stellariumnebulaeimagepreppy'>
+    <a id='x12-207001r5'></a> <!-- l. 634 -->
+    <p class='noindent'><img alt='PIC' height='137' src='Images//dso-add-auto-cli.png' width='443' /></p>
+    <figcaption class='caption'>
+      <span class='id'>Figure 8.5: </span><span class='content'>Automated Python processing with <span class='pagd8t-x-x-109'>Stellarium_Nebulae_Image_Prep.py</span></span>
+    </figcaption><!-- tex4ht:label?: x12-207001r5  -->
+  </figure><!-- l. 639 -->
+  <p class='indent'><span class='ptmr8t-'>With the recent addition
+  of </span><span class='pagd8t-'>astrometry.net
+  </span><span class='ptmr8t-'>queries to the Python </span><span class='pagd8t-'>astroquery </span><span class='ptmr8t-'>library it is
+  now possible to automate the entire image processing pipeline as
+  well as automatically create full </span><span class='ectt-1000'>.json </span><span class='ptmr8t-'>entries for each
+  image for inclusion in the </span><span class='ectt-1000'>textures.json </span><span class='ptmr8t-'>file. The
+  python script for this is </span><span class='pagd8t-'>Stellarium_Nebulae_Image_Prep.py</span><span class='ptmr8t-'>. Wrapper scripts </span><span class='pagd8t-'>Stellarium_Nebulae_Image_Prep.bat </span><span class='ptmr8t-'>and </span><span class='pagd8t-'>Stellarium_Nebulae_Image_Prep.sh </span><span class='ptmr8t-'>are also included so you can process multiple images at
+  once. With the desktop links you can even process one or
+  more </span><span class='ectt-1000'>.jpg </span><span class='ptmr8t-'>or </span><span class='ectt-1000'>.tiff
+  </span><span class='ptmr8t-'>files by drag and drop, on Windows, Mac,
+  and Linux systems.</span></p><!-- l. 651 -->
+  <p class='indent'><span class='ptmr8t-'>Figure </span><a href='#-automated-python-processing-with-stellariumnebulaeimagepreppy'><span class='ptmr8t-'>8.5</span>
+  <!-- tex4ht:ref: fig:dso:adding_images:auto  --></a> <span class='ptmr8t-'>is an example run of </span><span class='pagd8t-'>Stellarium_Nebulae_Image_Prep.py</span><span class='ptmr8t-'>. This converts (rotates, scales, etc.) the JPEG image
+  as seen in Fig. </span><a href='#-automatic-processing-of-a-dso-image'><span class='ptmr8t-'>8.6</span>
+  <!-- tex4ht:ref: fig:dso:adding_images:auto-result  --></a><span class='ptmr8t-'>,
+  and a </span><span class='ectt-1000'>.json </span><span class='ptmr8t-'>file for inclusion in </span><span class='ectt-1000'>textures.json </span><span class='ptmr8t-'>(Fig. </span><a href='#-json-result-from-processing-with-stellariumnebulaeimagepreppy'><span class='ptmr8t-'>8.7</span>
+  <!-- tex4ht:ref: fig:dso:adding_images:auto-json  --></a><span class='ptmr8t-'>),
+  along with two “unstretched” </span><span class='ectt-1000'>_stars.jpg </span><span class='ptmr8t-'>images used
+  for plate solving, which can be deleted.</span></p>
+  <figure class='figure' id='-automatic-processing-of-a-dso-image'>
+    <a id='x12-207002r6'></a>
+    <div class='tabular'>
+      <table class='tabular' id='TBL-29'>
+        <colgroup id='TBL-29-1g'>
+          <col id='TBL-29-1' />
+          <col id='TBL-29-2' />
+          <col id='TBL-29-3' />
+        </colgroup>
+        <tr id='TBL-29-1-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-29-1-1' style='white-space:nowrap; text-align:center;'><img alt='PIC' height='142' src='Images//dso-add-auto1.jpg' width='101' /></td>
+          <td class='td11' id='TBL-29-1-2' style='white-space:nowrap; text-align:center;'><span class='zptmcm7y-x-x-109'>→</span></td>
+          <td class='td11' id='TBL-29-1-3' style='white-space:nowrap; text-align:center;'><img alt='PIC' height='142' src='Images//dso-add-auto2.png' width='142' /></td>
+        </tr>
+      </table>
+    </div>
+    <figcaption class='caption'>
+      <span class='id'>Figure 8.6: </span><span class='content'>Automatic processing of a DSO image.</span>
+    </figcaption><!-- tex4ht:label?: x12-207002r6  -->
+  </figure>
+  <figure class='figure' id='-json-result-from-processing-with-stellariumnebulaeimagepreppy'>
+    <a id='x12-207003r7'></a> <!-- l. 670 -->
+    <p class='noindent'><img alt='PIC' height='109' src='Images//dso-add-auto-json.png' width='443' /></p>
+    <figcaption class='caption'>
+      <span class='id'>Figure 8.7: </span><span class='content'><span class='ectt-1095'>.json</span> result from
+      processing with <span class='pagd8t-x-x-109'>Stellarium_Nebulae_Image_Prep.py</span></span>
+    </figcaption><!-- tex4ht:label?: x12-207003r7  -->
+  </figure>
+  <h4 class='subsectionHead' id='troubleshooting2'><span class='titlemark'><span class='ptmr8t-'>8.2.5</span></span> <a id='x12-2080008.2.5'></a><span class='ptmr8t-'>Troubleshooting</span></h4><!-- l. 678 -->
+  <p class='noindent'><span class='ptmr8t-'>If no images show up in
+  Stellarium, chances are you have introduced one or more errors in
+  the </span><span class='ectt-1000'>textures.json
+  </span><span class='ptmr8t-'>file. You can use </span><span class='pagd8t-'>Json Lint </span><span class='footnote-mark'><a href='#fn17x9' id='fn17x9-bk'><sup class='textsuperscript'>17</sup></a></span><a id='x12-208001f17'></a>
+  <span class='ptmr8t-'>to check for problems.</span></p>
+  <!-- l. 683 -->
+  <p class='indent'><span class='ptmr8t-'>Just paste the entire
+  contents of the file in and press “Validate JSON”.</span></p>
+  <!-- l. 685 -->
+  <p class='indent'><span class='ptmr8t-'>However, the
+  original </span><span class='ectt-1000'>textures.json
+  </span><span class='ptmr8t-'>file as shipped in v0.19.1 also
+  fails:</span></p>
+  <ul class='itemize1'>
+    <li class='itemize'><span class='ptmr8t-'>Missing leading
+      zeros in front of decimal points</span></li>
+    <li class='itemize'><span class='ptmr8t-'>White space (a tab
+      in this case) before </span><span class='ectt-1000'>http </span><span class='ptmr8t-'>in
+      </span><span class='ectt-1000'>infoUrl </span><span class='ptmr8t-'>entries</span></li>
+  </ul><!-- l. 690 -->
+  <p class='noindent'><span class='ptmr8t-'>These minor issues seem
+  however not to irritate Stellarium.</span></p>
+  <div class='footnotes'>
+    <!-- l. 31 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn1x9-bk' id='fn1x9'><sup class='textsuperscript'>1</sup></a></span><span class='ptmr8t-x-x-90'>An extended edition of this catalog with over
+    one million objects may be downloaded and installed manually
+    (see section</span> <a href='guidech5.html#more-deepsky-objects'><span class='ptmr8t-x-x-90'>5.5.2</span><!-- tex4ht:ref: sec:ExtraData:DSOs  --></a><span class='ptmr8t-x-x-90'>).</span></p><!-- l. 41 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn2x9-bk' id='fn2x9'><sup class='textsuperscript'>2</sup></a></span><span class='ptmr8t-x-x-90'>The file name </span><span class='ectt-0900'>catalog-VERSION.dat </span><span class='ptmr8t-x-x-90'>is used for extended edition of DSO Catalog,
+    where </span><span class='ptmri8t-x-x-90'>VERSION
+    </span><span class='ptmr8t-x-x-90'>is version of catalog.</span></p>
+    <!-- l. 58 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn3x9-bk' id='fn3x9'><sup class='textsuperscript'>3</sup></a></span><span class='ptmr8t-x-x-90'>Abell Catalog of Planetary Nebulae was added in
+    v0.18.2 and removed in v0.20.1</span></p><!-- l. 73 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn4x9-bk' id='fn4x9'><sup class='textsuperscript'>4</sup></a></span><span class='ptmr8t-x-x-90'>The PGC and UGC catalogs are partially
+    supported</span></p><!-- l. 76 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn5x9-bk' id='fn5x9'><sup class='textsuperscript'>5</sup></a></span><span class='ptmr8t-x-x-90'>Arp, VV and PK was added in version
+    0.16.0</span></p><!-- l. 79 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn6x9-bk' id='fn6x9'><sup class='textsuperscript'>6</sup></a></span><span class='ptmr8t-x-x-90'>PN G, SNR G and Abell was added in version
+    0.16.1</span></p><!-- l. 84 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn7x9-bk' id='fn7x9'><sup class='textsuperscript'>7</sup></a></span><span class='ptmr8t-x-x-90'>vdBH and DWB was added in version
+    0.19.2</span></p><!-- l. 86 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn8x9-bk' id='fn8x9'><sup class='textsuperscript'>8</sup></a></span><span class='ptmr8t-x-x-90'>Tr, St, Ru and vdB-Ha was added in version
+    0.20.2</span></p><!-- l. 95 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn9x9-bk' id='fn9x9'><sup class='textsuperscript'>9</sup></a></span><span class='ptmr8t-x-x-90'>SIMBAD Astronomical Database —</span> <a class='url' href='https://simbad.u-strasbg.fr/simbad/'><span class='ectt-0900'>https://simbad.u-strasbg.fr/simbad/</span></a></p>
+    <!-- l. 96 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn10x9-bk' id='fn10x9'><sup class='textsuperscript'>10</sup></a></span><span class='ptmr8t-x-x-90'>NASA/IPAC Extragalactic Database (NED) —</span>
+    <a class='url' href='https://ned.ipac.caltech.edu/'><span class='ectt-0900'>https://ned.ipac.caltech.edu/</span></a></p><!-- l. 102 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn11x9-bk' id='fn11x9'><sup class='textsuperscript'>11</sup></a></span><span class='ptmr8t-x-x-90'>Discovery and Cataloguing of Nebulae and Star
+    Clusters —</span> <a class='url' href='http://www.klima-luft.de/steinicke/index_e.htm'><span class='ectt-0900'>http://www.klima-luft.de/steinicke/index_e.htm</span></a></p><!-- l. 408 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn12x9-bk' id='fn12x9'><sup class='textsuperscript'>12</sup></a></span> <a class='url' href='https://fits.gsfc.nasa.gov/fits_wcs.html'><span class='ectt-0900'>https://fits.gsfc.nasa.gov/fits_wcs.html</span></a></p><!-- l. 420 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn13x9-bk' id='fn13x9'><sup class='textsuperscript'>13</sup></a></span><span class='ptmr8t-x-x-90'>The </span><span class='ptmri8t-x-x-90'>Flexible Image Transport System
+    </span><span class='ptmr8t-x-x-90'>is the dominating image format used
+    in astronomy.</span></p><!-- l. 429 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn14x9-bk' id='fn14x9'><sup class='textsuperscript'>14</sup></a></span> <a class='url' href='https://www.cs.helsinki.fi/group/goa/viewing/viewtransf/viewTrans.html'><span class='ectt-0900'>https://www.cs.helsinki.fi/group/goa/viewing/viewtransf/viewTrans.html</span></a></p><!-- l. 478 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn15x9-bk' id='fn15x9'><sup class='textsuperscript'>15</sup></a></span> <a class='url' href='https://www.anaconda.com/distribution/'><span class='ectt-0900'>https://www.anaconda.com/distribution/</span></a></p><!-- l. 509 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn16x9-bk' id='fn16x9'><sup class='textsuperscript'>16</sup></a></span> <a class='url' href='https://github.com/Stellarium/stellarium-data/tree/master/adding-nebula-images'><span class='ectt-0900'>https://github.com/Stellarium/stellarium-data/tree/master/adding-nebula-images</span></a></p><!-- l. 680 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn17x9-bk' id='fn17x9'><sup class='textsuperscript'>17</sup></a></span><span class='ptmr8t-x-x-90'>An online service available at</span> <a class='url' href='https://jsonlint.com/'><span class='ectt-0900'>https://jsonlint.com/</span></a></p>
+  </div><!-- l. 11 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech9.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech7.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech7.html#tailguidech7.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech8.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#guidech8.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 11 -->
+  <p class='indent'><a id='tailguidech8.html'></a></p>
+</body>
+</html>

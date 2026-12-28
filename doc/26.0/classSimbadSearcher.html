@@ -21,7 +21,7 @@
   <td id="projectlogo"><img alt="Logo" src="stellarium-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Stellarium
-   &#160;<span id="projectnumber">26.3</span>
+   &#160;<span id="projectnumber">26.4</span>
    </div>
   </td>
  </tr>
@@ -43,7 +43,8 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Data Structures</a> &#124;
-<a href="#pub-methods">Public Member Functions</a>  </div>
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a>  </div>
   <div class="headertitle">
 <div class="title">SimbadSearcher Class Reference</div>  </div>
 </div><!--header-->
@@ -70,10 +71,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:afcf586ee00a63b928fc21131b75c7f80"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSimbadLookupReply.html">SimbadLookupReply</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimbadSearcher.html#afcf586ee00a63b928fc21131b75c7f80">lookupCoords</a> (const QString &amp;serverUrl, const <a class="el" href="classVector3.html">Vec3d</a> coordsJ2000, int maxNbResult=1, int delayMs=500, int radius=30, bool IDs=false, bool types=false, bool spectrum=false, bool morpho=false, bool dim=false)</td></tr>
 <tr class="memdesc:afcf586ee00a63b928fc21131b75c7f80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lookup in Simbad for objects which have a position coordsJ2000.  <a href="classSimbadSearcher.html#afcf586ee00a63b928fc21131b75c7f80">More...</a><br /></td></tr>
 <tr class="separator:afcf586ee00a63b928fc21131b75c7f80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1eb2247a2115083cd0dbf3eb6e398434"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimbadSearcher.html#a1eb2247a2115083cd0dbf3eb6e398434">setTimeout</a> (int ms)</td></tr>
+<tr class="memdesc:a1eb2247a2115083cd0dbf3eb6e398434"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the time in ms after which a query that got no answer is given up and reported as an error.  <a href="classSimbadSearcher.html#a1eb2247a2115083cd0dbf3eb6e398434">More...</a><br /></td></tr>
+<tr class="separator:a1eb2247a2115083cd0dbf3eb6e398434"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32887e29f96052e1cf0a4b996845b403"><td class="memItemLeft" align="right" valign="top"><a id="a32887e29f96052e1cf0a4b996845b403"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimbadSearcher.html#a32887e29f96052e1cf0a4b996845b403">getTimeout</a> () const</td></tr>
+<tr class="memdesc:a32887e29f96052e1cf0a4b996845b403"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the time in ms after which a query that got no answer is given up. <br /></td></tr>
+<tr class="separator:a32887e29f96052e1cf0a4b996845b403"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:acb5f8dc635ee7e9b772d48fdaae11f8f"><td class="memItemLeft" align="right" valign="top"><a id="acb5f8dc635ee7e9b772d48fdaae11f8f"></a>
+static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimbadSearcher.html#acb5f8dc635ee7e9b772d48fdaae11f8f">DefaultTimeoutMs</a> = 15000</td></tr>
+<tr class="memdesc:acb5f8dc635ee7e9b772d48fdaae11f8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default for <a class="el" href="classSimbadSearcher.html#a1eb2247a2115083cd0dbf3eb6e398434" title="Set the time in ms after which a query that got no answer is given up and reported as an error.">setTimeout()</a>: an answer from SIMBAD usually takes about a second. <br /></td></tr>
+<tr class="separator:acb5f8dc635ee7e9b772d48fdaae11f8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Provides lookup features into the online Simbad service from CDS. </p>
-<p>See <a href="http://simbad.u-strasbg.fr">http://simbad.u-strasbg.fr</a> for more info. </p>
+<p>See <a href="https://simbad.cds.unistra.fr/">https://simbad.cds.unistra.fr/</a> for more info. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a3e01b2910aebc675bdf6cd4a182aa945"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3e01b2910aebc675bdf6cd4a182aa945">&#9670;&nbsp;</a></span>lookup()</h2>
@@ -221,10 +236,39 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a1eb2247a2115083cd0dbf3eb6e398434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1eb2247a2115083cd0dbf3eb6e398434">&#9670;&nbsp;</a></span>setTimeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SimbadSearcher::setTimeout </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ms</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the time in ms after which a query that got no answer is given up and reported as an error. </p>
+<p>It applies to the lookups started afterwards. 0 or less waits without limit. </p>
+
+</div>
+</div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Sep 28 2026 22:15:27 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Mon Dec 28 2026 21:25:51 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

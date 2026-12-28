@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 2 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidepa3.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech10.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech10.html#tailguidech10.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguidech11.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#guidech11.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='chapterHead' id='stellariums-skylight-models'><span class='titlemark'><span class='ptmr8t-'>11.</span></span> <a id='x15-24500011'></a><span class='ptmr8t-'>Stellarium’s Skylight Models</span></h2><!-- l. 4 -->
+  <p class='noindent'><span class='ptmr8t-x-x-120'>Georg
+  Zotti</span></p>
+  <h3 class='sectionHead' id='introduction2'><span class='titlemark'><span class='ptmr8t-'>11.1</span></span> <a id='x15-24600011.1'></a><span class='ptmr8t-'>Introduction</span></h3><!-- l. 9 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium’s main aim
+  is a realistic simulation of the night sky. This is more than
+  just the creation of a star map. Especially a realistic
+  simulation of twilight and the visibility of stars, deep-sky
+  objects or the Zodiacal light is a challenge. Since early in its
+  history Stellarium has used models from the computer graphics
+  literature to achieve its goals. For most users, the models seem
+  to work well, but more advanced users may want to tweak some of
+  the values.</span></p><!-- l. 17 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='the-skylight-models'><span class='titlemark'><span class='ptmr8t-'>11.2</span></span> <a id='x15-24700011.2'></a><span class='ptmr8t-'>The Skylight
+  Models</span></h3><!-- l. 18 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='legacy-mode-the-preetham-skylight-model'><span class='titlemark'><span class='ptmr8t-'>11.2.1</span></span> <a id='x15-24800011.2.1'></a><span class='ptmr8t-'>Legacy Mode: The
+  Preetham Skylight Model</span></h4><!-- l. 21 -->
+  <p class='noindent'><span class='ptmr8t-'>A well-known fast
+  computer graphics model for daylight has been presented by</span>
+  <a id='x15-248001'></a><span class='ptmr8t-'>Preetham, Shirley,
+  and Smits (</span><a href='guideli2.html#cite.0@Preetham_1999'><span class='ptmr8t-'>1999</span></a><span class='ptmr8t-'>). Its brightness
+  distribution is based on an all-weather model for sky luminance
+  distribution by</span> <a id='x15-248002'></a><span class='ptmr8t-'>Perez, Seals, and Michalsky (</span><a href='guideli2.html#cite.0@Perez_1993'><span class='ptmr8t-'>1993</span></a><span class='ptmr8t-'>) and models
+  chromaticity distribution with similarly-shaped functions. It
+  works reasonably well for average conditions, and a “turbidity”
+  parameter </span><span class='zptmcm7m-'>T </span><span class='ptmr8t-'>allows a simple modelling of visibility conditions. In
+  terms of the atmospheric extinction coefficient
+  </span><span class='zptmcm7m-'>k </span><span class='ptmr8t-'>(see</span> <a href='guidech19.html#atmospheric-extinction'><span class='ptmr8t-'>19.13.1</span><!-- tex4ht:ref: sec:phenomena:Extinction  --></a><span class='ptmr8t-'>),
+  we can define</span></p>
+  <table class='equation'>
+    <tr>
+      <td>
+        <a id='x15-248003r1'></a>
+        <div class='math-display'><img alt='T =25(k− 0.16)+ 1 ' class='math-display' src='guide1577x.svg' /></div>
+      </td>
+      <td class='equation-label'><span class='ptmr8t-'>(11.1)</span></td>
+    </tr>
+  </table><!-- l. 33 -->
+  <p class='nopar'><span class='ptmr8t-'>In Stellarium, a value
+  of </span><span class='zptmcm7m-'>T </span><span class='zptmcm7t-'>= 5 </span><span class='ptmr8t-'>has been used for
+  many years, and the chromaticity parameters have been slightly
+  changed for a more pleasing color distribution at this value
+  for </span><span class='zptmcm7m-'>T </span><span class='ptmr8t-'>. Recently, we have made the many parameters of the
+  Preetham model accessible for users to fine-tune. Not many users
+  will even want to do this, and therefore you must enable this
+  manually by editing </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x15-248004r1'></a></span><span style='color:#000000'>  <span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>Skylight</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x15-248005r2'></a></span><span style='color:#000000'>  <span class='ectt-1000'>enable_gui</span></span><span style='color:#000000'><span class='ectt-1000'>=</span></span><span style='color:#000000'><span class='ectt-1000'>true</span></span>
+   
+<span class='label'><a id='x15-248006r3'></a></span></pre>
+<!-- l. 45 -->
+  <p class='indent'><span class='ptmr8t-'>Only with this setting, a
+  button </span><span class='fbox'><img alt='PIC' height='12' src='Images//uibtEdit.png' width='12' /></span> <span class='ptmr8t-'>will be available in the View settings, Sky tab
+  (section </span><a href='guidech4.html#atmosphere-settings'><span class='ptmr8t-'>4.4.1.2</span><!-- tex4ht:ref: sec:gui:view:sky:atmosphere  --></a><span class='ptmr8t-'>).</span></p><!-- l. 48 -->
+  <p class='indent'><span class='ptmr8t-'>All settings described
+  here will immediately be stored in </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>.</span></p>
+  <!-- l. 50 -->
+  <p class='indent'><span class='ptmr8t-'>One setting allows to
+  compute </span><span class='zptmcm7m-'>T </span><span class='ptmr8t-'>from </span><span class='zptmcm7m-'>k
+  </span><span class='ptmr8t-'>with the above relation</span> <a href='#x15-248003r1'><span class='ptmr8t-'>11.1</span>
+  <!-- tex4ht:ref: eq:TfromK  --></a><span class='ptmr8t-'>.</span></p><!-- l. 53 -->
+  <p class='indent'><span class='ptmr8t-'>Please note that the
+  parameters are far from intuitive, therefore we added two sets of
+  reset functions. One sets the values to those in the original
+  paper, the other re-establishes Stellarium’s sky colors from
+  version 0.21.3 and earlier, which however seem only suitable
+  for </span><span class='zptmcm7m-'>T </span><span class='zptmcm7t-'>= 5</span><span class='ptmr8t-'>.</span></p>
+  <!-- l. 59 -->
+  <p class='indent'><span class='ptmr8t-'>A sky brightness model
+  better suited for astronomical simulation, including twilight and
+  brightness contributions of the Moon and airglow, was presented
+  by</span> <a id='x15-248007'></a><span class='ptmr8t-'>B. E.
+  Schaefer (1989-93 and</span> <a id='x15-248008'></a><span class='ptmr8t-'>1993). By default, Stellarium uses this model in
+  combination with chromaticity from the Preetham model. For
+  experiments, you can however revert from the Schaefer brightness
+  model to the Preetham model. The parameters of the Schaefer model
+  are currently not accessible for further experiments.</span></p>
+  <!-- l. 69 -->
+  <p class='indent'><span class='ptmr8t-'>Some more parameters
+  fine-tune some aspects of rendering of the Solar disk and the
+  solar glare. It makes a slight difference whether the Sun’s disk
+  is plotted before or after the glare, and whether the solar
+  sphere is rendered after the atmosphere.</span></p><!-- l. 74 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='advanced-mode-the-showmysky-skylight-model'><span class='titlemark'><span class='ptmr8t-'>11.2.2</span></span> <a id='x15-24900011.2.2'></a><span class='ptmr8t-'>Advanced Mode: The
+  ShowMySky Skylight Model</span></h4><!-- l. 77 -->
+  <p class='noindent'><span class='ptmr8t-'>A much more advanced
+  skylight model has been presented by</span> <a id='x15-249001'></a><span class='ptmr8t-'>Bruneton and Neyret
+  (</span><a href='guideli2.html#cite.0@Bruneton_2008'><span class='ptmr8t-'>2008</span></a><span class='ptmr8t-'>). An
+  implementation of this has been developed by Ruslan Kabatsayev
+  just in time for inclusion in version 1.0. Switching between the
+  models is described in section </span><a href='guidech4.html#atmosphere-settings'><span class='ptmr8t-'>4.4.1.2</span><!-- tex4ht:ref: sec:gui:view:sky:atmosphere  --></a><span class='ptmr8t-'>.</span></p><!-- l. 83 -->
+  <p class='indent'><span class='ptmr8t-'>It requires graphics
+  hardware which uses OpenGL 3.3 or better and consists of two
+  components. Atmospheric data (a description of gas composition)
+  is processed by an auxiliary program, </span><span class='pagd8t-'>CalcMySky</span><span class='ptmr8t-'>, which creates a
+  lot of textures and shaders. For final display, a software
+  component (the </span><span class='pagd8t-'>ShowMySky
+  </span><span class='ptmr8t-'>library) is used that processes these data
+  in real-time to compute the final sky colors. This model and its
+  default atmosphere data especially can deliver stunning reality
+  of twilight colors in a dry atmosphere, and also provides special
+  modes for the “circular twilight” during a Total Solar
+  Eclipse.</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>To choose a dataset</span></dt>
+    <dd class='description'>
+      <!-- l. 95 -->
+      <p class='noindent'><span class='ptmr8t-'>press
+      </span><span class='fbox'><img alt='PIC' height='12' src='Images//uibtFolder.png' width='12' /></span> <span class='ptmr8t-'>near the </span><span class='ptmri8t-'>Path to
+      data </span><span class='ptmr8t-'>entry field, and in the
+      dialog that opens, choose the directory with the dataset.
+      Stellarium comes with a default dataset that’s automatically
+      chosen after a fresh installation. Power users can use
+      </span><span class='pagd8t-'>CalcMySky</span><span class='footnote-mark'><a href='#fn1x12' id='fn1x12-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x15-249002f1'></a>
+      <span class='ptmr8t-'>to generate other atmospheres. Creating
+      a new dataset requires some understanding of the physics of
+      light scattering.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Eclipse simulation quality</span></dt>
+    <dd class='description'>
+      <!-- l. 103 -->
+      <p class='noindent'><span class='ptmr8t-'>option lets you
+      configure the balance between realism of skylight simulation
+      during a solar eclipse. The values of this option can
+      be:</span></p>
+      <dl class='description'>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>0</span></dt>
+        <dd class='description'>
+          <!-- l. 107 -->
+          <p class='noindent'><span class='ptmr8t-'>This is the
+          fastest and crudest mode. The atmosphere is simply dimmed
+          to account for the lower amount of direct
+          sunlight.</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>1</span></dt>
+        <dd class='description'>
+          <!-- l. 109 -->
+          <p class='noindent'><span class='ptmr8t-'>This is the
+          first mode that actually tries to simulate an eclipse. It
+          uses precomputed textures, and may look blocky in some
+          cases like e.g. very low Sun (and Moon).</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>2</span></dt>
+        <dd class='description'>
+          <!-- l. 112 -->
+          <p class='noindent'><span class='ptmr8t-'>This mode is
+          much slower than the previous one (2.5 FPS on an
+          NVIDIA GeForce GTX 750Ti). In this mode part of the
+          calculation is done on the fly for the current eclipse
+          phase to improve correctness of the simulation, unlike
+          the previous mode where a texture was used that contains
+          data only for totality, other phases being approximated
+          from this.</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>3</span></dt>
+        <dd class='description'>
+          <!-- l. 118 -->
+          <p class='noindent'><span class='ptmr8t-'>This is the
+          slowest mode (1.1 FPS on NVIDIA GeForce GTX 750Ti),
+          but computation is done on the fly for the whole
+          simulation, which yields best quality.</span></p>
+        </dd>
+      </dl>
+    </dd>
+  </dl>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>To achieve higher frame rates</span></dt>
+    <dd class='description'>
+      <!-- l. 125 -->
+      <p class='noindent'><span class='ptmr8t-'>on slow systems,
+      the configuration parameter in </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>:</span></p>
+      <pre class='listings'>
+<span class='label'><a id='x15-249003r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>landscape</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x15-249004r2'></a></span><span style='color:#000000'><span class='ectt-1000'>atmosphere_resolution_reduction</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>4</span></span>
+     
+<span class='label'><a id='x15-249005r3'></a></span></pre>
+<!-- l. 131 -->
+      <p class='noindent'><span class='ptmr8t-'>allows reducing the
+      resolution of the skylight texture. Preferred values
+      are:</span></p>
+      <dl class='description'>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>1</span></dt>
+        <dd class='description'>
+          <!-- l. 134 -->
+          <p class='noindent'><span class='ptmr8t-'>full resolution
+          (default)</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>2</span></dt>
+        <dd class='description'>
+          <!-- l. 135 -->
+          <p class='noindent'><span class='ptmr8t-'>half
+          resolution</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>4</span></dt>
+        <dd class='description'>
+          <!-- l. 136 -->
+          <p class='noindent'><span class='ptmr8t-'>quarter
+          resolution</span></p>
+        </dd>
+      </dl>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>The configuration switch</span></dt>
+    <dd class='description'>
+      <!-- l. 138 -->
+      <p class='noindent'><span class='ptmr8t-'>in
+      </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>:</span></p>
+      <pre class='listings'>
+<span class='label'><a id='x15-249006r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>landscape</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x15-249007r2'></a></span><span style='color:#000000'><span class='ectt-1000'>flag_atmosphere_dynamic_resolution</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>true</span></span>
+     
+<span class='label'><a id='x15-249008r3'></a></span></pre>
+<!-- l. 143 -->
+      <p class='noindent'><span class='ptmr8t-'>allows to use the
+      reduced resolution only while moving the view, when panning,
+      zooming, dimming or in time-lapse mode. With the real-time
+      display, on the other hand, the full resolution is retained.
+      Possible values are:</span></p>
+      <dl class='description'>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>false</span></dt>
+        <dd class='description'>
+          <!-- l. 148 -->
+          <p class='noindent'><span class='ptmr8t-'>static
+          resolution (default)</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>true</span></dt>
+        <dd class='description'>
+          <!-- l. 149 -->
+          <p class='noindent'><span class='ptmr8t-'>dynamic
+          resolution</span></p>
+        </dd>
+      </dl>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Note:</span></dt>
+    <dd class='description'>
+      <!-- l. 151 -->
+      <p class='noindent'><span class='ptmr8t-'>In dynamic
+      resolution mode, a motion analyzer selects either full or
+      reduced resolution. The change in resolution could be
+      particularly visible in close proximity to the Sun.
+      Especially at full resolution, frames will be skipped
+      depending on the speed of movement.</span></p>
+    </dd>
+  </dl><!-- l. 157 -->
+  <p class='noindent'><span class='ptmr8t-'>A more detailed
+  description of how to create a custom atmosphere will be given in
+  a future version of this User Guide.</span></p><!-- l. 160 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='intermediate-mode-the-lightweight-skylight-model'><span class='titlemark'><span class='ptmr8t-'>11.2.3</span></span> <a id='x15-25000011.2.3'></a><span class='ptmr8t-'>Intermediate Mode:
+  The Lightweight Skylight Model</span></h4><!-- l. 162 -->
+  <p class='noindent'><span class='ptmr8t-'>This model
+  </span><span class='marginpar'><span class='ptmr8t-'>v
+  26.2</span></span> <span class='ptmr8t-'>combines a realistic
+  view of the sky as in ShowMySky with light weight of the Preetham
+  model, at the cost of being fixed to simulating a sea level sky
+  (just as Preetham), lacking the realism of eclipse simulation
+  (also as Preetham), and having no parameters to tweak.</span></p>
+  <!-- l. 164 -->
+  <p class='indent'><span class='ptmr8t-'>The Lightweight model is
+  based on a set of meshes generated from a render of ShowMySky, so
+  its look is just as realistic (at sea level and without any
+  eclipse) as that of ShowMySky, except for the solar aureole,
+  which is a bit simplified.</span></p><!-- l. 166 -->
+  <p class='indent'><span class='ptmr8t-'>This is the
+  default </span><span class='marginpar'><span class='ptmr8t-'>v
+  26.3</span></span> <span class='ptmr8t-'>skylight model that
+  supports the same set of computers as the Preetham model. But if
+  you use a weak laptop on batteries in the field, you may want to
+  switch to Preetham, which is a bit less energy
+  consuming.</span></p><!-- l. 168 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='light-pollution'><span class='titlemark'><span class='ptmr8t-'>11.3</span></span> <a id='x15-25100011.3'></a><span class='ptmr8t-'>Light
+  Pollution</span></h3><!-- l. 170 -->
+  <p class='noindent'><span class='ptmr8t-'>In urban and suburban
+  areas the night sky is lit by ground sources of light. This light
+  is scattered by the atmosphere, and the sky appears brighter.
+  This reduces visibility of astronomical objects.</span></p>
+  <!-- l. 174 -->
+  <p class='indent'><span class='ptmr8t-'>Stellarium simulates this
+  effect. The main physical quantity that describes light pollution
+  is zenith luminance, measured in candelas per square meter
+  (</span><span class='zptmcm7t-'>cd</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>m</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup><span class='ptmr8t-'>). It can
+  be measured using a device called </span><span class='ptmri8t-'>sky quality meter </span><span class='ptmr8t-'>(SQM).</span></p><!-- l. 176 -->
+  <p class='indent'><span class='ptmr8t-'>For astronomical
+  observations often another unit of sky brightness is useful:
+  magnitudes per square arcsecond (</span><span class='zptmcm7t-'>mag</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>arcsec</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup><span class='ptmr8t-'>).
+  It is related to </span><span class='zptmcm7t-'>cd</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>m</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup> <span class='ptmr8t-'>as</span></p>
+  <table class='equation'>
+    <tr>
+      <td>
+        <a id='x15-251001r2'></a>
+        <div class='math-display'><img alt='L= 10.8× 104−0.4M, ' class='math-display' src='guide1578x.svg' /></div>
+      </td>
+      <td class='equation-label'><span class='ptmr8t-'>(11.2)</span></td>
+    </tr>
+  </table><!-- l. 179 -->
+  <p class='nopar'><span class='ptmr8t-'>where </span><span class='zptmcm7m-'>L </span><span class='ptmr8t-'>is the value in
+  </span><span class='zptmcm7t-'>cd</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>m</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup><span class='ptmr8t-'>,
+  and </span><span class='zptmcm7m-'>M </span><span class='ptmr8t-'>is the value in </span><span class='zptmcm7t-'>mag</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>arcsec</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup><span class='ptmr8t-'>.
+  Some SQMs give readings in </span><span class='zptmcm7t-'>mag</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>arcsec</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup><span class='ptmr8t-'>.
+  Stellarium supports input in both units.</span></p><!-- l. 182 -->
+  <p class='indent'><span class='ptmr8t-'>Another way to
+  characterize light pollution is by defining the
+  </span><span class='ptmri8t-'>naked-eye limiting magnitude
+  </span><span class='ptmr8t-'>(NELM). Unlike luminance, which, although
+  based on human vision, is well-standardized (in particular, the
+  candela is part of the SI), NELM is subjective and variable: it
+  is based on human vision, depends on weather conditions, and is
+  not standardized. In Stellarium the calculations follow</span>
+  <a id='x15-251002'></a><span class='ptmr8t-'>B. E. Schaefer
+  (</span><a href='guideli2.html#cite.0@Schaefer_LimitingMagnitudes'><span class='ptmr8t-'>1990</span></a><span class='ptmr8t-'>). In particular,
+  equation </span><span class='zptmcm7t-'>(18) </span><span class='ptmr8t-'>is used, assuming observer’s acuity </span><span class='zptmcm7m-'>F</span><sub><span class='zptmcm7m-x-x-74'>s</span></sub> <span class='zptmcm7t-'>=
+  1 </span><span class='ptmr8t-'>(as suggested in the text as
+  “typical observer”), and absorption term </span><span class='zptmcm7m-'>k</span><sub><span class='zptmcm7m-x-x-74'>v</span></sub> <span class='zptmcm7t-'>=
+  0</span><span class='zptmcm7m-'>.</span><span class='zptmcm7t-'>3 </span><span class='ptmr8t-'>(as suggested for
+  “typical weather”).</span></p><!-- l. 184 -->
+  <p class='indent'><span class='ptmr8t-'>A related subjective
+  characterization of light pollution is the </span><span class='ptmri8t-'>Bortle Dark Sky Scale</span><span class='ptmr8t-'>,
+  which assigns an integral number from 1 to 9 to the sky based on
+  its brightness. This scale is described in detail in
+  Appendix </span><a href='guideap2.html#the-bortle-scale-of-light-pollution'><span class='ptmr8t-'>B</span>
+  <!-- tex4ht:ref: ch:BortleScale  --></a><span class='ptmr8t-'>.</span></p><!-- l. 186 -->
+  <p class='indent'><span class='ptmr8t-'>Stellarium calculates
+  both Bortle class and NELM for user convenience. They aren’t used
+  in the actual calculations for visualization.</span></p>
+  <!-- l. 188 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='tone-mapping'><span class='titlemark'><span class='ptmr8t-'>11.4</span></span> <a id='x15-25200011.4'></a><span class='ptmr8t-'>Tone
+  Mapping</span></h3><!-- l. 190 -->
+  <p class='noindent'><span class='ptmr8t-'>Tone mapping is the
+  process which attempts to compress the brightness values found in
+  nature into the range of brightness values which can be achieved
+  on a display device so that an image of a natural scene looks
+  reasonably natural and realistic. The process has been described
+  by</span> <a id='x15-252001'></a><span class='ptmr8t-'>Tumblin
+  and Rushmeier (</span><a href='guideli2.html#cite.0@TumblinRushmeier_1993'><span class='ptmr8t-'>1993</span></a><span class='ptmr8t-'>),</span> <a id='x15-252002'></a><span class='ptmr8t-'>Larson, Rushmeier, and
+  Piatko (</span><a href='guideli2.html#cite.0@Larson_1997'><span class='ptmr8t-'>1997</span></a><span class='ptmr8t-'>) and</span>
+  <a id='x15-252003'></a><span class='ptmr8t-'>Devlin et al.
+  (</span><a href='guideli2.html#cite.0@DevlinChalmersWilkie_2002'><span class='ptmr8t-'>2002</span></a><span class='ptmr8t-'>). For low-light
+  conditions like night and the transitional phase, twilight,
+  special considerations have to be taken, first described
+  by</span> <a id='x15-252004'></a><span class='ptmr8t-'>Jensen et
+  al. (</span><a href='guideli2.html#cite.0@WannJensen_2000'><span class='ptmr8t-'>2000</span></a><span class='ptmr8t-'>). Stellarium’s
+  transformation from skylight model to display colors is based on
+  these papers.</span></p><!-- l. 200 -->
+  <p class='indent'><span class='ptmr8t-'>Parameters to tweak the
+  tone mapping can be reached in the view settings dialog after
+  pressing </span><span class='fbox'><img alt='PIC' height='12' src='Images//uibtProcess.png' width='12' /></span><span class='ptmr8t-'>.</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Display max luminance</span></dt>
+    <dd class='description'>
+      <!-- l. 204 -->
+      <p class='noindent'><span class='ptmr8t-'>maximal brightness
+      of the used screen. This used to be </span><span class='zptmcm7t-'>100cd</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>m</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup> <span class='ptmr8t-'>applicable for CRT monitors, but more modern
+      screens can achieve much higher luminances of
+      </span><span class='zptmcm7t-'>250cd</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>m</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup> <span class='ptmr8t-'>or
+      more, to be found in the spec sheets. Adjust this value to
+      influence the displayed brightness along the
+      horizon.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Display adaptation luminance</span></dt>
+    <dd class='description'>
+      <!-- l. 209 -->
+      <p class='noindent'><span class='ptmr8t-'>describes the view
+      environment where the screen is set up. For an average office
+      environment, </span><span class='zptmcm7t-'>50cd</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>m</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup> <span class='ptmr8t-'>seems
+      a usable default. In an outdoor setting, much higher values
+      are possible.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Display Gamma</span></dt>
+    <dd class='description'>
+      <!-- l. 213 -->
+      <p class='noindent'><span class='ptmr8t-'>describes the
+      exponent of a nonlinear correlation between input values and
+      output luminance of the screen. Higher values push the
+      average image brightness.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Use extra Gamma term</span></dt>
+    <dd class='description'>
+      <!-- l. 216 -->
+      <p class='noindent'><span class='ptmr8t-'>The original
+      implementation of tone mapping included a gamma term which
+      did not exactly follow the description from Larson,
+      Rushmeier, and Piatko (</span><a href='guideli2.html#cite.0@Larson_1997'><span class='ptmr8t-'>1997</span></a><span class='ptmr8t-'>), but looks
+      better (more colorful) than the implementation without the
+      gamma term. You can now play with it to find your preferred
+      setting. This flag is only used with the Preetham skylight
+      model.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Use sRGB</span></dt>
+    <dd class='description'>
+      <!-- l. 222 -->
+      <p class='noindent'><span class='ptmr8t-'>The final step of
+      color creation is a transformation from CIE Yxy to some
+      display RGB color space. Nowadays most monitors can display
+      the sRGB color space, therefore this flag is usually enabled.
+      Disabling this flag will lead to using the Adobe RGB (1998)
+      color space. The colors may look a bit better on monitors
+      which are set to display Adobe RGB, but washed-out on sRGB
+      monitors.</span></p>
+    </dd>
+  </dl>
+  <div class='footnotes'>
+    <!-- l. 100 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn1x12-bk' id='fn1x12'><sup class='textsuperscript'>1</sup></a></span> <a class='url' href='https://github.com/10110111/CalcMySky'><span class='ectt-0900'>https://github.com/10110111/CalcMySky</span></a></p>
+  </div><!-- l. 252 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidepa3.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech10.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech10.html#tailguidech10.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech11.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#guidech11.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 252 -->
+  <p class='indent'><a id='tailguidech11.html'></a></p>
+</body>
+</html>

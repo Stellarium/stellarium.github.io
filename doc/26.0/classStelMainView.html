@@ -21,7 +21,7 @@
   <td id="projectlogo"><img alt="Logo" src="stellarium-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Stellarium
-   &#160;<span id="projectnumber">26.3</span>
+   &#160;<span id="projectnumber">26.4</span>
    </div>
   </td>
  </tr>
@@ -70,7 +70,7 @@ Data Structures</h2></td></tr>
 Public Slots</h2></td></tr>
 <tr class="memitem:ac4da605bc3be5948008ca51549037e59"><td class="memItemLeft" align="right" valign="top"><a id="ac4da605bc3be5948008ca51549037e59"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#ac4da605bc3be5948008ca51549037e59">setFullScreen</a> (bool)</td></tr>
-<tr class="memdesc:ac4da605bc3be5948008ca51549037e59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set whether fullscreen is activated or not. <br /></td></tr>
+<tr class="memdesc:ac4da605bc3be5948008ca51549037e59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set whether fullscreen is activated or not, and shows the window if it's invisible. <br /></td></tr>
 <tr class="separator:ac4da605bc3be5948008ca51549037e59"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a08bf1b9c4a52483402950fff1d80c8f9"><td class="memItemLeft" align="right" valign="top"><a id="a08bf1b9c4a52483402950fff1d80c8f9"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#a08bf1b9c4a52483402950fff1d80c8f9">focusSky</a> ()</td></tr>
@@ -329,23 +329,27 @@ static QSurfaceFormat&#160;</td><td class="memItemRight" valign="bottom"><a clas
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a5a67e16586d118f4cb51195ede2e427c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#a5a67e16586d118f4cb51195ede2e427c">moveEvent</a> (QMoveEvent *event) override</td></tr>
+<tr class="memitem:ae1e3ad3781ffddd62dcab1270fc90367"><td class="memItemLeft" align="right" valign="top"><a id="ae1e3ad3781ffddd62dcab1270fc90367"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#ae1e3ad3781ffddd62dcab1270fc90367">event</a> (QEvent *event) override</td></tr>
+<tr class="memdesc:ae1e3ad3781ffddd62dcab1270fc90367"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle touchscreen pinch gestures. <br /></td></tr>
+<tr class="separator:ae1e3ad3781ffddd62dcab1270fc90367"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a67e16586d118f4cb51195ede2e427c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#a5a67e16586d118f4cb51195ede2e427c">moveEvent</a> (QMoveEvent *<a class="el" href="classStelMainView.html#ae1e3ad3781ffddd62dcab1270fc90367">event</a>) override</td></tr>
 <tr class="memdesc:a5a67e16586d118f4cb51195ede2e427c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hack to determine current monitor pixel ratio.  <a href="classStelMainView.html#a5a67e16586d118f4cb51195ede2e427c">More...</a><br /></td></tr>
 <tr class="separator:a5a67e16586d118f4cb51195ede2e427c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a245b62f7c520cd9448075c2dccdba069"><td class="memItemLeft" align="right" valign="top"><a id="a245b62f7c520cd9448075c2dccdba069"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#a245b62f7c520cd9448075c2dccdba069">closeEvent</a> (QCloseEvent *event) override</td></tr>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#a245b62f7c520cd9448075c2dccdba069">closeEvent</a> (QCloseEvent *<a class="el" href="classStelMainView.html#ae1e3ad3781ffddd62dcab1270fc90367">event</a>) override</td></tr>
 <tr class="memdesc:a245b62f7c520cd9448075c2dccdba069"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle window closed event, calling <a class="el" href="classStelApp.html#a011fe02bdd5a175027ab5d6eb73c5f81" title="do some cleanup and call QCoreApplication::exit(0)">StelApp::quit()</a> <br /></td></tr>
 <tr class="separator:a245b62f7c520cd9448075c2dccdba069"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afede59291e0f81dbbbfd97de1361c38d"><td class="memItemLeft" align="right" valign="top"><a id="afede59291e0f81dbbbfd97de1361c38d"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#afede59291e0f81dbbbfd97de1361c38d">resizeEvent</a> (QResizeEvent *event) override</td></tr>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#afede59291e0f81dbbbfd97de1361c38d">resizeEvent</a> (QResizeEvent *<a class="el" href="classStelMainView.html#ae1e3ad3781ffddd62dcab1270fc90367">event</a>) override</td></tr>
 <tr class="memdesc:afede59291e0f81dbbbfd97de1361c38d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle window resized events, and change the size of the underlying QGraphicsScene to be the same. <br /></td></tr>
 <tr class="separator:afede59291e0f81dbbbfd97de1361c38d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a681b4535d1e9564b67dfe8683f6864dc"><td class="memItemLeft" align="right" valign="top"><a id="a681b4535d1e9564b67dfe8683f6864dc"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#a681b4535d1e9564b67dfe8683f6864dc">mouseMoveEvent</a> (QMouseEvent *event) override</td></tr>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMainView.html#a681b4535d1e9564b67dfe8683f6864dc">mouseMoveEvent</a> (QMouseEvent *<a class="el" href="classStelMainView.html#ae1e3ad3781ffddd62dcab1270fc90367">event</a>) override</td></tr>
 <tr class="memdesc:a681b4535d1e9564b67dfe8683f6864dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wake up mouse cursor (if it was hidden) <br /></td></tr>
 <tr class="separator:a681b4535d1e9564b67dfe8683f6864dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a66bb484dba1c55db74f09f4f729093ab"><td class="memItemLeft" align="right" valign="top"><a id="a66bb484dba1c55db74f09f4f729093ab"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>eventFilter</b> (QObject *obj, QEvent *event) override</td></tr>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>eventFilter</b> (QObject *obj, QEvent *<a class="el" href="classStelMainView.html#ae1e3ad3781ffddd62dcab1270fc90367">event</a>) override</td></tr>
 <tr class="separator:a66bb484dba1c55db74f09f4f729093ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="properties"></a>
@@ -895,7 +899,7 @@ vendor</td>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Sep 28 2026 22:15:27 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Mon Dec 28 2026 21:25:51 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

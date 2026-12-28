@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 2 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidepa4.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech16.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech16.html#tailguidech16.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguidech17.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html#guidech17.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='chapterHead' id='scripting2'><span class='titlemark'><span class='ptmr8t-'>17.</span></span> <a id='x22-49400017'></a><span class='ptmr8t-'>Scripting</span></h2><!-- l. 5 -->
+  <p class='noindent'><span class='ptmr8t-x-x-120'>A. Wolf, G.
+  Zotti, with additions by Wolfgang Laun</span></p>
+  <h3 class='sectionHead' id='introduction8'><span class='titlemark'><span class='ptmr8t-'>17.1</span></span> <a id='x22-49500017.1'></a><span class='ptmr8t-'>Introduction</span></h3><!-- l. 10 -->
+  <p class='noindent'><span class='ptmr8t-'>The scripting facility
+  is Stellarium’s version of a </span><span class='ptmri8t-'>Presentation</span><span class='ptmr8t-'>, a feature
+  that may be used to run an astronomical or other show for
+  instruction or entertainment from within the Stellarium program.
+  The use of scripts was recognized as a perfect way of arranging a
+  presentation of a sequence of astronomical events from the
+  earliest versions of Stellarium.</span></p><!-- l. 17 -->
+  <p class='indent'><span class='ptmr8t-'>The original
+  </span><span class='ptmri8t-'>Stratoscript </span><span class='ptmr8t-'>was quite limited in what it could do, and so a new
+  Stellarium Scripting System has been developed.</span></p>
+  <!-- l. 20 -->
+  <p class='indent'><span class='ptmr8t-'>Since version 0.10.1,
+  Stellarium has included a scripting feature based on the Qt5
+  Scripting Engine</span><span class='footnote-mark'><a href='#fn40x20' id='fn40x20-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x22-495001f1'></a><span class='ptmr8t-'>. This made it possible
+  to write small programs within Stellarium to produce automatic
+  presentations, set up custom configurations, and to automate
+  repetitive tasks. By version 0.14.0 the new scripting engine had
+  reached a level where it had all required features for usage, and
+  support of scripts for the old </span><span class='ptmri8t-'>Stratoscript </span><span class='ptmr8t-'>engine has
+  been discontinued.</span></p><!-- l. 30 -->
+  <p class='indent'><span class='ptmr8t-'>The programming
+  language </span><span class='ptmri8t-'>ECMAScript</span><span class='footnote-mark'><a href='#fn40x20'><sup class='textsuperscript'>2</sup></a></span><a id='x22-495002f2'></a> <span class='ptmr8t-'>(also known as
+  </span><span class='ptmri8t-'>JavaScript</span><span class='ptmr8t-'>)
+  gives users access to all basic ECMAScript language features such
+  as flow control, variables, string manipulation and so on. Its
+  integration with Qt’s QtScript module and the way Stellarium’s
+  main components (“StelModule”s) have been designed to work means
+  that all module functions which are labeled as “slots” can be
+  called from JavaScript.</span></p><!-- l. 38 -->
+  <p class='indent'><span class='ptmr8t-'>Interaction with
+  Stellarium-specific features is done via a collection of objects
+  which represent components of Stellarium itself. The various
+  modules of Stellarium, and also activated plugins, can be called
+  in scripts to calculate, move the scene, switch on and off
+  display of objects, etc. You can write text output into text
+  files with the </span><span class='ectt-1000'>output()
+  </span><span class='ptmr8t-'>command. You can call all public slots
+  which are documented in the scripting API
+  documentation</span><span class='footnote-mark'><a href='#fn40x20'><sup class='textsuperscript'>3</sup></a></span><a id='x22-495003f3'></a><span class='ptmr8t-'>.</span></p><!-- l. 47 -->
+  <p class='indent'><span class='ptmr8t-'>With the adaptation to
+  Qt6 in versions 1.0 and later we had to switch to yet another
+  scripting engine in 2022. Qt6 comes with
+  QJSEngine</span><span class='footnote-mark'><a href='#fn40x20'><sup class='textsuperscript'>4</sup></a></span><a id='x22-495004f4'></a><span class='ptmr8t-'>, another JavaScript
+  engine which behaves mostly similar to the older QtScript.
+  However, small differences exist, so that care must be taken if
+  scripts should be developed for both series of Stellarium. Some
+  older scripts will not work on versions 1.0 and later or at least
+  require some adaptations described in
+  section </span><a href='#critical-scripting-differences-introduced-with-version-'><span class='ptmr8t-'>17.6</span>
+  <!-- tex4ht:ref: sec:scripting:differences  --></a><span class='ptmr8t-'>.</span></p><!-- l. 57 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='the-script-console'><span class='titlemark'><span class='ptmr8t-'>17.2</span></span> <a id='x22-49600017.2'></a><span class='ptmr8t-'>The Script
+  Console</span></h3><!-- l. 59 -->
+  <p class='noindent'><span class='ptmr8t-'>It is possible to load,
+  edit, run and save scripts using the script console window. To
+  toggle the script console, press </span><span class='fbox'><span class='pagd8t-'>F12</span></span><span class='ptmr8t-'>.</span></p><!-- l. 62 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='the-tabs-in-the-console'><span class='titlemark'><span class='ptmr8t-'>17.2.1</span></span> <a id='x22-49700017.2.1'></a><span class='ptmr8t-'>The Tabs in the
+  Console</span></h4><!-- l. 64 -->
+  <p class='noindent'><span class='ptmr8t-'>The three tabs
+  “Script”, “Log” and “Output” each provide a text field. In the
+  “Script” text field you can edit a script, which can be loaded
+  from and saved to a file, and executed. The “Log” text field
+  receives all errors and other messages resulting from the
+  script’s execution; the “Output” text field will show the results
+  of </span><span class='ectt-1000'>core.output()
+  </span><span class='ptmr8t-'>function calls.</span></p><!-- l. 71 -->
+  <p class='indent'><span class='ptmr8t-'>The fourth tab,
+  “Settings”, provides some configuration options.</span></p>
+  <!-- l. 73 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='the-menu-bar'><span class='titlemark'><span class='ptmr8t-'>17.2.2</span></span> <a id='x22-49800017.2.2'></a><span class='ptmr8t-'>The Menu
+  Bar</span></h4><!-- l. 75 -->
+  <p class='noindent'><span class='ptmr8t-'>The menu bar contains
+  buttons for loading and saving a script. A file dialog is shown
+  for selecting the file. The “clear” button lets you clear the
+  contents of the text field in the currently selected tab. The
+  drop-down menu “Execute:” offers a selection of menu entries,
+  mainly intended to let you restore the sky to a clean state. The
+  entry “selected text as script” executes selected text in the
+  “Script” text field, allowing to test scripts during development.
+  Entries “remove screen text”, “remove screen images” and “remove
+  screen markers” remove labels, images and markers, respectively,
+  that may have been left over on the screen from previous script
+  actions. Each of the “clear map” entries results in a call
+  to </span><span class='ectt-1000'>core.clear()</span><span class='ptmr8t-'>, using one of the arguments “natural”, “starchart”,
+  “deepspace”, “galactic” or “supergalactic”. These calls reset
+  Stellarium’s state, resulting in a basic state of the display and
+  providing a clean starting point for another run of your
+  script.</span></p><!-- l. 92 -->
+  <p class='indent'><span class='ptmr8t-'>The button SSC runs the
+  Stellarium Script Preprocessor with the script in the text field
+  as input and produces an output by recursively inserting all
+  included scripts into the text. </span><span class='ptmri8t-'>This output replaces the contents of the Script text
+  field. Store the original script if you need it!</span></p>
+  <!-- l. 97 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='german-keyboards'><span class='titlemark'><span class='ptmr8t-'>17.2.3</span></span> <a id='x22-49900017.2.3'></a><span class='ptmr8t-'>German
+  Keyboards</span></h4><!-- l. 99 -->
+  <p class='noindent'><span class='ptmr8t-'>There is a glitch in
+  the keyboard module of the underlying system that is responsible
+  for keyboard handling. It affects users of Windows and Linux
+  systems with a German, and probably also other international
+  keyboards: The key combinations </span><span class='fbox'><span class='pagd8t-'>AltGr</span></span><span class='ptmr8t-'>+</span><span class='fbox'><span class='pagd8t-'>8</span></span> <span class='ptmr8t-'>and
+  </span><span class='fbox'><span class='pagd8t-'>AltGr</span></span><span class='ptmr8t-'>+</span><span class='fbox'><span class='pagd8t-'>9</span></span> <span class='ptmr8t-'>cannot be used
+  for typing </span><span class='obeylines-h'><span class='verb'><span class='ectt-1000'>[</span></span></span>
+  <span class='ptmr8t-'>and </span><span class='obeylines-h'><span class='verb'><span class='ectt-1000'>]</span></span></span><span class='ptmr8t-'>. You
+  need to work around by copy-pasting these two characters. You can
+  also try to use a command line argument like </span><span class='ectt-1000'>-platform windows:altgr</span><span class='ptmr8t-'>.</span></p><!-- l. 107 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='includes'><span class='titlemark'><span class='ptmr8t-'>17.3</span></span> <a id='x22-50000017.3'></a><span class='ptmr8t-'>Includes</span></h3>
+  <!-- l. 110 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium provides a
+  mechanism for splitting scripts into different files. Typical
+  functions or lists of variables or celestial objects can be
+  stored in separate </span><span class='ectt-1000'>.inc
+  </span><span class='ptmr8t-'>files and used within other scripts through
+  the </span><span class='ptmb8t-'>include() </span><span class='ptmr8t-'>command:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-500001r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>include</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>common_objects</span></span><span style='color:#FF8000'><span class='ectt-1000'>.</span></span><span style='color:#FF8000'><span class='ectt-1000'>inc</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-500002r2'></a></span></pre>
+<!-- l. 119 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='minimal-scripts'><span class='titlemark'><span class='ptmr8t-'>17.4</span></span> <a id='x22-50100017.4'></a><span class='ptmr8t-'>Minimal
+  Scripts</span></h3><!-- l. 121 -->
+  <p class='noindent'><span class='ptmr8t-'>This script prints
+  “Hello Universe” in the Script Console log window and into
+  </span><span class='ectt-1000'>log.txt</span><span class='ptmr8t-'>:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-501001r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>debug</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Hello</span></span><span style='color:#FF8000'> <span class='ectt-1000'>Universe</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-501002r2'></a></span></pre>
+<!-- l. 126 -->
+  <p class='noindent'><span class='ptmr8t-'>This script prints
+  “Hello Universe” in the Script Console output window and into the
+  file </span><span class='ectt-1000'>output.txt
+  </span><span class='ptmr8t-'>which you will also find in the user data
+  directory. The absolute path to the file will also be given
+  in </span><span class='ectt-1000'>log.txt</span><span class='ptmr8t-'>.</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-501003r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>output</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Hello</span></span><span style='color:#FF8000'> <span class='ectt-1000'>Universe</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-501004r2'></a></span></pre>
+<!-- l. 131 -->
+  <p class='indent'><span class='ptmr8t-'>The file
+  </span><span class='ectt-1000'>output.txt </span><span class='ptmr8t-'>will be rewritten on each run of Stellarium. In case
+  you need to save a copy of the current output file to another
+  file, call</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-501005r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>saveOutputAs</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>myImportantData</span></span><span style='color:#FF8000'><span class='ectt-1000'>.</span></span><span style='color:#FF8000'><span class='ectt-1000'>txt</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-501006r2'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>resetOutput</span></span><span style='color:#000000'><span class='ectt-1000'>();</span></span>
+   
+<span class='label'><a id='x22-501007r3'></a></span></pre>
+<!-- l. 137 -->
+  <p class='noindent'><span class='ptmr8t-'>This script uses the
+  LabelMgr module to display “Hello Universe” in red, fontsize 20,
+  on the screen for 3 seconds.</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-501008r1'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'><span class='ectt-1000'>=</span></span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelScreen</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Hello</span></span><span style='color:#FF8000'> <span class='ectt-1000'>Universe</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>200,</span></span><span style='color:#000000'> <span class='ectt-1000'>200,</span></span>
+<span class='label'><a id='x22-501009r2'></a></span><span style='color:#000000'>                               </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>20,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>#</span></span><span style='color:#FF8000'><span class='ectt-1000'>ff0000</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-501010r3'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>wait</span></span><span style='color:#000000'><span class='ectt-1000'>(3);</span></span>
+<span class='label'><a id='x22-501011r4'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>deleteLabel</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-501012r5'></a></span></pre>
+<!-- l. 145 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='light-pollution1'><span class='titlemark'><span class='ptmr8t-'>17.5</span></span> <a id='x22-50200017.5'></a><span class='ptmr8t-'>Light
+  Pollution</span></h3><!-- l. 147 -->
+  <p class='noindent'><span class='ptmr8t-'>Use </span><span class='ectt-1000'>core.getLightPollutionLuminance() </span><span class='ptmr8t-'>and </span><span class='ectt-1000'>core.setLightPollutionLuminance() </span><span class='ptmr8t-'>to read and set the moonless zenith luminance in
+  </span><span class='zptmcm7t-'>cd</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>m</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup><span class='ptmr8t-'>.</span></p><!-- l. 150 -->
+  <p class='indent'><span class='ectt-1000'>core.luminanceToBortleScaleIndex()
+  </span><span class='ptmr8t-'>estimates a Bortle class from a luminance
+  in </span><span class='zptmcm7t-'>cd</span><span class='zptmcm7m-'>∕</span><span class='zptmcm7t-'>m</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup><span class='ptmr8t-'>,
+  while </span><span class='ectt-1000'>core.bortleScaleIndexToLuminance()
+  </span><span class='ptmr8t-'>returns a representative luminance for a
+  Bortle class from 1 to 9.</span></p><!-- l. 153 -->
+  <p class='indent'><span class='ptmr8t-'>Example usage:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-502001r1'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>previousLuminance</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>getLightPollutionLuminance</span></span><span style='color:#000000'><span class='ectt-1000'>();</span></span>
+<span class='label'><a id='x22-502002r2'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>ruralLuminance</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>bortleScaleIndexToLuminance</span></span><span style='color:#000000'><span class='ectt-1000'>(3);</span></span>
+<span class='label'><a id='x22-502003r3'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setLightPollutionLuminance</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>ruralLuminance</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-502004r4'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>luminance</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>getLightPollutionLuminance</span></span><span style='color:#000000'><span class='ectt-1000'>();</span></span>
+<span class='label'><a id='x22-502005r5'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>bortleClass</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>luminanceToBortleScaleIndex</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>luminance</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-502006r6'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>output</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Estimated</span></span><span style='color:#FF8000'> <span class='ectt-1000'>Bortle</span></span><span style='color:#FF8000'> <span class='ectt-1000'>class</span></span><span style='color:#FF8000'><span class='ectt-1000'>:</span></span><span style='color:#FF8000'> <span class='ectt-1000'>"</span></span><span style='color:#000000'> <span class='ectt-1000'>+</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>bortleClass</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-502007r7'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setLightPollutionLuminance</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>previousLuminance</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-502008r8'></a></span></pre>
+<!-- l. 164 -->
+  <p class='indent'><span class='ptmr8t-'>Existing scripts can
+  still use </span><span class='ectt-1000'>core.getBortleScaleIndex() </span><span class='ptmr8t-'>to estimate the current class and </span><span class='ectt-1000'>core.setBortleScaleIndex() </span><span class='ptmr8t-'>to set the luminance for a class from 1 to 9. The older
+  spelling </span><span class='ectt-1000'>StelSkyDrawer.getBortleScaleIndex()
+  </span><span class='ptmr8t-'>also works in scripts, but its use is
+  discouraged.</span></p><!-- l. 168 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='critical-scripting-differences-introduced-with-version-'><span class='titlemark'><span class='ptmr8t-'>17.6</span></span> <a id='x22-50300017.6'></a><span class='ptmr8t-'>Critical Scripting
+  Differences introduced with version 1.0</span></h3><!-- l. 171 -->
+  <p class='noindent'><span class='ptmr8t-'>Qt5’s QtScript module
+  which has been used in versions 0.10 to 0.22 was more flexible
+  and easier to fine-tune than Qt6’s QJSEngine, which is used in
+  the Qt6-based 1.* series of the program, i.e., versions 1.0
+  (22.3) and later. Still, most scripts that have been developed
+  for Stellarium versions 0.10 to 0.22 still run without or with
+  just minor modifications as described in this section.</span></p>
+  <!-- l. 176 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='pauseresume'><span class='titlemark'><span class='ptmr8t-'>17.6.1</span></span> <a id='x22-50400017.6.1'></a><span class='ptmr8t-'>Pause/Resume</span></h4><!-- l. 179 -->
+  <p class='noindent'><span class='ptmr8t-'>The Qt6-based builds
+  (version 1.0 and later) do not offer a way to pause and resume a
+  script as was available in the Qt5-based builds (0.10 to
+  0.22).</span></p><!-- l. 181 -->
+  <p class='indent'><span class='ptmr8t-'>However,
+  </span><span class='ectt-1000'>core.waitForKeypress()</span><span class='marginpar'><span class='ptmr8t-'>v 26.2</span></span>
+  <span class='ptmr8t-'>can be used to pause a script until a key
+  is pressed, which is particularly useful for planetarium
+  presentations with a Bluetooth or wireless remote clicker. A
+  visual indicator </span><span class='ptmri8t-'>“Press key to
+  continue...” </span><span class='ptmr8t-'>can be displayed on
+  screen while the script is paused. To advance, press
+  </span><span class='fbox'><span class='pagd8t-'>SPACE</span></span>
+  <span class='ptmr8t-'>or the advance key on the remote clicker
+  (which triggers </span><span class='fbox'><span class='pagd8t-'>PgDn</span></span><span class='ptmr8t-'>). While the
+  script is paused, you can operate all other hotkeys (except what
+  you have configured as </span><span class='fbox'><span class='pagd8t-'>SPACE</span></span> <span class='ptmr8t-'>action).</span></p><!-- l. 187 -->
+  <p class='indent'><span class='ptmr8t-'>Example usage:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-504001r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>moveToObject</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Orion</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-504002r2'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>waitForKeypress</span></span><span style='color:#000000'><span class='ectt-1000'>();</span></span>
+<span class='label'><a id='x22-504003r3'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>moveToObject</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Sirius</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-504004r4'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>waitForKeypress</span></span><span style='color:#000000'><span class='ectt-1000'>();</span></span>
+   
+<span class='label'><a id='x22-504005r5'></a></span></pre>
+<!-- l. 195 -->
+  <p class='indent'><span class='ptmr8t-'>Displaying the
+  </span><span class='ptmri8t-'>“Press key to continue...”
+  </span><span class='ptmr8t-'>message is fine for private use, but may
+  not be wanted in a show environment. You can switch it off in the
+  Script Console (F12) or in </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-504006r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>scripts</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x22-504007r2'></a></span><span style='color:#000000'><span class='ectt-1000'>flag_show_continue_message</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>false</span></span>
+   
+<span class='label'><a id='x22-504008r3'></a></span></pre>
+<!-- l. 204 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='the-vecf-problem'><span class='titlemark'><span class='ptmr8t-'>17.6.2</span></span> <a id='x22-50500017.6.2'></a><span class='ptmr8t-'>The Vec3f
+  problem</span></h4><!-- l. 207 -->
+  <p class='noindent'><span class='ptmr8t-'>One of the most
+  important little helper classes in the main program are
+  three-dimensional vectors. </span><span class='ectt-1000'>Vec3f </span><span class='ptmr8t-'>describe those
+  with single-precision floating point data, and
+  </span><span class='ectt-1000'>Vec3d </span><span class='ptmr8t-'>are
+  those with double-precision floating point data.</span></p>
+  <!-- l. 212 -->
+  <p class='indent' id='-use-of-vd-vf-and-color-wrapper-classes-only-use-the-calls-marked-with-x-in-scripts-targeted-at-all-versions-of-stellarium'><a id='x22-505001r1'></a></p>
+  <figure class='float'>
+    <div class='tabular'>
+      <table class='tabular' id='TBL-95'>
+        <colgroup id='TBL-95-1g'>
+          <col id='TBL-95-1' />
+          <col id='TBL-95-2' />
+          <col id='TBL-95-3' />
+          <col id='TBL-95-4' />
+        </colgroup>
+        <tr id='TBL-95-1-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-1-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-1-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>Input</span></td>
+          <td class='td11' id='TBL-95-1-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>Result
+          with Qt5</span></td>
+          <td class='td11' id='TBL-95-1-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>Result
+          with Qt6</span></td>
+        </tr>
+        <tr class='hline' style='border-top:1px solid #000'>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+        </tr>
+        <tr id='TBL-95-2-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-2-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-2-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>var
+          f1=new V3d(.1,.2,.3);</span></td>
+          <td class='td11' id='TBL-95-2-3' style='white-space:nowrap; text-align:left;'></td>
+          <td class='td11' id='TBL-95-2-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-3-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-3-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-3-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(f1);</span></td>
+          <td class='td11' id='TBL-95-3-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.1,
+          0.2, 0.3]</span></td>
+          <td class='td11' id='TBL-95-3-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>V3d(0x249a1cf37c0) [some address]</span></td>
+        </tr>
+        <tr id='TBL-95-4-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-4-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-4-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(+f1.toString());</span></td>
+          <td class='td11' id='TBL-95-4-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.1,
+          0.2, 0.3]</span></td>
+          <td class='td11' id='TBL-95-4-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>V3d(0x249a1cf37c0) [some address]</span></td>
+        </tr>
+        <tr id='TBL-95-5-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-5-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-5-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(f1.toHex());</span></td>
+          <td class='td11' id='TBL-95-5-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>#19334c</span></td>
+          <td class='td11' id='TBL-95-5-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>#19334c</span></td>
+        </tr>
+        <tr id='TBL-95-6-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-6-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-6-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(f1.toVec3d());</span></td>
+          <td class='td11' id='TBL-95-6-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.1,
+          0.2, 0.3]</span></td>
+          <td class='td11' id='TBL-95-6-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.1,
+          0.2, 0.3]</span></td>
+        </tr>
+        <tr class='hline' style='border-top:1px solid #000'>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+        </tr>
+        <tr id='TBL-95-7-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-7-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-7-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>var
+          f2=new V3d(f1.x(), 2*f1.y(), 3*f1.z());</span></td>
+          <td class='td11' id='TBL-95-7-3' style='white-space:nowrap; text-align:left;'></td>
+          <td class='td11' id='TBL-95-7-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-8-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-8-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-8-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(f2);</span></td>
+          <td class='td11' id='TBL-95-8-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.1,
+          0.4, 0.9]</span></td>
+          <td class='td11' id='TBL-95-8-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>V3d(0x249a1cf3a60) [some address]</span></td>
+        </tr>
+        <tr id='TBL-95-9-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-9-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-9-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(f2.toVec3d());</span></td>
+          <td class='td11' id='TBL-95-9-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.1,
+          0.4, 0.8999999999999999]</span></td>
+          <td class='td11' id='TBL-95-9-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.1,
+          0.4, 0.9]</span></td>
+        </tr>
+        <tr class='hline' style='border-top:1px solid #000'>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+        </tr>
+        <tr id='TBL-95-10-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-10-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-10-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>var
+          crimson=new Color("Crimson");</span></td>
+          <td class='td11' id='TBL-95-10-3' style='white-space:nowrap; text-align:left;'></td>
+          <td class='td11' id='TBL-95-10-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-11-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-11-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-11-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(crimson.toHex());</span></td>
+          <td class='td11' id='TBL-95-11-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>#dc143c</span></td>
+          <td class='td11' id='TBL-95-11-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>#dc143c</span></td>
+        </tr>
+        <tr id='TBL-95-12-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-12-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-12-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(crimson.toVec3f());</span></td>
+          <td class='td11' id='TBL-95-12-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0.8627451062202454, g:0.0784313753247261,
+          b:0.23529411852359772]</span></td>
+          <td class='td11' id='TBL-95-12-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.862745, 0.0784314, 0.235294]</span></td>
+        </tr>
+        <tr id='TBL-95-13-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-13-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-13-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(crimson.r);</span></td>
+          <td class='td11' id='TBL-95-13-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>0.8627451062202454</span></td>
+          <td class='td11' id='TBL-95-13-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>error</span></td>
+        </tr>
+        <tr id='TBL-95-14-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-14-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-14-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(crimson.r());</span></td>
+          <td class='td11' id='TBL-95-14-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>error</span></td>
+          <td class='td11' id='TBL-95-14-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>0.8627451062202454</span></td>
+        </tr>
+        <tr id='TBL-95-15-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-15-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-15-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(crimson.getR());</span></td>
+          <td class='td11' id='TBL-95-15-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>0.8627451062202454</span></td>
+          <td class='td11' id='TBL-95-15-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>0.8627451062202454</span></td>
+        </tr>
+        <tr id='TBL-95-16-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-16-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-16-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(crimson.getG());</span></td>
+          <td class='td11' id='TBL-95-16-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>0.0784313753247261</span></td>
+          <td class='td11' id='TBL-95-16-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>0.0784313753247261</span></td>
+        </tr>
+        <tr id='TBL-95-17-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-17-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-17-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(crimson.getB());</span></td>
+          <td class='td11' id='TBL-95-17-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>0.23529411852359772</span></td>
+          <td class='td11' id='TBL-95-17-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>0.23529411852359772</span></td>
+        </tr>
+        <tr id='TBL-95-18-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-18-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-18-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>crimson.g=0.444;</span></td>
+          <td class='td11' id='TBL-95-18-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>(works)</span></td>
+          <td class='td11' id='TBL-95-18-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>(error)</span></td>
+        </tr>
+        <tr id='TBL-95-19-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-19-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-19-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>crimson.setG(0.444);</span></td>
+          <td class='td11' id='TBL-95-19-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>(error)</span></td>
+          <td class='td11' id='TBL-95-19-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>(works)</span></td>
+        </tr>
+        <tr id='TBL-95-20-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-20-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-20-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>crimson=new Color(crimson.getR(), 0.444,
+          crimson.getB());</span></td>
+          <td class='td11' id='TBL-95-20-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>(reassign crimson; recommended for Qt5 and
+          Qt6)</span></td>
+          <td class='td11' id='TBL-95-20-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-21-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-21-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-21-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(crimson.toRGBString());</span></td>
+          <td class='td11' id='TBL-95-21-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0.862745, g:0.444, b:0.235294]</span></td>
+          <td class='td11' id='TBL-95-21-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0.862745, g:0.444, b:0.235294]</span></td>
+        </tr>
+        <tr class='hline' style='border-top:1px solid #000'>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+        </tr>
+        <tr id='TBL-95-22-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-22-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' colspan='2' id='TBL-95-22-2' style='white-space:nowrap; text-align:left;'>
+            <div class='multicolumn' style='white-space:nowrap; text-align:left;'>
+              <span class='ectt-0800'>var eq=new
+              Color(GridLinesMgr.getColorEquatorJ2000Grid());</span>
+            </div>
+          </td>
+          <td class='td11' id='TBL-95-22-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-23-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-23-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-23-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(eq.toHex());</span></td>
+          <td class='td11' id='TBL-95-23-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>#00aaff</span></td>
+          <td class='td11' id='TBL-95-23-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>#00aaff</span></td>
+        </tr>
+        <tr id='TBL-95-24-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-24-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-24-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(eq.toVec3f());</span></td>
+          <td class='td11' id='TBL-95-24-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0,
+          g:0.6666669845581055, b:1]</span></td>
+          <td class='td11' id='TBL-95-24-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0,
+          0.666667, 1]</span></td>
+        </tr>
+        <tr id='TBL-95-25-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-25-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-25-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(eq.toVec3d());</span></td>
+          <td class='td11' id='TBL-95-25-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>(n.a.)</span></td>
+          <td class='td11' id='TBL-95-25-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0,
+          0.666667, 1]</span></td>
+        </tr>
+        <tr id='TBL-95-26-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-26-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-26-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(eq.toString());</span></td>
+          <td class='td11' id='TBL-95-26-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0,
+          0.666667, 1]</span></td>
+          <td class='td11' id='TBL-95-26-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>Color(0x24a11712910) [some
+          address]</span></td>
+        </tr>
+        <tr id='TBL-95-27-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-27-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-27-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(eq.toRGBString());</span></td>
+          <td class='td11' id='TBL-95-27-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0,
+          g:0.666667, b:1]</span></td>
+          <td class='td11' id='TBL-95-27-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0,
+          g:0.666667, b:1]</span></td>
+        </tr>
+        <tr class='hline' style='border-top:1px solid #000'>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+        </tr>
+        <tr id='TBL-95-28-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-28-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-28-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>var
+          c=new Color(core.vec3f(.3, .4, .5));</span></td>
+          <td class='td11' id='TBL-95-28-3' style='white-space:nowrap; text-align:left;'></td>
+          <td class='td11' id='TBL-95-28-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-29-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-29-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-29-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(c.toString());</span></td>
+          <td class='td11' id='TBL-95-29-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.3,
+          0.4, 0.5]</span></td>
+          <td class='td11' id='TBL-95-29-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>Color(0x249a1e078b0) [some
+          address]</span></td>
+        </tr>
+        <tr id='TBL-95-30-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-30-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-30-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(c.toVec3f());</span></td>
+          <td class='td11' id='TBL-95-30-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0.30000001192092896, g:0.4000000059604645,
+          b:0.5]</span></td>
+          <td class='td11' id='TBL-95-30-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.3,
+          0.4, 0.5]</span></td>
+        </tr>
+        <tr id='TBL-95-31-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-31-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-31-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>var
+          d=c; // assign to other</span></td>
+          <td class='td11' id='TBL-95-31-3' style='white-space:nowrap; text-align:left;'></td>
+          <td class='td11' id='TBL-95-31-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-32-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-32-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-32-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(d.toVec3f());</span></td>
+          <td class='td11' id='TBL-95-32-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0.30000001192092896, g:0.4000000059604645,
+          b:0.5]</span></td>
+          <td class='td11' id='TBL-95-32-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.3,
+          0.4, 0.5]</span></td>
+        </tr>
+        <tr class='hline' style='border-top:1px solid #000'>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+          <td>
+            
+          </td>
+        </tr>
+        <tr id='TBL-95-33-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-33-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-33-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>var
+          c2=new Color(.3, .4, .5);</span></td>
+          <td class='td11' id='TBL-95-33-3' style='white-space:nowrap; text-align:left;'></td>
+          <td class='td11' id='TBL-95-33-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-34-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-34-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-34-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(c2.toString());</span></td>
+          <td class='td11' id='TBL-95-34-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.3,
+          0.4, 0.5]</span></td>
+          <td class='td11' id='TBL-95-34-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>Color(0x24a11712a60) [some
+          address]</span></td>
+        </tr>
+        <tr id='TBL-95-35-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-35-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-35-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(c2.toVec3f());</span></td>
+          <td class='td11' id='TBL-95-35-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0.30000001192092896, g:0.4000000059604645,
+          b:0.5]</span></td>
+          <td class='td11' id='TBL-95-35-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.3,
+          0.4, 0.5]</span></td>
+        </tr>
+        <tr id='TBL-95-36-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-36-1' style='white-space:nowrap; text-align:right;'><span class='ectt-0800'>x</span></td>
+          <td class='td11' id='TBL-95-36-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>var
+          d2=c2; // assign to other</span></td>
+          <td class='td11' id='TBL-95-36-3' style='white-space:nowrap; text-align:left;'></td>
+          <td class='td11' id='TBL-95-36-4' style='white-space:nowrap; text-align:left;'></td>
+        </tr>
+        <tr id='TBL-95-37-' style='vertical-align:baseline;'>
+          <td class='td11' id='TBL-95-37-1' style='white-space:nowrap; text-align:right;'></td>
+          <td class='td11' id='TBL-95-37-2' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>core.output(d2.toVec3f());</span></td>
+          <td class='td11' id='TBL-95-37-3' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[r:0.30000001192092896, g:0.4000000059604645,
+          b:0.5]</span></td>
+          <td class='td11' id='TBL-95-37-4' style='white-space:nowrap; text-align:left;'><span class='ectt-0800'>[0.3,
+          0.4, 0.5]</span></td>
+        </tr>
+      </table>
+    </div>
+    <figcaption class='caption'>
+      <span class='id'>Table 17.1: </span><span class='content'>Use of V3d, V3f and Color wrapper classes. Only use
+      the calls marked with <span class='ectt-1095'>x</span> in
+      scripts targeted at all versions of Stellarium.</span>
+    </figcaption><!-- tex4ht:label?: x22-505001r1  -->
+  </figure><!-- l. 260 -->
+  <p class='indent'><span class='ptmr8t-'>As late as in version
+  0.19 we added </span><span class='ectt-1000'>Vec3f
+  </span><span class='ptmr8t-'>and later </span><span class='ectt-1000'>Vec3d </span><span class='ptmr8t-'>data types to the
+  Javascript environment. These allowed addressing variables of C++
+  classes </span><span class='ectt-1000'>Vec3f </span><span class='ptmr8t-'>or </span><span class='ectt-1000'>Vec3d
+  </span><span class='ptmr8t-'>with named sub-fields </span><span class='ectt-1000'>r</span><span class='ptmr8t-'>, </span><span class='ectt-1000'>g</span><span class='ptmr8t-'>, </span><span class='ectt-1000'>b </span><span class='ptmr8t-'>(if used to describe
+  colors), or </span><span class='ectt-1000'>x</span><span class='ptmr8t-'>, </span><span class='ectt-1000'>y</span><span class='ptmr8t-'>, </span><span class='ectt-1000'>z </span><span class='ptmr8t-'>(same data but contextually understood as 3D data).
+  These functions may have pleased the JavaScript connoisseur when
+  running scripts with Qt5-based builds of Stellarium (series 0.*,
+  and now usually found on 32-bit and older systems), but we
+  recommend to abstain from their use in new scripts.</span></p>
+  <!-- l. 266 -->
+  <p class='indent'><span class='ptmr8t-'>Qt6’s scripting module
+  cannot be extended that easily. The </span><span class='ectt-1000'>Vec3d </span><span class='ptmr8t-'>and
+  </span><span class='ectt-1000'>Vec3f </span><span class='ptmr8t-'>data
+  types are not directly scriptable, but we can deal with method
+  arguments of these types when they are mentioned in the API
+  documentation (see</span> <a href='#introduction8'><span class='ptmr8t-'>17.1</span>
+  <!-- tex4ht:ref: sec:scripting:introduction  --></a><span class='ptmr8t-'>). To access internals of these classes, we must use
+  wrapper classes which bear different names:</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>V3d</span></dt>
+    <dd class='description'>
+      <!-- l. 270 -->
+      <p class='noindent'><span class='ptmr8t-'>can be used
+      where </span><span class='ectt-1000'>Vec3d
+      </span><span class='ptmr8t-'>must be accessed.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>V3f</span></dt>
+    <dd class='description'>
+      <!-- l. 271 -->
+      <p class='noindent'><span class='ptmr8t-'>can be used
+      where </span><span class='ectt-1000'>Vec3f
+      </span><span class='ptmr8t-'>must be accessed.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>Color</span></dt>
+    <dd class='description'>
+      <!-- l. 272 -->
+      <p class='noindent'><span class='ptmr8t-'>can be used where
+      a </span><span class='ectt-1000'>Vec3f </span><span class='ptmr8t-'>must be accessed which represents a color
+      value.</span></p>
+    </dd>
+  </dl><!-- l. 275 -->
+  <p class='indent'><span class='ptmr8t-'>They behave slightly
+  different when run using Qt5 or Qt6, as shown in
+  Table </span><a href='#-use-of-vd-vf-and-color-wrapper-classes-only-use-the-calls-marked-with-x-in-scripts-targeted-at-all-versions-of-stellarium'><span class='ptmr8t-'>17.1</span>
+  <!-- tex4ht:ref: tab:scripting:Vec3f  --></a><span class='ptmr8t-'>. If you aim for maximum compatibility between
+  versions, only use the calls which provide equal results in both
+  series. This current state is far from optimal or even pretty,
+  but a pragmatic solution that works. We invite advanced
+  developers to find a better solution that works with both Qt5 and
+  Qt6.</span></p>
+  <h3 class='sectionHead' id='example-retrograde-motion-of-mars'><span class='titlemark'><span class='ptmr8t-'>17.7</span></span> <a id='x22-50600017.7'></a><span class='ptmr8t-'>Example: Retrograde
+  motion of Mars</span></h3><!-- l. 282 -->
+  <p class='noindent'><span class='ptmr8t-'>A good way begin
+  writing of scripts: set yourself a specific goal and try to
+  achieve it with the help of few simple steps. Any complex script
+  can be split into simple parts or tasks, which may solve any
+  newbie problems in scripting.</span></p><!-- l. 287 -->
+  <p class='indent'><span class='ptmr8t-'>Let me explain it with
+  examples.</span></p><!-- l. 289 -->
+  <p class='indent'><span class='ptmr8t-'>Imagine that you have set
+  a goal to make a demonstration of a very beautiful, but longish
+  phenomenon — the retrograde motion of the planet Mars
+  (Fig. </span><a href='#-retrograde-motion-of-mars-in-credit-copyright-tunc-tezel-apod-april-z-is-for-mars'><span class='ptmr8t-'>17.1</span>
+  <!-- tex4ht:ref: fig:Mars2005  --></a><span class='ptmr8t-'>).</span></p>
+  <figure class='figure' id='-retrograde-motion-of-mars-in-credit-copyright-tunc-tezel-apod-april-z-is-for-mars'>
+    <a id='x22-506001r1'></a> <!-- l. 294 -->
+    <p class='noindent'><img alt='PIC' height='278' src='Images//Mars2005_tezel.jpg' width='354' /></p>
+    <figcaption class='caption'>
+      <span class='id'>Figure 17.1: </span><span class='content'>Retrograde motion of Mars in 2005. <span class='ptmr8t-'>(Credit &amp; Copyright: Tunc Tezel — APOD: 2006 April
+      22 – Z is for Mars.)</span></span>
+    </figcaption><!-- tex4ht:label?: x22-506001r1  -->
+  </figure>
+  <h4 class='subsectionHead' id='script-header'><span class='titlemark'><span class='ptmr8t-'>17.7.1</span></span> <a id='x22-50700017.7.1'></a><span class='ptmr8t-'>Script
+  header</span></h4><!-- l. 300 -->
+  <p class='noindent'><span class='ptmr8t-'>Any “complex” script
+  should contain a few lines in the first part of the file, which
+  contains important data for humans — the name of the script and
+  its description — and some rules for Stellarium. You can even
+  assign default shortcuts in the script header, but make sure you
+  assign a key not used elsewhere! The shortcuts are read during
+  startup from all scripts in the </span><span class='ectt-1000'>scripts </span><span class='ptmr8t-'>sub-directories
+  of both program and user data directories (see section</span>
+  <a href='guidech5.html#directory-structure'><span class='ptmr8t-'>5.2</span><!-- tex4ht:ref: sec:FilesAndDirectories:DirectoryStructure  --></a><span class='ptmr8t-'>).
+  The description may cover several lines (until the end of the
+  commented header) and should therefore be the last entry of the
+  header.</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-507001r1'></a></span><span style='color:#4D001A'><span class='ectt-1000'>//</span></span>
+<span class='label'><a id='x22-507002r2'></a></span><span style='color:#4D001A'><span class='ectt-1000'>//</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Name</span></span><span style='color:#4D001A'><span class='ectt-1000'>:</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Retrograde</span></span><span style='color:#4D001A'> <span class='ectt-1000'>motion</span></span><span style='color:#4D001A'> <span class='ectt-1000'>of</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Mars</span></span>
+<span class='label'><a id='x22-507003r3'></a></span><span style='color:#4D001A'><span class='ectt-1000'>//</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Author</span></span><span style='color:#4D001A'><span class='ectt-1000'>:</span></span><span style='color:#4D001A'> <span class='ectt-1000'>John</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Doe</span></span>
+<span class='label'><a id='x22-507004r4'></a></span><span style='color:#4D001A'><span class='ectt-1000'>//</span></span><span style='color:#4D001A'> <span class='ectt-1000'>License</span></span><span style='color:#4D001A'><span class='ectt-1000'>:</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Public</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Domain</span></span>
+<span class='label'><a id='x22-507005r5'></a></span><span style='color:#4D001A'><span class='ectt-1000'>//</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Version</span></span><span style='color:#4D001A'><span class='ectt-1000'>:</span></span><span style='color:#4D001A'> <span class='ectt-1000'>1.0</span></span>
+<span class='label'><a id='x22-507006r6'></a></span><span style='color:#4D001A'><span class='ectt-1000'>//</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Shortcut</span></span><span style='color:#4D001A'><span class='ectt-1000'>:</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Ctrl</span></span><span style='color:#4D001A'><span class='ectt-1000'>+</span></span><span style='color:#4D001A'><span class='ectt-1000'>M</span></span>
+<span class='label'><a id='x22-507007r7'></a></span><span style='color:#4D001A'><span class='ectt-1000'>//</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Description</span></span><span style='color:#4D001A'><span class='ectt-1000'>:</span></span><span style='color:#4D001A'> <span class='ectt-1000'>A</span></span><span style='color:#4D001A'> <span class='ectt-1000'>demo</span></span><span style='color:#4D001A'> <span class='ectt-1000'>of</span></span><span style='color:#4D001A'> <span class='ectt-1000'>retrograde</span></span><span style='color:#4D001A'> <span class='ectt-1000'>motion</span></span><span style='color:#4D001A'> <span class='ectt-1000'>of</span></span><span style='color:#4D001A'> <span class='ectt-1000'>Mars</span></span><span style='color:#4D001A'><span class='ectt-1000'>.</span></span>
+<span class='label'><a id='x22-507008r8'></a></span><span style='color:#4D001A'><span class='ectt-1000'>//</span></span>
+   
+<span class='label'><a id='x22-507009r9'></a></span></pre>
+<!-- l. 322 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='a-body-of-script'><span class='titlemark'><span class='ptmr8t-'>17.7.2</span></span> <a id='x22-50800017.7.2'></a><span class='ptmr8t-'>A body of
+  script</span></h4><!-- l. 323 -->
+  <p class='noindent'><span class='ptmr8t-'>At the first stage of
+  writing of the script for a demo of retrograde motion of Mars we
+  should set some limits for our demo. For example we want to see
+  motion of Mars every day during 250 days since October
+  </span><span class='zptmcm7t-'>1</span><sup><span class='zptmcm7m-x-x-74'>st</span></sup><span class='ptmr8t-'>, 2009.
+  Choosing a value of field of view and of the coordinates of the
+  center of the screen should be done at the this stage
+  also.</span></p><!-- l. 331 -->
+  <p class='indent'><span class='ptmr8t-'>Let’s add few lines of
+  code into the script after the header and run it:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-508001r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setDate</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>2009-10-01</span></span><span style='color:#FF8000'><span class='ectt-1000'>T10</span></span><span style='color:#FF8000'><span class='ectt-1000'>:00:00</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508002r2'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>moveToRaDec</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>08</span></span><span style='color:#FF8000'><span class='ectt-1000'>h44m41s</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>+18</span></span><span style='color:#FF8000'><span class='ectt-1000'>d09m13s</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,1);</span></span>
+<span class='label'><a id='x22-508003r3'></a></span><span style='color:#0000FF'><span class='ectt-1000'>StelMovementMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>zoomTo</span></span><span style='color:#000000'><span class='ectt-1000'>(40,</span></span><span style='color:#000000'> <span class='ectt-1000'>1);</span></span>
+<span class='label'><a id='x22-508004r4'></a></span><span style='color:#006600'><span class='ectt-1000'>for</span></span><span style='color:#000000'> <span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>=0;</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>&lt;250;</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>++)</span></span>
+<span class='label'><a id='x22-508005r5'></a></span><span style='color:#000000'><span class='ectt-1000'>{</span></span>
+<span class='label'><a id='x22-508006r6'></a></span><span style='color:#000000'>      </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setDate</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>+</span></span><span style='color:#FF8000'> <span class='ectt-1000'>1</span></span><span style='color:#FF8000'> <span class='ectt-1000'>days</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508007r7'></a></span><span style='color:#000000'>      </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>wait</span></span><span style='color:#000000'><span class='ectt-1000'>(0.2);</span></span>
+<span class='label'><a id='x22-508008r8'></a></span><span style='color:#000000'><span class='ectt-1000'>}</span></span>
+   
+<span class='label'><a id='x22-508009r9'></a></span></pre>
+<!-- l. 344 -->
+  <p class='noindent'><span class='ptmb8t-'>Note:
+  </span><span class='ptmr8t-'>The </span><span class='ectt-1000'>wait(delay_seconds) </span><span class='ptmr8t-'>instruction inside the loop is important: when you are
+  just setting the time in rapid succession, there is no guarantee
+  that the view is updated, or a textual result has been updated
+  when writing ephemerides, before executing the next time update!
+  The </span><span class='ectt-1000'>wait() </span><span class='ptmr8t-'>ensures the program can update the main simulation loop
+  and put the planets where they should be at that set time. The
+  minimum delay required may depend on your computer’s
+  speed.</span></p><!-- l. 353 -->
+  <p class='indent'><span class='ptmr8t-'>OK, Stellarium is doing
+  something, but what exactly is it doing? The ground and
+  atmosphere is enabled and any motion of Mars is invisible. Let’s
+  add an another few lines into the script (hiding the landscape
+  and atmosphere) after setting date and time:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-508010r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LandscapeMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagLandscape</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508011r2'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LandscapeMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagAtmosphere</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-508012r3'></a></span></pre>
+<!-- l. 364 -->
+  <p class='indent'><span class='ptmr8t-'>The whole sky is moving
+  now — let’s lock it! Add this line after previous
+  lines:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-508013r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>StelMovementMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagLockEquPos</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-508014r2'></a></span></pre>
+<!-- l. 370 -->
+  <p class='indent'><span class='ptmr8t-'>It looks better now, but
+  what about cardinal points, elements of GUI and some “glitch of
+  movement”? Let’s change the script:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-508015r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setDate</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>2009-10-01</span></span><span style='color:#FF8000'><span class='ectt-1000'>T10</span></span><span style='color:#FF8000'><span class='ectt-1000'>:00:00</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508016r2'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LandscapeMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagCardinalsPoints</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508017r3'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LandscapeMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagLandscape</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508018r4'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LandscapeMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagAtmosphere</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508019r5'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setGuiVisible</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508020r6'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>moveToRaDec</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>08</span></span><span style='color:#FF8000'><span class='ectt-1000'>h44m41s</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>+18</span></span><span style='color:#FF8000'><span class='ectt-1000'>d09m13s</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,1);</span></span>
+<span class='label'><a id='x22-508021r7'></a></span><span style='color:#0000FF'><span class='ectt-1000'>StelMovementMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagLockEquPos</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508022r8'></a></span><span style='color:#0000FF'><span class='ectt-1000'>StelMovementMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>zoomTo</span></span><span style='color:#000000'><span class='ectt-1000'>(40,</span></span><span style='color:#000000'> <span class='ectt-1000'>1);</span></span>
+<span class='label'><a id='x22-508023r9'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>wait</span></span><span style='color:#000000'><span class='ectt-1000'>(2);</span></span>
+<span class='label'><a id='x22-508024r10'></a></span><span style='color:#006600'><span class='ectt-1000'>for</span></span><span style='color:#000000'> <span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>=0;</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>&lt;250;</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>++)</span></span>
+<span class='label'><a id='x22-508025r11'></a></span><span style='color:#000000'><span class='ectt-1000'>{</span></span>
+<span class='label'><a id='x22-508026r12'></a></span><span style='color:#000000'>      </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setDate</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>+</span></span><span style='color:#FF8000'> <span class='ectt-1000'>1</span></span><span style='color:#FF8000'> <span class='ectt-1000'>days</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508027r13'></a></span><span style='color:#000000'>      </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>wait</span></span><span style='color:#000000'><span class='ectt-1000'>(0.2);</span></span>
+<span class='label'><a id='x22-508028r14'></a></span><span style='color:#000000'><span class='ectt-1000'>}</span></span>
+<span class='label'><a id='x22-508029r15'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setGuiVisible</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-508030r16'></a></span></pre>
+<!-- l. 391 -->
+  <p class='indent'><span class='ptmr8t-'>It’s better, but let’s
+  draw the “path” of Mars! Add those line before the
+  loop:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-508031r1'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>selectObjectByName</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Mars</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508032r2'></a></span><span style='color:#0000FF'><span class='ectt-1000'>SolarSystem</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagIsolatedTrails</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508033r3'></a></span><span style='color:#0000FF'><span class='ectt-1000'>SolarSystem</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setFlagTrails</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-508034r4'></a></span></pre>
+<!-- l. 399 -->
+  <p class='indent'><span class='ptmr8t-'>Hmm…let’s add a few
+  strings with info for users (insert those lines after the
+  header):</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-508035r1'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>#</span></span><span style='color:#FF8000'><span class='ectt-1000'>ff9900</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>;</span></span>
+<span class='label'><a id='x22-508036r2'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>info</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelScreen</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>A</span></span><span style='color:#FF8000'> <span class='ectt-1000'>motion</span></span><span style='color:#FF8000'> <span class='ectt-1000'>of</span></span><span style='color:#FF8000'> <span class='ectt-1000'>Mars</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>20,</span></span><span style='color:#000000'> <span class='ectt-1000'>20,</span></span>
+<span class='label'><a id='x22-508037r3'></a></span><span style='color:#000000'>           </span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>24,</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508038r4'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>apx</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelScreen</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Setup</span></span><span style='color:#FF8000'> <span class='ectt-1000'>best</span></span><span style='color:#FF8000'> <span class='ectt-1000'>viewing</span></span><span style='color:#FF8000'> <span class='ectt-1000'>angle</span></span><span style='color:#FF8000'><span class='ectt-1000'>,</span></span><span style='color:#FF8000'> <span class='ectt-1000'>FOV</span></span>
+<span class='label'><a id='x22-508039r5'></a></span><span style='color:#FF8000'>          <span class='ectt-1000'>and</span></span><span style='color:#FF8000'> <span class='ectt-1000'>date</span></span><span style='color:#FF8000'><span class='ectt-1000'>/</span></span><span style='color:#FF8000'><span class='ectt-1000'>time</span></span><span style='color:#FF8000'><span class='ectt-1000'>.</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>20,</span></span><span style='color:#000000'> <span class='ectt-1000'>50,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>18,</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508040r6'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setLabelShow</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>info</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508041r7'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setLabelShow</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>apx</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508042r8'></a></span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>wait</span></span><span style='color:#000000'><span class='ectt-1000'>(2);</span></span>
+<span class='label'><a id='x22-508043r9'></a></span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setLabelShow</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>apx</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+   
+<span class='label'><a id='x22-508044r10'></a></span></pre>
+<!-- l. 413 -->
+  <p class='indent'><span class='ptmr8t-'>Let’s add some
+  improvements to display info for users — change in the
+  loop:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x22-508045r1'></a></span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelObject</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'>  <span class='ectt-1000'>Normal</span></span><span style='color:#FF8000'> <span class='ectt-1000'>motion</span></span><span style='color:#FF8000'><span class='ectt-1000'>,</span></span><span style='color:#FF8000'> <span class='ectt-1000'>West</span></span><span style='color:#FF8000'> <span class='ectt-1000'>to</span></span>
+<span class='label'><a id='x22-508046r2'></a></span><span style='color:#FF8000'>            <span class='ectt-1000'>East</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Mars</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>16,</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>SE</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508047r3'></a></span><span style='color:#006600'><span class='ectt-1000'>for</span></span><span style='color:#000000'> <span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>=0;</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>&lt;250;</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>++)</span></span>
+<span class='label'><a id='x22-508048r4'></a></span><span style='color:#000000'><span class='ectt-1000'>{</span></span>
+<span class='label'><a id='x22-508049r5'></a></span><span style='color:#000000'>        </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setDate</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>+</span></span><span style='color:#FF8000'> <span class='ectt-1000'>1</span></span><span style='color:#FF8000'> <span class='ectt-1000'>days</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508050r6'></a></span><span style='color:#000000'>        </span><span style='color:#006600'><span class='ectt-1000'>if</span></span><span style='color:#000000'> <span class='ectt-1000'>((</span></span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'> <span class='ectt-1000'>%</span></span><span style='color:#000000'> <span class='ectt-1000'>10)</span></span><span style='color:#000000'> <span class='ectt-1000'>==</span></span><span style='color:#000000'> <span class='ectt-1000'>0)</span></span>
+<span class='label'><a id='x22-508051r7'></a></span><span style='color:#000000'>        <span class='ectt-1000'>{</span></span>
+<span class='label'><a id='x22-508052r8'></a></span><span style='color:#000000'>                </span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>strDate</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Day</span></span><span style='color:#FF8000'> <span class='ectt-1000'>"</span></span><span style='color:#000000'> <span class='ectt-1000'>+</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'><span class='ectt-1000'>;</span></span>
+<span class='label'><a id='x22-508053r9'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setLabelShow</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>apx</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508054r10'></a></span><span style='color:#000000'>                </span><span style='color:#006600'><span class='ectt-1000'>var</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>apx</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelScreen</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>strDate</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>20,</span></span>
+<span class='label'><a id='x22-508055r11'></a></span><span style='color:#000000'>                                  <span class='ectt-1000'>50,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>false</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>16,</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508056r12'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>setLabelShow</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>apx</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508057r13'></a></span><span style='color:#000000'>        <span class='ectt-1000'>}</span></span>
+<span class='label'><a id='x22-508058r14'></a></span><span style='color:#000000'>        </span><span style='color:#006600'><span class='ectt-1000'>if</span></span><span style='color:#000000'> <span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'> <span class='ectt-1000'>==</span></span><span style='color:#000000'> <span class='ectt-1000'>75)</span></span>
+<span class='label'><a id='x22-508059r15'></a></span><span style='color:#000000'>        <span class='ectt-1000'>{</span></span>
+<span class='label'><a id='x22-508060r16'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>deleteLabel</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508061r17'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelObject</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'>  <span class='ectt-1000'>Retrograde</span></span><span style='color:#FF8000'> <span class='ectt-1000'>or</span></span>
+<span class='label'><a id='x22-508062r18'></a></span><span style='color:#FF8000'>                        <span class='ectt-1000'>opposite</span></span><span style='color:#FF8000'> <span class='ectt-1000'>motion</span></span><span style='color:#FF8000'> <span class='ectt-1000'>begins</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Mars</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span>
+<span class='label'><a id='x22-508063r19'></a></span><span style='color:#000000'>                        </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>16,</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>SE</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508064r20'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>wait</span></span><span style='color:#000000'><span class='ectt-1000'>(2);</span></span>
+<span class='label'><a id='x22-508065r21'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>deleteLabel</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508066r22'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelObject</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'>  <span class='ectt-1000'>Retrograde</span></span>
+<span class='label'><a id='x22-508067r23'></a></span><span style='color:#FF8000'>                        <span class='ectt-1000'>motion</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Mars</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>16,</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span>
+<span class='label'><a id='x22-508068r24'></a></span><span style='color:#000000'>                        </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>SE</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508069r25'></a></span><span style='color:#000000'>        <span class='ectt-1000'>}</span></span>
+<span class='label'><a id='x22-508070r26'></a></span><span style='color:#000000'>        </span><span style='color:#006600'><span class='ectt-1000'>if</span></span><span style='color:#000000'> <span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>i</span></span><span style='color:#000000'> <span class='ectt-1000'>==</span></span><span style='color:#000000'> <span class='ectt-1000'>160)</span></span>
+<span class='label'><a id='x22-508071r27'></a></span><span style='color:#000000'>        <span class='ectt-1000'>{</span></span>
+<span class='label'><a id='x22-508072r28'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>deleteLabel</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508073r29'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelObject</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'>  <span class='ectt-1000'>Normal</span></span><span style='color:#FF8000'> <span class='ectt-1000'>motion</span></span>
+<span class='label'><a id='x22-508074r30'></a></span><span style='color:#FF8000'>                        <span class='ectt-1000'>returns</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Mars</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>16,</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span>
+<span class='label'><a id='x22-508075r31'></a></span><span style='color:#000000'>                        </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>SE</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508076r32'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>wait</span></span><span style='color:#000000'><span class='ectt-1000'>(2);</span></span>
+<span class='label'><a id='x22-508077r33'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>deleteLabel</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508078r34'></a></span><span style='color:#000000'>                </span><span style='color:#0000FF'><span class='ectt-1000'>label</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>LabelMgr</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>labelObject</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'>  <span class='ectt-1000'>Normal</span></span><span style='color:#FF8000'> <span class='ectt-1000'>motion</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span>
+<span class='label'><a id='x22-508079r35'></a></span><span style='color:#000000'>                        </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>Mars</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#006600'><span class='ectt-1000'>true</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> <span class='ectt-1000'>16,</span></span><span style='color:#000000'> </span><span style='color:#0000FF'><span class='ectt-1000'>color</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'> </span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#FF8000'><span class='ectt-1000'>SE</span></span><span style='color:#FF8000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>);</span></span>
+<span class='label'><a id='x22-508080r36'></a></span><span style='color:#000000'>        <span class='ectt-1000'>}</span></span>
+<span class='label'><a id='x22-508081r37'></a></span><span style='color:#000000'>        </span><span style='color:#0000FF'><span class='ectt-1000'>core</span></span><span style='color:#000000'><span class='ectt-1000'>.</span></span><span style='color:#0000FF'><span class='ectt-1000'>wait</span></span><span style='color:#000000'><span class='ectt-1000'>(0.2);</span></span>
+<span class='label'><a id='x22-508082r38'></a></span><span style='color:#000000'><span class='ectt-1000'>}</span></span>
+   
+<span class='label'><a id='x22-508083r39'></a></span></pre>
+<!-- l. 456 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='more-examples'><span class='titlemark'><span class='ptmr8t-'>17.8</span></span> <a id='x22-50900017.8'></a><span class='ptmr8t-'>More
+  Examples</span></h3><!-- l. 458 -->
+  <p class='noindent'><span class='ptmr8t-'>The best source of
+  examples is the </span><span class='ectt-1000'>scripts
+  </span><span class='ptmr8t-'>sub-directory of the main Stellarium source
+  tree. This directory contains a sub-directory called
+  </span><span class='ectt-1000'>tests </span><span class='ptmr8t-'>which
+  are not installed with Stellarium, but are nonetheless useful
+  sources of example code for various scripting
+  features.</span></p>
+  <div class='footnotes'>
+    <!-- l. 22 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x20-bk' id='fn40x20'><sup class='textsuperscript'>1</sup></a></span> <a class='url' href='https://doc.qt.io/qt-5/qtscript-index.html'><span class='ectt-0900'>https://doc.qt.io/qt-5/qtscript-index.html</span></a></p><!-- l. 31 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x20-bk'><sup class='textsuperscript'>2</sup></a></span>
+    <a class='url' href='https://en.wikipedia.org/wiki/ECMAScript'><span class='ectt-0900'>https://en.wikipedia.org/wiki/ECMAScript</span></a></p><!-- l. 44 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x20-bk'><sup class='textsuperscript'>3</sup></a></span>
+    <a class='url' href='https://www.stellarium.org/doc//StelSeries/scripting.html'><span class='ectt-0900'>https://www.stellarium.org/doc/\StelSeries/scripting.html</span></a></p><!-- l. 49 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x20-bk'><sup class='textsuperscript'>4</sup></a></span>
+    <a class='url' href='https://doc.qt.io/qt-6/qtjavascript.html'><span class='ectt-0900'>https://doc.qt.io/qt-6/qtjavascript.html</span></a></p>
+  </div><!-- l. 270 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidepa4.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech16.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech16.html#tailguidech16.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech17.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html#guidech17.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 270 -->
+  <p class='indent'><a id='tailguidech17.html'></a></p>
+</body>
+</html>

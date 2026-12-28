@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 12 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech2.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa1.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa1.html#tailguidepa1.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguidech1.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa1.html#guidech1.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='chapterHead' id='introduction'><span class='titlemark'><span class='ptmr8t-'>1.</span></span> <a id='x4-40001'></a><span class='ptmr8t-'>Introduction</span></h2><!-- l. 15 -->
+  <p class='noindent'><span class='ptmri8t-'>Stellarium
+  </span><span class='ptmr8t-'>is a software project that allows people to
+  use their home computer as a virtual planetarium. It calculates
+  the positions of the Sun and Moon, planets and stars, and draws
+  how the sky would look to an observer depending on their location
+  and the time. It can also draw the constellations and simulate
+  astronomical phenomena such as meteor showers or comets, and
+  solar or lunar eclipses.</span></p><!-- l. 22 -->
+  <p class='indent'><span class='ptmr8t-'>Stellarium may be used as
+  an educational tool for teaching about the night sky, as an
+  observational aid for amateur astronomers wishing to plan a
+  night’s observing or even drive their telescopes to observing
+  targets, or simply as a curiosity (it’s fun!). Because of the
+  high quality of the graphics that Stellarium produces, it is used
+  in some real planetarium projector products and museum projection
+  setups. Some amateur astronomy groups use it to create sky maps
+  for describing regions of the sky in articles for newsletters and
+  magazines, and the exchangeable sky cultures feature invites its
+  use in the field of Cultural Astronomy research and
+  outreach.</span></p><!-- l. 33 -->
+  <p class='indent'><span class='ptmr8t-'>Stellarium is under
+  continuous development, and by the time you read this guide, a
+  newer version may have been released with even more features than
+  those documented here. Check for updates to Stellarium at the
+  Stellarium website</span><span class='footnote-mark'><a href='#fn1x2' id='fn1x2-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x4-4001f1'></a><span class='ptmr8t-'>.</span></p><!-- l. 38 -->
+  <p class='indent'><span class='ptmr8t-'>If you have questions
+  and/or comments about this guide, or about Stellarium itself,
+  visit the Stellarium site at GitHub</span><span class='footnote-mark'><a href='#fn2x2' id='fn2x2-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x4-4002f2'></a>
+  <span class='ptmr8t-'>or our Google Groups
+  forum</span><span class='footnote-mark'><a href='#fn3x2' id='fn3x2-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x4-4003f3'></a><span class='ptmr8t-'>.</span></p>
+  <h3 class='sectionHead' id='historical-notes'><span class='titlemark'><span class='ptmr8t-'>1.1</span></span> <a id='x4-50001.1'></a><span class='ptmr8t-'>Historical notes</span></h3><!-- l. 48 -->
+  <p class='noindent'><span class='ptmr8t-'>Fabien Chéreau started
+  the project during the summer 2000, and throughout the years
+  found continuous support by a small team of enthusiastic
+  developers.</span></p><!-- l. 51 -->
+  <p class='indent'><span class='ptmr8t-'>Here is a list of past
+  and present major contributors sorted roughly by date of arrival
+  on the project:</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Fabien Chéreau</span></dt>
+    <dd class='description'>
+      <!-- l. 55 -->
+      <p class='noindent'><span class='ptmr8t-'>original creator,
+      maintainer, general development</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Matthew Gates</span></dt>
+    <dd class='description'>
+      <!-- l. 56 -->
+      <p class='noindent'><span class='ptmr8t-'>maintainer,
+      original user guide, user support, general
+      development</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Johannes Gajdosik</span></dt>
+    <dd class='description'>
+      <!-- l. 57 -->
+      <p class='noindent'><span class='ptmr8t-'>astronomical
+      computations, large star catalogs support</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Johan Meuris</span></dt>
+    <dd class='description'>
+      <!-- l. 58 -->
+      <p class='noindent'><span class='ptmr8t-'>GUI design, website
+      creation, drawings of our 88 Western
+      constellations</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Nigel Kerr</span></dt>
+    <dd class='description'>
+      <!-- l. 59 -->
+      <p class='noindent'><span class='ptmr8t-'>Mac OS X port (now
+      macOS)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Rob Spearman</span></dt>
+    <dd class='description'>
+      <!-- l. 60 -->
+      <p class='noindent'><span class='ptmr8t-'>funding for
+      planetarium support</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Barry Gerdes</span></dt>
+    <dd class='description'>
+      <!-- l. 61 -->
+      <p class='noindent'><span class='ptmr8t-'>user support,
+      tester, Windows support. Barry passed away in October 2014 at
+      age 80. He was a major contributor on the forums, wiki pages
+      and mailing list where his good will and enthusiasm is
+      strongly missed. RIP Barry.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Timothy Reaves</span></dt>
+    <dd class='description'>
+      <!-- l. 66 -->
+      <p class='noindent'><span class='ptmr8t-'>ocular
+      plugin</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Bogdan Marinov</span></dt>
+    <dd class='description'>
+      <!-- l. 67 -->
+      <p class='noindent'><span class='ptmr8t-'>GUI, telescope
+      control, other plugins</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Diego Marcos</span></dt>
+    <dd class='description'>
+      <!-- l. 68 -->
+      <p class='noindent'><span class='ptmr8t-'>SVMT
+      plugin</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Guillaume Chéreau</span></dt>
+    <dd class='description'>
+      <!-- l. 69 -->
+      <p class='noindent'><span class='ptmr8t-'>display,
+      optimization, Qt upgrades, HiPS surveys</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Alexander Wolf</span></dt>
+    <dd class='description'>
+      <!-- l. 70 -->
+      <p class='noindent'><span class='ptmr8t-'>maintainer, DSO
+      catalogs, AstroCalc module, user guide, general
+      development</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Georg Zotti</span></dt>
+    <dd class='description'>
+      <!-- l. 71 -->
+      <p class='noindent'><span class='ptmr8t-'>astronomical
+      computations, Scenery 3D plugin, ArchaeoLines and Calendars
+      plugins, general development, user guide, user
+      support</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Marcos Cardinot</span></dt>
+    <dd class='description'>
+      <!-- l. 72 -->
+      <p class='noindent'><span class='ptmr8t-'>MeteorShowers
+      plugin</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Florian Schaukowitsch</span></dt>
+    <dd class='description'>
+      <!-- l. 73 -->
+      <p class='noindent'><span class='ptmr8t-'>Scenery 3D plugin,
+      Remote Control plugin, RemoteSync plugin, OBJ rendering,
+      Qt/OpenGL internals</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Teresa Huertas Roldán</span></dt>
+    <dd class='description'>
+      <!-- l. 74 -->
+      <p class='noindent'><span class='ptmr8t-'>Planetary
+      nomenclature</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Jocelyn Girod</span></dt>
+    <dd class='description'>
+      <!-- l. 75 -->
+      <p class='noindent'><span class='ptmr8t-'>Observing
+      Lists</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Ruslan Kabatsayev</span></dt>
+    <dd class='description'>
+      <!-- l. 76 -->
+      <p class='noindent'><span class='ptmr8t-'>ShowMySky Skylight
+      model (based on Bruneton’s model)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Worachate Boonplod</span></dt>
+    <dd class='description'>
+      <!-- l. 77 -->
+      <p class='noindent'><span class='ptmr8t-'>Eclipse
+      computations</span></p>
+    </dd>
+  </dl><!-- l. 80 -->
+  <p class='indent'><span class='ptmr8t-'>Unfortunately time is
+  evolving, and most members of the original development team are
+  no longer able to devote most of their spare time to the project
+  (some are still available for limited work which requires
+  specific knowledge about the project).</span></p><!-- l. 85 -->
+  <p class='indent'><span class='ptmr8t-'>As of 2017, the project’s
+  maintainer is Alexander Wolf, doing most maintenance and regular
+  releases. He has also introduced the AstroCalc module. Other new
+  features are contributed mostly by Georg Zotti and his team
+  focusing on extensions of Stellarium’s applicability in the
+  fields of historical and cultural astronomy research (which means
+  Stellarium is getting more accurate) and outreach (making it
+  usable for museum installations), but also on graphic items like
+  comet tails, light pollution artwork or the Zodiacal
+  Light.</span></p><!-- l. 95 -->
+  <p class='noindent'><span class='ptmr8t-'>A detailed track of
+  development can be found in the </span><span class='ectt-1000'>ChangeLog </span><span class='ptmr8t-'>file in the
+  installation folder. A few important milestones for the
+  project:</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2000</span></dt>
+    <dd class='description'>
+      <!-- l. 99 -->
+      <p class='noindent'><span class='ptmr8t-'>first lines of code
+      for the project</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2001-06</span></dt>
+    <dd class='description'>
+      <!-- l. 100 -->
+      <p class='noindent'><span class='ptmr8t-'>first public
+      mention (and user feedbacks!) of the software on a French
+      amateur astronomy newsgroup</span><span class='footnote-mark'><a href='#fn4x2' id='fn4x2-bk'><sup class='textsuperscript'>4</sup></a></span><a id='x4-5001f4'></a></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2003-01</span></dt>
+    <dd class='description'>
+      <!-- l. 103 -->
+      <p class='noindent'><span class='ptmr8t-'>Stellarium reviewed
+      by Astronomy magazine</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2003-07</span></dt>
+    <dd class='description'>
+      <!-- l. 104 -->
+      <p class='noindent'><span class='ptmr8t-'>funding for
+      developing planetarium features (fisheye projection and other
+      features)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2005-12</span></dt>
+    <dd class='description'>
+      <!-- l. 105 -->
+      <p class='noindent'><span class='ptmr8t-'>use accurate (and
+      fast) planetary model</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2006-05</span></dt>
+    <dd class='description'>
+      <!-- l. 106 -->
+      <p class='noindent'><span class='ptmr8t-'>Stellarium “Project
+      Of the Month” on SourceForge</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2006-08</span></dt>
+    <dd class='description'>
+      <!-- l. 107 -->
+      <p class='noindent'><span class='ptmr8t-'>large stars
+      catalogs</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2007-01</span></dt>
+    <dd class='description'>
+      <!-- l. 108 -->
+      <p class='noindent'><span class='ptmr8t-'>funding by ESO for
+      development of professional astronomy extensions
+      (VirGO)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2007-04</span></dt>
+    <dd class='description'>
+      <!-- l. 109 -->
+      <p class='noindent'><span class='ptmr8t-'>developers’ meeting
+      near Munich, Germany</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2007-05</span></dt>
+    <dd class='description'>
+      <!-- l. 110 -->
+      <p class='noindent'><span class='ptmr8t-'>switch to the Qt4
+      library as main GUI and general purpose library</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2009-09</span></dt>
+    <dd class='description'>
+      <!-- l. 111 -->
+      <p class='noindent'><span class='ptmr8t-'>plugin system,
+      enabling a lot of new development</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2010-07</span></dt>
+    <dd class='description'>
+      <!-- l. 112 -->
+      <p class='noindent'><span class='ptmr8t-'>Stellarium ported
+      on Maemo mobile device</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2010-11</span></dt>
+    <dd class='description'>
+      <!-- l. 113 -->
+      <p class='noindent'><span class='ptmr8t-'>artificial
+      satellites plugin</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2014-06</span></dt>
+    <dd class='description'>
+      <!-- l. 114 -->
+      <p class='noindent'><span class='ptmr8t-'>high quality
+      satellites and Saturn rings shadows, normal mapping for moon
+      craters</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2014-07</span></dt>
+    <dd class='description'>
+      <!-- l. 115 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.13.0: adapt to
+      OpenGL evolutions in the Qt5 framework, now requires more
+      modern graphic hardware than earlier versions</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2015-04</span></dt>
+    <dd class='description'>
+      <!-- l. 116 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.13.3: Scenery 3D
+      plugin</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2015-10</span></dt>
+    <dd class='description'>
+      <!-- l. 117 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.14.0: Accurate
+      precession</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2016-07</span></dt>
+    <dd class='description'>
+      <!-- l. 118 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.15.0: Remote
+      Control plugin</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2016-12</span></dt>
+    <dd class='description'>
+      <!-- l. 119 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.15.1:
+      DE430&amp;DE431, AstroCalc, DSS layer, and Stellarium acting
+      as SpoutSender</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2017-06</span></dt>
+    <dd class='description'>
+      <!-- l. 120 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.16.0: Remote
+      Sync plugin, polygonal OBJ models for minor bodies, RTS2
+      telescope support</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2017-09</span></dt>
+    <dd class='description'>
+      <!-- l. 121 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.16.1: Standard
+      and extended DSO catalog, new subcatalogues for
+      DSO</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2017-12</span></dt>
+    <dd class='description'>
+      <!-- l. 122 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.17.0:
+      Nomenclature labels for planets and moons, INDI telescope
+      support</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2018-03</span></dt>
+    <dd class='description'>
+      <!-- l. 123 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.18.0: Multiple
+      image surveys</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2019-12</span></dt>
+    <dd class='description'>
+      <!-- l. 124 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.19.3: ASCOM
+      telescope support</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2020-09</span></dt>
+    <dd class='description'>
+      <!-- l. 125 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.20.3: Accurate
+      seasons’ beginnings</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2021-03</span></dt>
+    <dd class='description'>
+      <!-- l. 126 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.21.0: Accurate
+      planet rotation (Libration, central meridians, subsolar
+      points, …)</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2021-09</span></dt>
+    <dd class='description'>
+      <!-- l. 127 -->
+      <p class='noindent'><span class='ptmr8t-'>v0.21.2: Annual
+      aberration, DE440&amp;441. Accuracy goals reached.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2022-10</span></dt>
+    <dd class='description'>
+      <!-- l. 128 -->
+      <p class='noindent'><span class='ptmb8t-'>Stellarium
+      1.0</span><span class='ptmr8t-'>: Switch to Qt6, ShowMySky
+      skylight model, Eclipse details.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>2025-03</span></dt>
+    <dd class='description'>
+      <!-- l. 129 -->
+      <p class='noindent'><span class='ptmr8t-'>v25.1: New star
+      catalog, parallax and revolving binary stars, new Skyculture
+      file format.</span></p>
+    </dd>
+  </dl>
+  <h3 class='sectionHead' id='version-numbers'><span class='titlemark'><span class='ptmr8t-'>1.2</span></span> <a id='x4-60001.2'></a><span class='ptmr8t-'>Version Numbers</span></h3><!-- l. 133 -->
+  <p class='noindent'><span class='ptmr8t-'>Since its inception,
+  Stellarium’s version number had started with 0 to indicate “work
+  in progress”. The numbers after that have followed a year.release
+  convention with approximately seasonal releases since 2018. (For
+  example, 0.18.2 was the third release in 2018 which appeared
+  around autumn equinox, after 0.18.0 and 0.18.1.) If needed
+  urgently, there can be additional releases which however break
+  the simple season count.</span></p><!-- l. 140 -->
+  <p class='indent'><span class='ptmr8t-'>A software version number
+  of 1.0 signifies a milestone of some sort, like completion of a
+  particular original feature set, usability, or stability. With
+  the completion of the original accuracy issues in 2021 we felt it
+  was time to finally change version number to 1. However, a major
+  technical update in the underlying Qt framework also forced some
+  technical changes upon us to ensure Stellarium will remain
+  working in the later 2020s, and therefore we decided to base the
+  1.* series on the new version of Qt.</span></p><!-- l. 149 -->
+  <p class='indent'><span class='ptmr8t-'>Qt6 does not support old
+  hardware, particularly 32-bit systems will not be able to run 1.*
+  versions. Therefore, we are going to keep both series alive for
+  those with older hardware. Thanks to only minor differences in
+  the underlying frameworks, both series should retain feature
+  equivalence. The only notable difference for now lied in the
+  Scripting functionality (see chapter </span><a href='guidech17.html#scripting2'><span class='ptmr8t-'>17</span>
+  <!-- tex4ht:ref: ch:scripting  --></a><span class='ptmr8t-'>). Our
+  “internal” version numbers therefore indicated which version of
+  Qt was used: series 0.* continued to be based on Qt5, and series
+  1.* was based on Qt6.</span></p><!-- l. 158 -->
+  <p class='indent'><span class='ptmr8t-'>In 2023 we’ve changed the
+  numbering scheme again to avoid new misunderstandings. Our
+  “internal” version has a standard of 3
+  components</span><span class='footnote-mark'><a href='#fn5x2' id='fn5x2-bk'><sup class='textsuperscript'>5</sup></a></span><a id='x4-6001f5'></a><span class='ptmr8t-'>, where the first indicates
+  the two last digits of the year of release, the second is the
+  release within that year (0 is used before first release, from
+  January to March) and the last one can be 0 for releases, or the
+  day number of the current year for snapshots. Our short
+  (“public”) version has 2 components: year and number of the
+  release. Example: the first release in year 2023 has version
+  23.1.0 and short (public) version 23.1, the series has number
+  23.0.</span></p><!-- l. 168 -->
+  <p class='indent'><span class='ptmr8t-'>In addition to the
+  version number we are adding the name component
+  </span><span class='ectt-1000'>qtX</span><span class='ptmr8t-'>,
+  where </span><span class='ectt-1000'>X </span><span class='ptmr8t-'>is </span><span class='ectt-1000'>5 </span><span class='ptmr8t-'>or </span><span class='ectt-1000'>6 </span><span class='ptmr8t-'>respectively and marks the major version of Qt which is
+  used as the base for the package.</span></p><!-- l. 172 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='acknowledgements'><span class='titlemark'><span class='ptmr8t-'>1.3</span></span> <a id='x4-70001.3'></a><span class='ptmr8t-'>Acknowledgements</span></h3><!-- l. 173 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium has been
+  kindly supported by ESA in their Summer of Code in Space
+  initiatives, which so far has resulted in better planetary
+  rendering (2012), the Meteor Showers plugin (2013), the web-based
+  remote control and an alternative solution for planetary
+  positions based on the DE430/DE431 ephemeris (2015), the
+  RemoteSync plugin and OBJ models (2016), and the planet
+  nomenclature labels (2017). Some of Georg’s work of 2015–2023 was
+  supported by the Ludwig Boltzmann Institute for Archaeological
+  Prospection and Virtual Archaeology, Vienna, Austria.</span></p>
+  <!-- l. 182 -->
+  <p class='indent'><span class='ptmr8t-'>Stellarium receives
+  funding on OpenCollective. We thank all our sponsors and backers
+  who help us maintaining the software and expanding it with yet
+  more features to come.</span></p><!-- l. 185 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='scientific-use'><span class='titlemark'><span class='ptmr8t-'>1.4</span></span> <a id='x4-80001.4'></a><span class='ptmr8t-'>Scientific use</span></h3><!-- l. 187 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium has gained
+  wide popularity in the research areas of cultural astronomy.
+  Please note limitations of Stellarium mentioned in
+  Appendix </span><a href='guideap6.html#accuracy'><span class='ptmr8t-'>F</span>
+  <!-- tex4ht:ref: ch:Accuracy  --></a><span class='ptmr8t-'>. If you
+  used Stellarium in scientific work, please cite our overview
+  paper (</span><a id='x4-8001'></a><span class='ptmr8t-'>Zotti, S.
+  Hoffmann, et al.,</span> <a href='guideli2.html#cite.0@Zotti-etal_JSA2020.6.2'><span class='ptmr8t-'>2021</span></a><span class='ptmr8t-'>) or those
+  mentioned in the respective feature descriptions.</span></p>
+  <!-- l. 193 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='about-this-user-guide'><span class='titlemark'><span class='ptmr8t-'>1.5</span></span> <a id='x4-90001.5'></a><span class='ptmr8t-'>About this User Guide</span></h3><!-- l. 194 -->
+  <p class='noindent'><span class='ptmr8t-'>This guide is based on
+  the user guide written by Matthew Gates for version 0.10 around
+  2008. The guide was then ported to the Stellarium wiki and
+  continuously updated by Barry Gerdes and Alexander Wolf up to
+  version 0.12. Unfortunately, some new features were not properly
+  documented in the wiki, and generally, without Barry the wiki
+  started to fall out of sync with the actual program. In late 2015
+  we (Alexander and Georg) started porting the texts back to LaTeX
+  and updated and added information where necessary, or wrote new
+  chapters for the features which were introduced in the last
+  years. We feel that a single book is the better format for
+  offline reading. The PDF version of this guide has a clickable
+  table of contents and clickable hyperlinks.</span></p>
+  <!-- l. 206 -->
+  <p class='indent'><span class='ptmr8t-'>These new editions of the
+  Guide (since v0.15) do not contain notes about using earlier
+  versions than 0.13 or using very outdated hardware. Some
+  references to previous versions may still be made for
+  completeness, but if you are using earlier versions of Stellarium
+  for particular reasons, please use the older guides.</span></p>
+  <div class='footnotes'>
+    <!-- l. 36 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn1x2-bk' id='fn1x2'><sup class='textsuperscript'>1</sup></a></span> <a class='url' href='https://stellarium.org'><span class='ectt-0900'>https://stellarium.org</span></a></p><!-- l. 40 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn2x2-bk' id='fn2x2'><sup class='textsuperscript'>2</sup></a></span> <a class='url' href='https://github.com/Stellarium/stellarium'><span class='ectt-0900'>https://github.com/Stellarium/stellarium</span></a></p><!-- l. 42 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn3x2-bk' id='fn3x2'><sup class='textsuperscript'>3</sup></a></span> <a class='url' href='https://groups.google.com/forum/#!forum/stellarium'><span class='ectt-0900'>https://groups.google.com/forum/#!forum/stellarium</span></a></p><!-- l. 102 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn4x2-bk' id='fn4x2'><sup class='textsuperscript'>4</sup></a></span> <a class='url' href='https://groups.google.com/d/topic/fr.sci.astronomie.amateur/OT7K8yogRlI/discussion'><span class='ectt-0900'>https://groups.google.com/d/topic/fr.sci.astronomie.amateur/OT7K8yogRlI/discussion</span></a></p><!-- l. 159 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn5x2-bk' id='fn5x2'><sup class='textsuperscript'>5</sup></a></span><span class='ptmr8t-x-x-90'>On Windows it has 4 components, where the last
+    one is always 0.</span></p>
+  </div><!-- l. 15 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech2.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa1.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa1.html#tailguidepa1.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech1.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa1.html#guidech1.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 15 -->
+  <p class='indent'><a id='tailguidech1.html'></a></p>
+</body>
+</html>

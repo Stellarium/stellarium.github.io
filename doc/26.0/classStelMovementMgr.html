@@ -21,7 +21,7 @@
   <td id="projectlogo"><img alt="Logo" src="stellarium-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Stellarium
-   &#160;<span id="projectnumber">26.3</span>
+   &#160;<span id="projectnumber">26.4</span>
    </div>
   </td>
  </tr>
@@ -432,6 +432,9 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMovementMgr.html#aacab8d5a932046b61d561f8084c717d9">updateMotion</a> (double deltaTime)</td></tr>
 <tr class="memdesc:aacab8d5a932046b61d561f8084c717d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increment/decrement smoothly the vision field and position. Called in <a class="el" href="classStelCore.html#a769642085383336310fdb213a249e68e" title="Update all the objects with respect to the time.">StelCore.update()</a>. <br /></td></tr>
 <tr class="separator:aacab8d5a932046b61d561f8084c717d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2e169f7ba77906a3754cf32b1e6a9de"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMovementMgr.html#ae2e169f7ba77906a3754cf32b1e6a9de">handleMouseReleaseWithoutSelection</a> (class QMouseEvent *event)</td></tr>
+<tr class="memdesc:ae2e169f7ba77906a3754cf32b1e6a9de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle a left mouse button release like <a class="el" href="classStelMovementMgr.html#ad27beb81dd6dd6cba11012222a9c666e" title="Handle mouse click events.">handleMouseClicks()</a> does when it ends a drag of the view, but if the press was a simple click, only end it without selecting an object at the mouse position.  <a href="classStelMovementMgr.html#ae2e169f7ba77906a3754cf32b1e6a9de">More...</a><br /></td></tr>
+<tr class="separator:ae2e169f7ba77906a3754cf32b1e6a9de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a66fefaab53ef076700c7e6dc66427a15"><td class="memItemLeft" align="right" valign="top"><a id="a66fefaab53ef076700c7e6dc66427a15"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelMovementMgr.html#a66fefaab53ef076700c7e6dc66427a15">getZoomSpeed</a> () const</td></tr>
 <tr class="memdesc:a66fefaab53ef076700c7e6dc66427a15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the zoom speed. <br /></td></tr>
@@ -685,6 +688,27 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Return the current viewing direction in the equatorial J2000 frame. </p>
 <p>See <a class="el" href="classStelMovementMgr.html#a0218ed67fc1e4d180196eb455c966606" title="Move the view to a specified J2000 position.">StelMovementMgr::moveToJ2000</a> for an explanation of the return value. </p>
+
+</div>
+</div>
+<a id="ae2e169f7ba77906a3754cf32b1e6a9de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2e169f7ba77906a3754cf32b1e6a9de">&#9670;&nbsp;</a></span>handleMouseReleaseWithoutSelection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StelMovementMgr::handleMouseReleaseWithoutSelection </td>
+          <td>(</td>
+          <td class="paramtype">class QMouseEvent *&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Handle a left mouse button release like <a class="el" href="classStelMovementMgr.html#ad27beb81dd6dd6cba11012222a9c666e" title="Handle mouse click events.">handleMouseClicks()</a> does when it ends a drag of the view, but if the press was a simple click, only end it without selecting an object at the mouse position. </p>
+<p>For modules which handle mouse clicks before <a class="el" href="classStelMovementMgr.html" title="A pseudo-orbit for &quot;observers&quot; linked to a planet&#39;s sphere.">StelMovementMgr</a> and prevent selection in parts of the screen: if they do not pass the release of a press <a class="el" href="classStelMovementMgr.html" title="A pseudo-orbit for &quot;observers&quot; linked to a planet&#39;s sphere.">StelMovementMgr</a> has seen, the view keeps following the mouse. </p>
 
 </div>
 </div>
@@ -1607,7 +1631,7 @@ Objects of class Vec3d are 3-dimensional vectors in a rectangular coordinate sys
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Sep 28 2026 22:15:27 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Mon Dec 28 2026 21:25:51 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

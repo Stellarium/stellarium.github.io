@@ -21,7 +21,7 @@
   <td id="projectlogo"><img alt="Logo" src="stellarium-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Stellarium
-   &#160;<span id="projectnumber">26.3</span>
+   &#160;<span id="projectnumber">26.4</span>
    </div>
   </td>
  </tr>
@@ -823,7 +823,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Manages all the rendering at the level of the observer's surroundings. </p>
-<p>This includes landscape textures, fog, atmosphere and cardinal points. I decided to put all these elements together in a single class because they are inherently linked, especially when we start moving the observer in altitude. </p><dl class="section note"><dt>Note</dt><dd>The Bortle scale index setting was removed from this class, because it was duplicated from <a class="el" href="classStelSkyDrawer.html" title="Provide a set of methods used to draw sky objects taking into account eyes adaptation,...">StelSkyDrawer</a>, complicating code that changes it. It is now only in <a class="el" href="classStelSkyDrawer.html" title="Provide a set of methods used to draw sky objects taking into account eyes adaptation,...">StelSkyDrawer</a> and can be accessed with <a class="el" href="">getBortleScaleIndex </a> and <a class="el" href="">setBortleScaleIndex </a>. Slots setAtmosphereBortleLightPollution and getAtmosphereBortleLightPollution in this class have been removed/made private. If script access is desired, use <a class="el" href="classStelMainScriptAPI.html#a9b943774d7b36dad83025b195898d524">StelMainScriptAPI::get </a>/<a class="el" href="classStelMainScriptAPI.html#a035523cd6e1a51d779594657092de03c">setBortleScaleIndex </a> </dd></dl>
+<p>This includes landscape textures, fog, atmosphere and cardinal points. I decided to put all these elements together in a single class because they are inherently linked, especially when we start moving the observer in altitude. </p><dl class="section note"><dt>Note</dt><dd>Use <a class="el" href="classStelSkyDrawer.html#a4a3a2ebac309e6687dbcfe255e2176a9" title="Get the current zenith luminance at moonless night in cd/m².">StelSkyDrawer::getLightPollutionLuminance()</a> and <a class="el" href="classStelSkyDrawer.html#a4e4405fbd4a1a36c4d8b89d5de4abf50" title="Set the parameters so that the stars disappear at about the naked-eye limiting magnitude correspondin...">StelSkyDrawer::setLightPollutionLuminance()</a> to read and set the zenith luminance used for light pollution. Scripts can use <a class="el" href="classStelMainScriptAPI.html#aa9a1e6d90f47b6ff5dbd48f661e4c632" title="Returns the current moonless zenith luminance in cd/m².">StelMainScriptAPI::getLightPollutionLuminance()</a> and <a class="el" href="classStelMainScriptAPI.html#a76d43407937505237fa0ef4370afe661" title="Sets the moonless zenith luminance used to simulate light pollution.">StelMainScriptAPI::setLightPollutionLuminance()</a>. </dd></dl>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="aeecc72b67d6005cd5cc3a6669d829780"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aeecc72b67d6005cd5cc3a6669d829780">&#9670;&nbsp;</a></span>createFromFile()</h2>
@@ -1883,7 +1883,7 @@ Additional Inherited Members</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Sep 28 2026 22:15:27 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Mon Dec 28 2026 21:25:51 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

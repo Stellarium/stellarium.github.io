@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 101 -->
+  <p class='indent'></p>
+  <div class='maketitle'>
+    <h2 class='titleHead'>Stellarium User Guide</h2>
+    <div class='author'>
+      <span class='ptmr8t-x-x-120'>Georg Zotti</span><br class='and' />
+      <span class='ptmr8t-x-x-120'>Alexander Wolf (editors)</span>
+    </div><br />
+    <div class='date'>
+      <span class='ptmr8t-x-x-120'>December 28, 2026</span>
+    </div>
+  </div><!-- l. 132 -->
+  <p class='indent'></p><!-- l. 133 -->
+  <p class='indent'> </p><!-- l. 136 -->
+  <p class='noindent'>Copyright <span class='ptmr8c-x-x-109'>©</span> 2014-2026 Georg Zotti.<br class='newline' />
+  Copyright <span class='ptmr8c-x-x-109'>©</span> 2011-2026
+  Alexander Wolf.<br class='newline' />
+  Copyright <span class='ptmr8c-x-x-109'>©</span> 2006-2013
+  Matthew Gates.<br class='newline' />
+  Copyright <span class='ptmr8c-x-x-109'>©</span> 2013-2014
+  Barry Gerdes (<span class='ptmr8c-x-x-109'>†</span>
+  2014).<br class='newline' /></p><!-- l. 148 -->
+  <p class='noindent'><a class='url' href='https://stellarium.org'><span class='ectt-1095'>https://stellarium.org</span></a></p><!-- l. 155 -->
+  <p class='noindent'>Permission is granted to copy, distribute
+  and/or modify this document under the terms of the GNU Free
+  Documentation License, Version 1.3 or any later version published
+  by the Free Software Foundation; with no Invariant Sections, no
+  Front-Cover Texts, and no Back-Cover Texts. A copy of the license
+  is included in the appendix <a href='guideap7.html#gnu-free-documentation-license'>G<!-- tex4ht:ref: ch:License  --></a>
+  entitled “GNU Free Documentation License”.<br class='newline' /></p><!-- l. 163 -->
+  <p class='noindent'><span class='ptmri8t-'>All trademarks, third
+  party brands, product names, trade names, corporate names and
+  company names mentioned may be trademarks of their respective
+  owners or registered trademarks of other companies and are used
+  for purposes of explanation and to the readers’ benefit, without
+  implying a violation of copyright law.</span><br class='newline' /></p><!-- l. 170 -->
+  <p class='noindent'><span class='ptmri8t-'>Version 26.4-1,
+  December 28, 2026</span></p><!-- l. 184 -->
+  <p class='indent'></p>
+  <div class='tableofcontents'>
+    <span class='likechapterToc'><a href='guideli1.html#foreword-for-stellarium-' id='QQ2-2-1'><span class='ptmr8t-'>Foreword for Stellarium
+    26.1</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='likesectionToc'><a href='guideli1.html#version-' id='QQ2-2-2'><span class='ptmr8t-'>Version
+    26.4</span></a></span><br />
+    <span class='partToc'><span class='ptmr8t-'>I  </span><a href='guidepa1.html#basic-use' id='QQ2-3-3'><span class='ptmr8t-'>Basic
+    Use</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>1</span>
+    <a href='guidech1.html#introduction' id='QQ2-4-4'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>1.1</span> <a href='guidech1.html#historical-notes' id='QQ2-4-5'><span class='ptmr8t-'>Historical notes</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>1.2</span> <a href='guidech1.html#version-numbers' id='QQ2-4-6'><span class='ptmr8t-'>Version Numbers</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>1.3</span> <a href='guidech1.html#acknowledgements' id='QQ2-4-7'><span class='ptmr8t-'>Acknowledgements</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>1.4</span> <a href='guidech1.html#scientific-use' id='QQ2-4-8'><span class='ptmr8t-'>Scientific use</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>1.5</span> <a href='guidech1.html#about-this-user-guide' id='QQ2-4-9'><span class='ptmr8t-'>About this User Guide</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>2</span>
+    <a href='guidech2.html#getting-started' id='QQ2-5-10'><span class='ptmr8t-'>Getting Started</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>2.1</span> <a href='guidech2.html#system-requirements' id='QQ2-5-11'><span class='ptmr8t-'>System Requirements</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.1.1</span> <a href='guidech2.html#minimum' id='QQ2-5-12'><span class='ptmr8t-'>Minimum</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.1.2</span> <a href='guidech2.html#recommended' id='QQ2-5-13'><span class='ptmr8t-'>Recommended</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>2.2</span> <a href='guidech2.html#downloading' id='QQ2-5-14'><span class='ptmr8t-'>Downloading</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>2.3</span> <a href='guidech2.html#installation' id='QQ2-5-15'><span class='ptmr8t-'>Installation</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.3.1</span> <a href='guidech2.html#windows' id='QQ2-5-16'><span class='ptmr8t-'>Windows</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.3.2</span> <a href='guidech2.html#macos' id='QQ2-5-18'><span class='ptmr8t-'>macOS</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.3.3</span> <a href='guidech2.html#linux' id='QQ2-5-19'><span class='ptmr8t-'>Linux</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.3.4</span> <a href='guidech2.html#bsdsolarisopenindiana' id='QQ2-5-21'><span class='ptmr8t-'>*BSD/Solaris/OpenIndiana</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.3.5</span> <a href='guidech2.html#haiku' id='QQ2-5-22'><span class='ptmr8t-'>Haiku</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>2.4</span> <a href='guidech2.html#running-stellarium' id='QQ2-5-23'><span class='ptmr8t-'>Running Stellarium</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.4.1</span> <a href='guidech2.html#windows1' id='QQ2-5-24'><span class='ptmr8t-'>Windows</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.4.2</span> <a href='guidech2.html#macos1' id='QQ2-5-25'><span class='ptmr8t-'>macOS</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.4.3</span> <a href='guidech2.html#linux1' id='QQ2-5-26'><span class='ptmr8t-'>Linux</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.4.4</span> <a href='guidech2.html#bsdsolarisopenindiana1' id='QQ2-5-27'><span class='ptmr8t-'>*BSD/Solaris/OpenIndiana</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>2.4.5</span> <a href='guidech2.html#haiku1' id='QQ2-5-28'><span class='ptmr8t-'>Haiku</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>2.5</span> <a href='guidech2.html#script-launch' id='QQ2-5-29'><span class='ptmr8t-'>Script Launch</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>2.6</span> <a href='guidech2.html#troubleshooting' id='QQ2-5-30'><span class='ptmr8t-'>Troubleshooting</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>3</span>
+    <a href='guidech3.html#a-first-tour' id='QQ2-6-31'><span class='ptmr8t-'>A First Tour</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>3.1</span> <a href='guidech3.html#time-travel' id='QQ2-6-33'><span class='ptmr8t-'>Time Travel</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech3.html#time-dragging-time-scrolling' id='QQ2-6-35'><span class='ptmr8t-'>Time Dragging, Time
+    Scrolling</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>3.2</span> <a href='guidech3.html#moving-around-the-sky' id='QQ2-6-36'><span class='ptmr8t-'>Moving Around the Sky</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>3.3</span> <a href='guidech3.html#the-main-tool-bar' id='QQ2-6-39'><span class='ptmr8t-'>The Main Tool Bar</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>3.4</span> <a href='guidech3.html#exporting-data' id='QQ2-6-42'><span class='ptmr8t-'>Exporting data</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>3.4.1</span> <a href='guidech3.html#taking-screenshots' id='QQ2-6-43'><span class='ptmr8t-'>Taking Screenshots</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>3.4.2</span> <a href='guidech3.html#copy-information' id='QQ2-6-44'><span class='ptmr8t-'>Copy Information</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>3.4.3</span> <a href='guidech3.html#scripting' id='QQ2-6-45'><span class='ptmr8t-'>Scripting</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>3.5</span> <a href='guidech3.html#observing-lists-bookmarks' id='QQ2-6-46'><span class='ptmr8t-'>Observing Lists (Bookmarks)</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>3.6</span> <a href='guidech3.html#custom-markers' id='QQ2-6-47'><span class='ptmr8t-'>Custom Markers</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>3.7</span> <a href='guidech3.html#speech-output' id='QQ2-6-48'><span class='ptmr8t-'>Speech Output</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>4</span>
+    <a href='guidech4.html#the-user-interface' id='QQ2-7-49'><span class='ptmr8t-'>The User Interface</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>4.1</span> <a href='guidech4.html#setting-the-date-and-time' id='QQ2-7-50'><span class='ptmr8t-'>Setting the Date and Time</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>4.2</span> <a href='guidech4.html#setting-your-location' id='QQ2-7-52'><span class='ptmr8t-'>Setting Your Location</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.2.1</span> <a href='guidech4.html#time-zones' id='QQ2-7-54'><span class='ptmr8t-'>Time Zones</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.2.2</span> <a href='guidech4.html#geographical-regions' id='QQ2-7-55'><span class='ptmr8t-'>Geographical Regions</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.2.3</span> <a href='guidech4.html#observers' id='QQ2-7-56'><span class='ptmr8t-'>Observers</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>4.3</span> <a href='guidech4.html#the-configuration-window' id='QQ2-7-57'><span class='ptmr8t-'>The Configuration Window</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.3.1</span> <a href='guidech4.html#the-main-tab' id='QQ2-7-58'><span class='ptmr8t-'>The Main Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.3.2</span> <a href='guidech4.html#the-information-tab' id='QQ2-7-60'><span class='ptmr8t-'>The Information Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.3.3</span> <a href='guidech4.html#the-extras-tab' id='QQ2-7-62'><span class='ptmr8t-'>The Extras Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.3.4</span> <a href='guidech4.html#the-time-tab' id='QQ2-7-68'><span class='ptmr8t-'>The Time Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.3.5</span> <a href='guidech4.html#the-tools-tab' id='QQ2-7-70'><span class='ptmr8t-'>The Tools Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.3.6</span> <a href='guidech4.html#the-speech-tab' id='QQ2-7-77'><span class='ptmr8t-'>The Speech Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.3.7</span> <a href='guidech4.html#the-scripts-tab' id='QQ2-7-79'><span class='ptmr8t-'>The Scripts Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.3.8</span> <a href='guidech4.html#the-plugins-tab' id='QQ2-7-81'><span class='ptmr8t-'>The Plugins Tab</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>4.4</span> <a href='guidech4.html#the-view-settings-window' id='QQ2-7-83'><span class='ptmr8t-'>The View Settings Window</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.4.1</span> <a href='guidech4.html#the-sky-tab' id='QQ2-7-84'><span class='ptmr8t-'>The Sky Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.4.2</span> <a href='guidech4.html#the-solar-system-objects-sso-tab' id='QQ2-7-88'><span class='ptmr8t-'>The Solar System Objects (SSO)
+    Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.4.3</span> <a href='guidech4.html#the-deepsky-objects-dso-tab' id='QQ2-7-93'><span class='ptmr8t-'>The Deep-Sky Objects (DSO) Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.4.4</span> <a href='guidech4.html#the-markings-tab' id='QQ2-7-94'><span class='ptmr8t-'>The Markings Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.4.5</span> <a href='guidech4.html#the-landscape-tab' id='QQ2-7-95'><span class='ptmr8t-'>The Landscape Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.4.6</span> <a href='guidech4.html#the-sky-culture-tab' id='QQ2-7-96'><span class='ptmr8t-'>The Sky Culture Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.4.7</span> <a href='guidech4.html#the-surveys-tab' id='QQ2-7-102'><span class='ptmr8t-'>The Surveys Tab</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>4.5</span> <a href='guidech4.html#the-search-window' id='QQ2-7-104'><span class='ptmr8t-'>The Search Window</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.5.1</span> <a href='guidech4.html#the-object-tab' id='QQ2-7-111'><span class='ptmr8t-'>The Object tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.5.2</span> <a href='guidech4.html#the-simbad-tab' id='QQ2-7-112'><span class='ptmr8t-'>The SIMBAD tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.5.3</span> <a href='guidech4.html#the-position-tab' id='QQ2-7-113'><span class='ptmr8t-'>The Position tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.5.4</span> <a href='guidech4.html#the-lists-tab' id='QQ2-7-114'><span class='ptmr8t-'>The Lists tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.5.5</span> <a href='guidech4.html#the-options-tab' id='QQ2-7-115'><span class='ptmr8t-'>The Options tab</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>4.6</span> <a href='guidech4.html#the-astronomical-calculations-window' id='QQ2-7-116'><span class='ptmr8t-'>The Astronomical Calculations
+    Window</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.1</span> <a href='guidech4.html#the-positions-tab' id='QQ2-7-117'><span class='ptmr8t-'>The Positions Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.2</span> <a href='guidech4.html#the-ephemeris-tab' id='QQ2-7-120'><span class='ptmr8t-'>The Ephemeris Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.3</span> <a href='guidech4.html#the-risings-transits-and-settings-rts-tab' id='QQ2-7-128'><span class='ptmr8t-'>The “Risings, Transits, and Settings” (RTS)
+    Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.4</span> <a href='guidech4.html#the-phenomena-tab' id='QQ2-7-130'><span class='ptmr8t-'>The Phenomena Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.5</span> <a href='guidech4.html#the-graphs-tab' id='QQ2-7-132'><span class='ptmr8t-'>The Graphs Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.6</span> <a href='guidech4.html#the-whats-up-tonight-wut-tab' id='QQ2-7-143'><span class='ptmr8t-'>The “What’s Up Tonight” (WUT)
+    Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.7</span> <a href='guidech4.html#the-planetary-calculator-pc-tab' id='QQ2-7-148'><span class='ptmr8t-'>The “Planetary Calculator” (PC)
+    Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.8</span> <a href='guidech4.html#the-eclipses-tab' id='QQ2-7-149'><span class='ptmr8t-'>The Eclipses Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.6.9</span> <a href='guidech4.html#the-almanac-tab' id='QQ2-7-159'><span class='ptmr8t-'>The Almanac Tab</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>4.7</span> <a href='guidech4.html#the-help-window' id='QQ2-7-162'><span class='ptmr8t-'>The Help Window</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.7.1</span> <a href='guidech4.html#the-help-tab' id='QQ2-7-163'><span class='ptmr8t-'>The Help Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.7.2</span> <a href='guidech4.html#the-about-tab' id='QQ2-7-165'><span class='ptmr8t-'>The About Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.7.3</span> <a href='guidech4.html#the-log-tab' id='QQ2-7-167'><span class='ptmr8t-'>The Log Tab</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.7.4</span> <a href='guidech4.html#the-config-tab' id='QQ2-7-169'><span class='ptmr8t-'>The Config Tab</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>4.8</span> <a href='guidech4.html#editing-keyboard-shortcuts' id='QQ2-7-171'><span class='ptmr8t-'>Editing Keyboard Shortcuts</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>4.8.1</span> <a href='guidech4.html#example' id='QQ2-7-173'><span class='ptmr8t-'>Example</span></a></span><br />
+    <span class='partToc'><span class='ptmr8t-'>II  </span><a href='guidepa2.html#advanced-use' id='QQ2-8-174'><span class='ptmr8t-'>Advanced Use</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>5</span>
+    <a href='guidech5.html#files-and-directories' id='QQ2-9-175'><span class='ptmr8t-'>Files and Directories</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>5.1</span> <a href='guidech5.html#directories' id='QQ2-9-176'><span class='ptmr8t-'>Directories</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.1.1</span> <a href='guidech5.html#windows2' id='QQ2-9-177'><span class='ptmr8t-'>Windows</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.1.2</span> <a href='guidech5.html#macos2' id='QQ2-9-178'><span class='ptmr8t-'>macOS</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.1.3</span> <a href='guidech5.html#linux2' id='QQ2-9-179'><span class='ptmr8t-'>Linux</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.1.4</span> <a href='guidech5.html#bsdsolarisopenindiana2' id='QQ2-9-180'><span class='ptmr8t-'>*BSD/Solaris/OpenIndiana</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.1.5</span> <a href='guidech5.html#haiku2' id='QQ2-9-181'><span class='ptmr8t-'>Haiku</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.1.6</span> <a href='guidech5.html#customized-location' id='QQ2-9-182'><span class='ptmr8t-'>Customized Location</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>5.2</span> <a href='guidech5.html#directory-structure' id='QQ2-9-183'><span class='ptmr8t-'>Directory Structure</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>5.3</span> <a href='guidech5.html#the-logfile' id='QQ2-9-184'><span class='ptmr8t-'>The Logfile</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>5.4</span> <a href='guidech5.html#the-main-configuration-file' id='QQ2-9-185'><span class='ptmr8t-'>The Main Configuration File</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>5.5</span> <a href='guidech5.html#getting-extra-data' id='QQ2-9-186'><span class='ptmr8t-'>Getting Extra Data</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.5.1</span> <a href='guidech5.html#more-stars' id='QQ2-9-187'><span class='ptmr8t-'>More Stars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.5.2</span> <a href='guidech5.html#more-deepsky-objects' id='QQ2-9-188'><span class='ptmr8t-'>More Deep-Sky Objects</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.5.3</span> <a href='guidech5.html#alternative-planet-ephemerides-de-de-de-de' id='QQ2-9-189'><span class='ptmr8t-'>Alternative Planet Ephemerides: DE430, DE431, DE440,
+    DE441</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.5.4</span> <a href='guidech5.html#gps-position' id='QQ2-9-191'><span class='ptmr8t-'>GPS Position</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>5.5.5</span> <a href='guidech5.html#modernized-mesad-libraries-software-opengl-on-windows' id='QQ2-9-196'><span class='ptmr8t-'>Modernized MESA3D libraries (Software OpenGL on
+    Windows)</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>6</span>
+    <a href='guidech6.html#advanced-options' id='QQ2-10-197'><span class='ptmr8t-'>Advanced
+    Options</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>6.1</span> <a href='guidech6.html#command-line-options' id='QQ2-10-198'><span class='ptmr8t-'>Command Line Options</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.1.1</span> <a href='guidech6.html#examples' id='QQ2-10-199'><span class='ptmr8t-'>Examples</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>6.2</span> <a href='guidech6.html#environment-variables' id='QQ2-10-200'><span class='ptmr8t-'>Environment Variables</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.2.1</span> <a href='guidech6.html#logfile-tweaks' id='QQ2-10-201'><span class='ptmr8t-'>Logfile tweaks</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>6.3</span> <a href='guidech6.html#screenshots1' id='QQ2-10-202'><span class='ptmr8t-'>Screenshots</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>6.4</span> <a href='guidech6.html#gui-customizations' id='QQ2-10-203'><span class='ptmr8t-'>GUI Customizations</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.4.1</span> <a href='guidech6.html#panel-transparency' id='QQ2-10-204'><span class='ptmr8t-'>Panel transparency</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.4.2</span> <a href='guidech6.html#button-brightness' id='QQ2-10-205'><span class='ptmr8t-'>Button brightness</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.4.3</span> <a href='guidech6.html#text-shadow' id='QQ2-10-206'><span class='ptmr8t-'>Text shadow</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.4.4</span> <a href='guidech6.html#user-interface-colors' id='QQ2-10-207'><span class='ptmr8t-'>User interface colors</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>6.5</span> <a href='guidech6.html#spout' id='QQ2-10-208'><span class='ptmr8t-'>Spout</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>6.6</span> <a href='guidech6.html#show-effects' id='QQ2-10-209'><span class='ptmr8t-'>Show effects</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.6.1</span> <a href='guidech6.html#sky-background' id='QQ2-10-210'><span class='ptmr8t-'>Sky Background</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.6.2</span> <a href='guidech6.html#star-trails' id='QQ2-10-211'><span class='ptmr8t-'>Star Trails</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>6.7</span> <a href='guidech6.html#spherical-mirror-mode-for-planetarium-use' id='QQ2-10-212'><span class='ptmr8t-'>Spherical Mirror Mode for Planetarium
+    Use</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.7.1</span> <a href='guidech6.html#-projection' id='QQ2-10-213'><span class='ptmr8t-'>360</span><span class='ptmr8c-'>° </span><span class='ptmr8t-'>Projection</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.7.2</span> <a href='guidech6.html#projector-specifications' id='QQ2-10-214'><span class='ptmr8t-'>Projector Specifications</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.7.3</span> <a href='guidech6.html#computer-configuration' id='QQ2-10-215'><span class='ptmr8t-'>Computer Configuration</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.7.4</span> <a href='guidech6.html#system-configuration' id='QQ2-10-216'><span class='ptmr8t-'>System Configuration</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.7.5</span> <a href='guidech6.html#stellarium-configuration' id='QQ2-10-217'><span class='ptmr8t-'>Stellarium Configuration</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>6.7.6</span> <a href='guidech6.html#further-notes' id='QQ2-10-218'><span class='ptmr8t-'>Further notes</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>7</span>
+    <a href='guidech7.html#landscapes' id='QQ2-11-219'><span class='ptmr8t-'>Landscapes</span></a></span><br />
+
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>7.1</span> <a href='guidech7.html#stellarium-landscapes' id='QQ2-11-220'><span class='ptmr8t-'>Stellarium Landscapes</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.1.1</span> <a href='guidech7.html#location-information' id='QQ2-11-221'><span class='ptmr8t-'>Location information</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.1.2</span> <a href='guidech7.html#polygonal-landscape' id='QQ2-11-222'><span class='ptmr8t-'>Polygonal landscape</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.1.3</span> <a href='guidech7.html#spherical-landscape' id='QQ2-11-224'><span class='ptmr8t-'>Spherical landscape</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.1.4</span> <a href='guidech7.html#high-resolution-old-style-landscape' id='QQ2-11-225'><span class='ptmr8t-'>High resolution (“Old Style”)
+    landscape</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.1.5</span> <a href='guidech7.html#fisheye-landscape' id='QQ2-11-227'><span class='ptmr8t-'>Fisheye landscape</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.1.6</span> <a href='guidech7.html#description' id='QQ2-11-229'><span class='ptmr8t-'>Description</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.1.7</span> <a href='guidech7.html#gazetteer' id='QQ2-11-230'><span class='ptmr8t-'>Gazetteer</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.1.8</span> <a href='guidech7.html#packing-and-publishing' id='QQ2-11-231'><span class='ptmr8t-'>Packing and Publishing</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>7.2</span> <a href='guidech7.html#creating-panorama-photographs-for-stellarium' id='QQ2-11-232'><span class='ptmr8t-'>Creating Panorama Photographs for
+    Stellarium</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.2.1</span> <a href='guidech7.html#panorama-photography' id='QQ2-11-233'><span class='ptmr8t-'>Panorama Photography</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.2.2</span> <a href='guidech7.html#hugin-panorama-software' id='QQ2-11-236'><span class='ptmr8t-'>Hugin Panorama Software</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.2.3</span> <a href='guidech7.html#regular-creation-of-panoramas' id='QQ2-11-237'><span class='ptmr8t-'>Regular creation of panoramas</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>7.3</span> <a href='guidech7.html#panorama-postprocessing' id='QQ2-11-244'><span class='ptmr8t-'>Panorama Postprocessing</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.3.1</span> <a href='guidech7.html#the-gimp' id='QQ2-11-245'><span class='ptmr8t-'>The GIMP</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.3.2</span> <a href='guidech7.html#imagemagick' id='QQ2-11-246'><span class='ptmr8t-'>ImageMagick</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.3.3</span> <a href='guidech7.html#final-calibration' id='QQ2-11-251'><span class='ptmr8t-'>Final Calibration</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.3.4</span> <a href='guidech7.html#artificial-panoramas' id='QQ2-11-253'><span class='ptmr8t-'>Artificial Panoramas</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.3.5</span> <a href='guidech7.html#nightscape-layer' id='QQ2-11-254'><span class='ptmr8t-'>Nightscape Layer</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>7.4</span> <a href='guidech7.html#troubleshooting1' id='QQ2-11-255'><span class='ptmr8t-'>Troubleshooting</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>7.5</span> <a href='guidech7.html#other-recommended-software' id='QQ2-11-256'><span class='ptmr8t-'>Other recommended software</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.5.1</span> <a href='guidech7.html#irfanview' id='QQ2-11-257'><span class='ptmr8t-'>IrfanView</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.5.2</span> <a href='guidech7.html#fspviewer' id='QQ2-11-258'><span class='ptmr8t-'>FSPViewer</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.5.3</span> <a href='guidech7.html#clink-and-gnuwin' id='QQ2-11-260'><span class='ptmr8t-'>Clink and GNUWin32</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>7.5.4</span> <a href='guidech7.html#wsl-windows-subsystem-for-linux' id='QQ2-11-261'><span class='ptmr8t-'>WSL – Windows Subsystem for
+    Linux</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>8</span>
+    <a href='guidech8.html#deepsky-objects' id='QQ2-12-262'><span class='ptmr8t-'>Deep-Sky
+    Objects</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>8.1</span> <a href='guidech8.html#stellarium-dso-catalog' id='QQ2-12-263'><span class='ptmr8t-'>Stellarium DSO Catalog</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.1.1</span> <a href='guidech8.html#modifying-catalogdat' id='QQ2-12-264'><span class='ptmr8t-'>Modifying catalog.dat</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.1.2</span> <a href='guidech8.html#modifying-namesdat' id='QQ2-12-266'><span class='ptmr8t-'>Modifying names.dat</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.1.3</span> <a href='guidech8.html#modifying-texturesjson' id='QQ2-12-268'><span class='ptmr8t-'>Modifying textures.json</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.1.4</span> <a href='guidech8.html#modifying-outlinesdat' id='QQ2-12-269'><span class='ptmr8t-'>Modifying outlines.dat</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>8.2</span> <a href='guidech8.html#adding-extra-nebula-images' id='QQ2-12-270'><span class='ptmr8t-'>Adding Extra Nebula Images</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.2.1</span> <a href='guidech8.html#image-requirements-for-inclusion-in-stellarium' id='QQ2-12-272'><span class='ptmr8t-'>Image requirements for inclusion in
+    Stellarium</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.2.2</span> <a href='guidech8.html#processing-requirements' id='QQ2-12-273'><span class='ptmr8t-'>Processing requirements</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.2.3</span> <a href='guidech8.html#manual-processing' id='QQ2-12-275'><span class='ptmr8t-'>Manual processing</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.2.4</span> <a href='guidech8.html#automated-processing' id='QQ2-12-279'><span class='ptmr8t-'>Automated processing</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>8.2.5</span> <a href='guidech8.html#troubleshooting2' id='QQ2-12-283'><span class='ptmr8t-'>Troubleshooting</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>9</span>
+    <a href='guidech9.html#sky-cultures' id='QQ2-13-284'><span class='ptmr8t-'>Sky
+    Cultures</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>9.1</span> <a href='guidech9.html#text-description' id='QQ2-13-285'><span class='ptmr8t-'>Text description</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.1.1</span> <a href='guidech9.html#images' id='QQ2-13-286'><span class='ptmr8t-'>Images</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.1.2</span> <a href='guidech9.html#references' id='QQ2-13-287'><span class='ptmr8t-'>References</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.1.3</span> <a href='guidech9.html#license' id='QQ2-13-289'><span class='ptmr8t-'>License</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.1.4</span> <a href='guidech9.html#technical-test' id='QQ2-13-291'><span class='ptmr8t-'>Technical Test</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>9.2</span> <a href='guidech9.html#technical-data-indexjson' id='QQ2-13-292'><span class='ptmr8t-'>Technical data: index.json</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.1</span> <a href='guidech9.html#region' id='QQ2-13-293'><span class='ptmr8t-'>Region</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.2</span> <a href='guidech9.html#classification' id='QQ2-13-299'><span class='ptmr8t-'>Classification</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.3</span> <a href='guidech9.html#constellation-boundaries' id='QQ2-13-300'><span class='ptmr8t-'>Constellation boundaries</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.4</span> <a href='guidech9.html#constellations' id='QQ2-13-301'><span class='ptmr8t-'>Constellations</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.5</span> <a href='guidech9.html#asterisms-and-help-rays' id='QQ2-13-305'><span class='ptmr8t-'>Asterisms and help rays</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.6</span> <a href='guidech9.html#culture-relevant-coordinate-systems-zodiac-and-lunar-systems' id='QQ2-13-306'><span class='ptmr8t-'>Culture Relevant Coordinate Systems: Zodiac and Lunar
+    Systems</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.7</span> <a href='guidech9.html#names-of-stars-planets-and-nonstellar-objects' id='QQ2-13-307'><span class='ptmr8t-'>Names of Stars, Planets and Nonstellar
+    Objects</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.8</span> <a href='guidech9.html#deepsky-objects-names' id='QQ2-13-311'><span class='ptmr8t-'>Deep-Sky Objects Names</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>9.2.9</span> <a href='guidech9.html#user-settings-for-the-skycultures' id='QQ2-13-312'><span class='ptmr8t-'>User Settings for the
+    Skycultures</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>9.3</span> <a href='guidech9.html#territory-description' id='QQ2-13-315'><span class='ptmr8t-'>Territory description</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>9.4</span> <a href='guidech9.html#the-skyculture-converter' id='QQ2-13-316'><span class='ptmr8t-'>The Skyculture Converter</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>9.5</span> <a href='guidech9.html#publish-your-work' id='QQ2-13-317'><span class='ptmr8t-'>Publish Your Work</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>10</span>
+    <a href='guidech10.html#surveys' id='QQ2-14-318'><span class='ptmr8t-'>Surveys</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>10.1</span> <a href='guidech10.html#introduction1' id='QQ2-14-319'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>10.2</span> <a href='guidech10.html#hipslist-file-and-default-surveys' id='QQ2-14-320'><span class='ptmr8t-'>Hipslist file and default
+    surveys</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>10.2.1</span> <a href='guidech10.html#finetuning-hips-surveys' id='QQ2-14-321'><span class='ptmr8t-'>Finetuning HiPS surveys</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>10.3</span> <a href='guidech10.html#solar-system-hips-survey' id='QQ2-14-322'><span class='ptmr8t-'>Solar system HiPS survey</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>10.4</span> <a href='guidech10.html#digitized-sky-survey-toast-survey' id='QQ2-14-323'><span class='ptmr8t-'>Digitized Sky Survey 2 (TOAST
+    Survey)</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>10.4.1</span> <a href='guidech10.html#local-installation' id='QQ2-14-324'><span class='ptmr8t-'>Local Installation</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>11</span>
+    <a href='guidech11.html#stellariums-skylight-models' id='QQ2-15-326'><span class='ptmr8t-'>Stellarium’s Skylight
+    Models</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>11.1</span> <a href='guidech11.html#introduction2' id='QQ2-15-327'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>11.2</span> <a href='guidech11.html#the-skylight-models' id='QQ2-15-328'><span class='ptmr8t-'>The Skylight Models</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>11.2.1</span> <a href='guidech11.html#legacy-mode-the-preetham-skylight-model' id='QQ2-15-329'><span class='ptmr8t-'>Legacy Mode: The Preetham Skylight
+    Model</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>11.2.2</span> <a href='guidech11.html#advanced-mode-the-showmysky-skylight-model' id='QQ2-15-330'><span class='ptmr8t-'>Advanced Mode: The ShowMySky Skylight
+    Model</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>11.2.3</span> <a href='guidech11.html#intermediate-mode-the-lightweight-skylight-model' id='QQ2-15-331'><span class='ptmr8t-'>Intermediate Mode: The Lightweight Skylight
+    Model</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>11.3</span> <a href='guidech11.html#light-pollution' id='QQ2-15-332'><span class='ptmr8t-'>Light Pollution</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>11.4</span> <a href='guidech11.html#tone-mapping' id='QQ2-15-333'><span class='ptmr8t-'>Tone Mapping</span></a></span><br />
+    <span class='partToc'><span class='ptmr8t-'>III  </span><a href='guidepa3.html#extending-stellarium' id='QQ2-16-334'><span class='ptmr8t-'>Extending Stellarium</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>12</span>
+    <a href='guidech12.html#plugins-an-introduction' id='QQ2-17-335'><span class='ptmr8t-'>Plugins: An
+    Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>12.1</span> <a href='guidech12.html#enabling-plugins' id='QQ2-17-336'><span class='ptmr8t-'>Enabling plugins</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>12.2</span> <a href='guidech12.html#data-for-plugins' id='QQ2-17-337'><span class='ptmr8t-'>Data for plugins</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>13</span>
+    <a href='guidech13.html#interface-extensions' id='QQ2-18-338'><span class='ptmr8t-'>Interface
+    Extensions</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.1</span> <a href='guidech13.html#angle-measure-plugin' id='QQ2-18-339'><span class='ptmr8t-'>Angle Measure Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.2</span> <a href='guidech13.html#equation-of-time-plugin' id='QQ2-18-341'><span class='ptmr8t-'>Equation of Time Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.2.1</span> <a href='guidech13.html#section-equationoftime-in-configini-file' id='QQ2-18-343'><span class='ptmr8t-'>Section [EquationOfTime] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.3</span> <a href='guidech13.html#pointer-coordinates-plugin' id='QQ2-18-344'><span class='ptmr8t-'>Pointer Coordinates Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.3.1</span> <a href='guidech13.html#section-pointercoordinates-in-configini-file' id='QQ2-18-346'><span class='ptmr8t-'>Section [PointerCoordinates] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.4</span> <a href='guidech13.html#time-navigator-plugin' id='QQ2-18-347'><span class='ptmr8t-'>Time Navigator Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.5</span> <a href='guidech13.html#object-visibility-plugin' id='QQ2-18-349'><span class='ptmr8t-'>Object Visibility Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.6</span> <a href='guidech13.html#text-user-interface-plugin' id='QQ2-18-354'><span class='ptmr8t-'>Text User Interface Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.6.1</span> <a href='guidech13.html#using-the-text-user-interface' id='QQ2-18-355'><span class='ptmr8t-'>Using the Text User Interface</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.6.2</span> <a href='guidech13.html#tui-commands' id='QQ2-18-356'><span class='ptmr8t-'>TUI Commands</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.6.3</span> <a href='guidech13.html#section-tui-in-configini-file' id='QQ2-18-357'><span class='ptmr8t-'>Section [tui] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.7</span> <a href='guidech13.html#remote-control-plugin' id='QQ2-18-358'><span class='ptmr8t-'>Remote Control Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.7.1</span> <a href='guidech13.html#using-the-plugin' id='QQ2-18-359'><span class='ptmr8t-'>Using the plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.7.2</span> <a href='guidech13.html#remote-control-web-interface' id='QQ2-18-363'><span class='ptmr8t-'>Remote Control Web Interface</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.7.3</span> <a href='guidech13.html#sky-culture-interface' id='QQ2-18-364'><span class='ptmr8t-'>Sky Culture Interface</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.7.4</span> <a href='guidech13.html#scripts-generator-interface' id='QQ2-18-377'><span class='ptmr8t-'>Scripts Generator Interface</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.7.5</span> <a href='guidech13.html#gamepad-controller' id='QQ2-18-391'><span class='ptmr8t-'>Gamepad Controller</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.7.6</span> <a href='guidech13.html#remote-control-api' id='QQ2-18-405'><span class='ptmr8t-'>Remote Control API</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.7.7</span> <a href='guidech13.html#developer-information' id='QQ2-18-409'><span class='ptmr8t-'>Developer information</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.7.8</span> <a href='guidech13.html#acknowledgements1' id='QQ2-18-410'><span class='ptmr8t-'>Acknowledgements</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.8</span> <a href='guidech13.html#remote-sync-plugin' id='QQ2-18-411'><span class='ptmr8t-'>Remote Sync Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.8.1</span> <a href='guidech13.html#developer-notes' id='QQ2-18-414'><span class='ptmr8t-'>Developer notes</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.8.2</span> <a href='guidech13.html#finetuning' id='QQ2-18-415'><span class='ptmr8t-'>Finetuning</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech13.html#author-and-acknowledgements' id='QQ2-18-416'><span class='ptmr8t-'>Author and
+    Acknowledgements</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.9</span> <a href='guidech13.html#onlinequeries-plugin' id='QQ2-18-417'><span class='ptmr8t-'>OnlineQueries Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.9.1</span> <a href='guidech13.html#section-onlinequeries-in-configini-file' id='QQ2-18-418'><span class='ptmr8t-'>Section [OnlineQueries] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.10</span> <a href='guidech13.html#sky-culture-maker-plugin' id='QQ2-18-419'><span class='ptmr8t-'>Sky Culture Maker Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.1</span> <a href='guidech13.html#introduction3' id='QQ2-18-420'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.2</span> <a href='guidech13.html#getting-started1' id='QQ2-18-421'><span class='ptmr8t-'>Getting Started</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.3</span> <a href='guidech13.html#converting-an-existing-sky-culture' id='QQ2-18-423'><span class='ptmr8t-'>Converting an Existing Sky
+    Culture</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.4</span> <a href='guidech13.html#creating-a-new-sky-culture' id='QQ2-18-424'><span class='ptmr8t-'>Creating a New Sky Culture</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.5</span> <a href='guidech13.html#creating-a-new-constellation' id='QQ2-18-430'><span class='ptmr8t-'>Creating a New Constellation</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.6</span> <a href='guidech13.html#exporting-the-sky-culture' id='QQ2-18-438'><span class='ptmr8t-'>Exporting the Sky Culture</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.7</span> <a href='guidech13.html#closing-the-plugin' id='QQ2-18-440'><span class='ptmr8t-'>Closing the Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech13.html#section-skyculturemaker-in-configini' id='QQ2-18-442'><span class='ptmr8t-'>Section [SkyCultureMaker]
+    in config.ini</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.8</span> <a href='guidech13.html#further-development' id='QQ2-18-443'><span class='ptmr8t-'>Further Development</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.10.9</span> <a href='guidech13.html#acknowledgments' id='QQ2-18-444'><span class='ptmr8t-'>Acknowledgments</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.11</span> <a href='guidech13.html#solar-system-editor-plugin' id='QQ2-18-445'><span class='ptmr8t-'>Solar System Editor Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.12</span> <a href='guidech13.html#nebula-textures-plugin' id='QQ2-18-450'><span class='ptmr8t-'>Nebula Textures Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.12.1</span> <a href='guidech13.html#online-solving-and-texture-management' id='QQ2-18-451'><span class='ptmr8t-'>Online Solving and Texture
+    Management</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.12.2</span> <a href='guidech13.html#manual-texture-addition' id='QQ2-18-452'><span class='ptmr8t-'>Manual Texture Addition)</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.12.3</span> <a href='guidech13.html#notes' id='QQ2-18-453'><span class='ptmr8t-'>Notes</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.13</span> <a href='guidech13.html#calendars-plugin' id='QQ2-18-454'><span class='ptmr8t-'>Calendars Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.13.1</span> <a href='guidech13.html#introduction4' id='QQ2-18-455'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.13.2</span> <a href='guidech13.html#the-calendars' id='QQ2-18-456'><span class='ptmr8t-'>The Calendars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.13.3</span> <a href='guidech13.html#scripting1' id='QQ2-18-464'><span class='ptmr8t-'>Scripting</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.13.4</span> <a href='guidech13.html#configuration-options' id='QQ2-18-465'><span class='ptmr8t-'>Configuration Options</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech13.html#section-calendars-in-configini-file' id='QQ2-18-466'><span class='ptmr8t-'>Section [Calendars] in
+    config.ini file</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.13.5</span> <a href='guidech13.html#further-development1' id='QQ2-18-467'><span class='ptmr8t-'>Further development</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>13.13.6</span> <a href='guidech13.html#acknowledgments1' id='QQ2-18-468'><span class='ptmr8t-'>Acknowledgments</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>14</span>
+    <a href='guidech14.html#object-catalog-plugins' id='QQ2-19-469'><span class='ptmr8t-'>Object Catalog
+    Plugins</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.1</span> <a href='guidech14.html#bright-novae-plugin' id='QQ2-19-470'><span class='ptmr8t-'>Bright Novae Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.1.1</span> <a href='guidech14.html#section-novae-in-configini-file' id='QQ2-19-472'><span class='ptmr8t-'>Section [Novae] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.1.2</span> <a href='guidech14.html#format-of-bright-novae-catalog' id='QQ2-19-473'><span class='ptmr8t-'>Format of bright novae catalog</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.1.3</span> <a href='guidech14.html#light-curves' id='QQ2-19-474'><span class='ptmr8t-'>Light curves</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.2</span> <a href='guidech14.html#historical-supernovae-plugin' id='QQ2-19-475'><span class='ptmr8t-'>Historical Supernovae Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.2.1</span> <a href='guidech14.html#list-of-supernovae-in-default-catalog' id='QQ2-19-477'><span class='ptmr8t-'>List of supernovae in default
+    catalog</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.2.2</span> <a href='guidech14.html#light-curves1' id='QQ2-19-478'><span class='ptmr8t-'>Light curves</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.2.3</span> <a href='guidech14.html#section-supernovae-in-configini-file' id='QQ2-19-480'><span class='ptmr8t-'>Section [Supernovae] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.2.4</span> <a href='guidech14.html#format-of-historical-supernovae-catalog' id='QQ2-19-481'><span class='ptmr8t-'>Format of historical supernovae
+    catalog</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.3</span> <a href='guidech14.html#exoplanets-plugin' id='QQ2-19-482'><span class='ptmr8t-'>Exoplanets Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.3.1</span> <a href='guidech14.html#potential-habitable-exoplanets' id='QQ2-19-484'><span class='ptmr8t-'>Potential habitable exoplanets</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.3.2</span> <a href='guidech14.html#proper-names' id='QQ2-19-485'><span class='ptmr8t-'>Proper names</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.3.3</span> <a href='guidech14.html#section-exoplanets-in-configini-file' id='QQ2-19-486'><span class='ptmr8t-'>Section [Exoplanets] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.3.4</span> <a href='guidech14.html#format-of-exoplanets-catalog' id='QQ2-19-487'><span class='ptmr8t-'>Format of exoplanets catalog</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.4</span> <a href='guidech14.html#pulsars-plugin' id='QQ2-19-488'><span class='ptmr8t-'>Pulsars Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.4.1</span> <a href='guidech14.html#section-pulsars-in-configini-file' id='QQ2-19-490'><span class='ptmr8t-'>Section [Pulsars] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.4.2</span> <a href='guidech14.html#format-of-pulsars-catalog' id='QQ2-19-491'><span class='ptmr8t-'>Format of pulsars catalog</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.5</span> <a href='guidech14.html#quasars-plugin' id='QQ2-19-492'><span class='ptmr8t-'>Quasars Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.5.1</span> <a href='guidech14.html#section-quasars-in-configini-file' id='QQ2-19-494'><span class='ptmr8t-'>Section [Quasars] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.5.2</span> <a href='guidech14.html#format-of-quasars-catalog' id='QQ2-19-495'><span class='ptmr8t-'>Format of quasars catalog</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.6</span> <a href='guidech14.html#meteor-showers-plugin' id='QQ2-19-496'><span class='ptmr8t-'>Meteor Showers Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.6.1</span> <a href='guidech14.html#terms' id='QQ2-19-498'><span class='ptmr8t-'>Terms</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.6.2</span> <a href='guidech14.html#section-meteorshowers-in-configini-file' id='QQ2-19-504'><span class='ptmr8t-'>Section [MeteorShowers] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.6.3</span> <a href='guidech14.html#format-of-meteor-showers-catalog' id='QQ2-19-505'><span class='ptmr8t-'>Format of Meteor Showers
+    catalog</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.6.4</span> <a href='guidech14.html#notes1' id='QQ2-19-506'><span class='ptmr8t-'>Notes</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.6.5</span> <a href='guidech14.html#further-information' id='QQ2-19-507'><span class='ptmr8t-'>Further Information</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech14.html#acknowledgements2' id='QQ2-19-508'><span class='ptmr8t-'>Acknowledgements</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.7</span> <a href='guidech14.html#navigational-stars-plugin' id='QQ2-19-509'><span class='ptmr8t-'>Navigational Stars Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.7.1</span> <a href='guidech14.html#section-navigationalstars-in-configini-file' id='QQ2-19-513'><span class='ptmr8t-'>Section [NavigationalStars] in config.ini
+    file</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.8</span> <a href='guidech14.html#satellites-plugin' id='QQ2-19-514'><span class='ptmr8t-'>Satellites Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.8.1</span> <a href='guidech14.html#satellite-properties' id='QQ2-19-516'><span class='ptmr8t-'>Satellite Properties</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.8.2</span> <a href='guidech14.html#satellite-catalog' id='QQ2-19-520'><span class='ptmr8t-'>Satellite Catalog</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.8.3</span> <a href='guidech14.html#configuration' id='QQ2-19-521'><span class='ptmr8t-'>Configuration</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.8.4</span> <a href='guidech14.html#the-approximated-visual-magnitude' id='QQ2-19-522'><span class='ptmr8t-'>The approximated visual
+    magnitude</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.8.5</span> <a href='guidech14.html#sources-for-tle-data' id='QQ2-19-523'><span class='ptmr8t-'>Sources for TLE data</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.9</span> <a href='guidech14.html#archaeolines-plugin' id='QQ2-19-525'><span class='ptmr8t-'>ArchaeoLines Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.9.1</span> <a href='guidech14.html#introduction5' id='QQ2-19-527'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.9.2</span> <a href='guidech14.html#characteristic-declinations' id='QQ2-19-528'><span class='ptmr8t-'>Characteristic Declinations</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.9.3</span> <a href='guidech14.html#geographical-targets' id='QQ2-19-530'><span class='ptmr8t-'>Geographical Targets</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.9.4</span> <a href='guidech14.html#custom-lines' id='QQ2-19-531'><span class='ptmr8t-'>Custom Lines</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.9.5</span> <a href='guidech14.html#configuration-options1' id='QQ2-19-532'><span class='ptmr8t-'>Configuration Options</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech14.html#section-archaeolines-in-configini-file' id='QQ2-19-533'><span class='ptmr8t-'>Section [ArchaeoLines] in
+    config.ini file</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>14.9.6</span> <a href='guidech14.html#acknowledgements3' id='QQ2-19-534'><span class='ptmr8t-'>Acknowledgements</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>15</span>
+    <a href='guidech15.html#sceneryd-d-landscapes' id='QQ2-20-535'><span class='ptmr8t-'>Scenery3d – 3D
+    Landscapes</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.1</span> <a href='guidech15.html#introduction6' id='QQ2-20-536'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.2</span> <a href='guidech15.html#usage' id='QQ2-20-537'><span class='ptmr8t-'>Usage</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.3</span> <a href='guidech15.html#hardware-requirements-performance' id='QQ2-20-538'><span class='ptmr8t-'>Hardware Requirements &amp;
+    Performance</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>15.3.1</span> <a href='guidech15.html#performance-notes' id='QQ2-20-539'><span class='ptmr8t-'>Performance notes</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.4</span> <a href='guidech15.html#model-configuration' id='QQ2-20-540'><span class='ptmr8t-'>Model Configuration</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>15.4.1</span> <a href='guidech15.html#exporting-obj-from-sketchup' id='QQ2-20-541'><span class='ptmr8t-'>Exporting OBJ from Sketchup</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>15.4.2</span> <a href='guidech15.html#notes-on-obj-file-format-limitations' id='QQ2-20-543'><span class='ptmr8t-'>Notes on OBJ file format
+    limitations</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>15.4.3</span> <a href='guidech15.html#configuring-obj-for-sceneryd' id='QQ2-20-545'><span class='ptmr8t-'>Configuring OBJ for Scenery3d</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>15.4.4</span> <a href='guidech15.html#concatenating-obj-files' id='QQ2-20-546'><span class='ptmr8t-'>Concatenating OBJ files</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>15.4.5</span> <a href='guidech15.html#beyond-d-temporally-evolving-models' id='QQ2-20-547'><span class='ptmr8t-'>Beyond 3D: Temporally evolving
+    Models</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>15.4.6</span> <a href='guidech15.html#working-with-nongeoreferenced-obj-files' id='QQ2-20-548'><span class='ptmr8t-'>Working with non-georeferenced OBJ
+    files</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>15.4.7</span> <a href='guidech15.html#rotating-objs-with-recognized-survey-points' id='QQ2-20-549'><span class='ptmr8t-'>Rotating OBJs with recognized survey
+    points</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.5</span> <a href='guidech15.html#predefined-views' id='QQ2-20-550'><span class='ptmr8t-'>Predefined views</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.6</span> <a href='guidech15.html#example1' id='QQ2-20-551'><span class='ptmr8t-'>Example</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.7</span> <a href='guidech15.html#limitations' id='QQ2-20-553'><span class='ptmr8t-'>Limitations</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='likesectionToc'><a href='guidech15.html#authors-and-acknowledgements' id='QQ2-20-554'><span class='ptmr8t-'>Authors and
+    Acknowledgements</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>16</span>
+    <a href='guidech16.html#stellarium-at-the-telescope' id='QQ2-21-555'><span class='ptmr8t-'>Stellarium at the
+    Telescope</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>16.1</span> <a href='guidech16.html#oculars-plugin' id='QQ2-21-556'><span class='ptmr8t-'>Oculars Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.1.1</span> <a href='guidech16.html#using-the-ocular-plugin' id='QQ2-21-557'><span class='ptmr8t-'>Using the Ocular plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.1.2</span> <a href='guidech16.html#configuration1' id='QQ2-21-572'><span class='ptmr8t-'>Configuration</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.1.3</span> <a href='guidech16.html#scaling-the-eyepiece-view' id='QQ2-21-584'><span class='ptmr8t-'>Scaling the eyepiece view</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>16.2</span> <a href='guidech16.html#telescopecontrol-plugin' id='QQ2-21-587'><span class='ptmr8t-'>TelescopeControl Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.1</span> <a href='guidech16.html#abilities-and-limitations' id='QQ2-21-589'><span class='ptmr8t-'>Abilities and limitations</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.2</span> <a href='guidech16.html#using-this-plugin' id='QQ2-21-590'><span class='ptmr8t-'>Using this plug-in</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.3</span> <a href='guidech16.html#main-window-telescopes' id='QQ2-21-591'><span class='ptmr8t-'>Main window (’Telescopes’)</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.4</span> <a href='guidech16.html#telescope-configuration-window' id='QQ2-21-592'><span class='ptmr8t-'>Telescope configuration window</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.5</span> <a href='guidech16.html#supported-devices' id='QQ2-21-604'><span class='ptmr8t-'>Supported devices</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.6</span> <a href='guidech16.html#rts' id='QQ2-21-611'><span class='ptmr8t-'>RTS2</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.7</span> <a href='guidech16.html#indi' id='QQ2-21-612'><span class='ptmr8t-'>INDI</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.8</span> <a href='guidech16.html#ascom-windows-only' id='QQ2-21-613'><span class='ptmr8t-'>ASCOM 7 (Windows only)</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.9</span> <a href='guidech16.html#ascom-alpaca' id='QQ2-21-614'><span class='ptmr8t-'>ASCOM Alpaca</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.10</span> <a href='guidech16.html#stellariumscope' id='QQ2-21-617'><span class='ptmr8t-'>StellariumScope</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.2.11</span> <a href='guidech16.html#other-telescope-servers-and-stellarium' id='QQ2-21-619'><span class='ptmr8t-'>Other telescope servers and
+    Stellarium</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>16.3</span> <a href='guidech16.html#observability-plugin' id='QQ2-21-623'><span class='ptmr8t-'>Observability Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech16.html#explanation-of-some-parameters' id='QQ2-21-624'><span class='ptmr8t-'>Explanation of some
+    parameters</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech16.html#note-on-terminology' id='QQ2-21-625'><span class='ptmr8t-'>Note on
+    Terminology</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='likesubsectionToc'><a href='guidech16.html#author' id='QQ2-21-626'><span class='ptmr8t-'>Author</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>16.4</span> <a href='guidech16.html#mosaic-camera-plugin' id='QQ2-21-627'><span class='ptmr8t-'>Mosaic Camera Plugin</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.4.1</span> <a href='guidech16.html#introduction7' id='QQ2-21-629'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.4.2</span> <a href='guidech16.html#usage1' id='QQ2-21-630'><span class='ptmr8t-'>Usage</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.4.3</span> <a href='guidech16.html#cameras' id='QQ2-21-631'><span class='ptmr8t-'>Cameras</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>16.4.4</span> <a href='guidech16.html#control' id='QQ2-21-643'><span class='ptmr8t-'>Control</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>17</span>
+    <a href='guidech17.html#scripting2' id='QQ2-22-648'><span class='ptmr8t-'>Scripting</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.1</span> <a href='guidech17.html#introduction8' id='QQ2-22-649'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.2</span> <a href='guidech17.html#the-script-console' id='QQ2-22-650'><span class='ptmr8t-'>The Script Console</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>17.2.1</span> <a href='guidech17.html#the-tabs-in-the-console' id='QQ2-22-651'><span class='ptmr8t-'>The Tabs in the Console</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>17.2.2</span> <a href='guidech17.html#the-menu-bar' id='QQ2-22-652'><span class='ptmr8t-'>The Menu Bar</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>17.2.3</span> <a href='guidech17.html#german-keyboards' id='QQ2-22-653'><span class='ptmr8t-'>German Keyboards</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.3</span> <a href='guidech17.html#includes' id='QQ2-22-654'><span class='ptmr8t-'>Includes</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.4</span> <a href='guidech17.html#minimal-scripts' id='QQ2-22-655'><span class='ptmr8t-'>Minimal Scripts</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.5</span> <a href='guidech17.html#light-pollution1' id='QQ2-22-656'><span class='ptmr8t-'>Light Pollution</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.6</span> <a href='guidech17.html#critical-scripting-differences-introduced-with-version-' id='QQ2-22-657'><span class='ptmr8t-'>Critical Scripting Differences introduced with
+    version 1.0</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>17.6.1</span> <a href='guidech17.html#pauseresume' id='QQ2-22-658'><span class='ptmr8t-'>Pause/Resume</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>17.6.2</span> <a href='guidech17.html#the-vecf-problem' id='QQ2-22-659'><span class='ptmr8t-'>The Vec3f problem</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.7</span> <a href='guidech17.html#example-retrograde-motion-of-mars' id='QQ2-22-661'><span class='ptmr8t-'>Example: Retrograde motion of
+    Mars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>17.7.1</span> <a href='guidech17.html#script-header' id='QQ2-22-663'><span class='ptmr8t-'>Script header</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>17.7.2</span> <a href='guidech17.html#a-body-of-script' id='QQ2-22-664'><span class='ptmr8t-'>A body of script</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.8</span> <a href='guidech17.html#more-examples' id='QQ2-22-665'><span class='ptmr8t-'>More Examples</span></a></span><br />
+    <span class='partToc'><span class='ptmr8t-'>IV  </span><a href='guidepa4.html#practical-astronomy' id='QQ2-23-666'><span class='ptmr8t-'>Practical Astronomy</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>18</span>
+    <a href='guidech18.html#astronomical-concepts' id='QQ2-24-667'><span class='ptmr8t-'>Astronomical
+    Concepts</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.1</span> <a href='guidech18.html#the-celestial-sphere' id='QQ2-24-668'><span class='ptmr8t-'>The Celestial Sphere</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.2</span> <a href='guidech18.html#coordinate-systems' id='QQ2-24-669'><span class='ptmr8t-'>Coordinate Systems</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.2.1</span> <a href='guidech18.html#altitudeazimuth-coordinates' id='QQ2-24-670'><span class='ptmr8t-'>Altitude/Azimuth Coordinates</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.2.2</span> <a href='guidech18.html#right-ascensiondeclination-coordinates' id='QQ2-24-672'><span class='ptmr8t-'>Right Ascension/Declination
+    Coordinates</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.2.3</span> <a href='guidech18.html#fixed-equatorial-coordinates' id='QQ2-24-674'><span class='ptmr8t-'>Fixed Equatorial Coordinates</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.2.4</span> <a href='guidech18.html#ecliptical-coordinates' id='QQ2-24-675'><span class='ptmr8t-'>Ecliptical Coordinates</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.2.5</span> <a href='guidech18.html#galactic-coordinates' id='QQ2-24-676'><span class='ptmr8t-'>Galactic Coordinates</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.2.6</span> <a href='guidech18.html#planet-coordinates' id='QQ2-24-677'><span class='ptmr8t-'>Planet Coordinates</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.3</span> <a href='guidech18.html#distance' id='QQ2-24-678'><span class='ptmr8t-'>Distance</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.4</span> <a href='guidech18.html#time' id='QQ2-24-679'><span class='ptmr8t-'>Time</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.4.1</span> <a href='guidech18.html#sidereal-time' id='QQ2-24-681'><span class='ptmr8t-'>Sidereal Time</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.4.2</span> <a href='guidech18.html#julian-day-number' id='QQ2-24-682'><span class='ptmr8t-'>Julian Day Number</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.4.3</span> <a href='guidech18.html#delta-t' id='QQ2-24-683'><span class='ptmr8t-'>Delta T</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.5</span> <a href='guidech18.html#angles' id='QQ2-24-685'><span class='ptmr8t-'>Angles</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.5.1</span> <a href='guidech18.html#notation' id='QQ2-24-686'><span class='ptmr8t-'>Notation</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.5.2</span> <a href='guidech18.html#handy-angles' id='QQ2-24-687'><span class='ptmr8t-'>Handy Angles</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.6</span> <a href='guidech18.html#the-magnitude-scale' id='QQ2-24-688'><span class='ptmr8t-'>The Magnitude Scale</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.7</span> <a href='guidech18.html#luminosity' id='QQ2-24-690'><span class='ptmr8t-'>Luminosity</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.8</span> <a href='guidech18.html#precession' id='QQ2-24-691'><span class='ptmr8t-'>Precession</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.9</span> <a href='guidech18.html#parallax' id='QQ2-24-695'><span class='ptmr8t-'>Parallax</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.9.1</span> <a href='guidech18.html#geocentric-and-topocentric-observations' id='QQ2-24-696'><span class='ptmr8t-'>Geocentric and Topocentric
+    Observations</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.9.2</span> <a href='guidech18.html#stellar-parallax' id='QQ2-24-697'><span class='ptmr8t-'>Stellar Parallax</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.10</span> <a href='guidech18.html#aberration-of-light' id='QQ2-24-699'><span class='ptmr8t-'>Aberration of Light</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>18.11</span> <a href='guidech18.html#proper-motion' id='QQ2-24-700'><span class='ptmr8t-'>Proper Motion</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>18.11.1</span> <a href='guidech18.html#binary-stars' id='QQ2-24-701'><span class='ptmr8t-'>Binary Stars</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>19</span>
+    <a href='guidech19.html#astronomical-phenomena' id='QQ2-25-702'><span class='ptmr8t-'>Astronomical
+    Phenomena</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.1</span> <a href='guidech19.html#the-sun' id='QQ2-25-703'><span class='ptmr8t-'>The Sun</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.1.1</span> <a href='guidech19.html#twilight' id='QQ2-25-704'><span class='ptmr8t-'>Twilight</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.2</span> <a href='guidech19.html#stars' id='QQ2-25-705'><span class='ptmr8t-'>Stars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.2.1</span> <a href='guidech19.html#multiple-star-systems' id='QQ2-25-706'><span class='ptmr8t-'>Multiple Star Systems</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.2.2</span> <a href='guidech19.html#constellations1' id='QQ2-25-708'><span class='ptmr8t-'>Constellations</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.2.3</span> <a href='guidech19.html#star-names1' id='QQ2-25-714'><span class='ptmr8t-'>Star Names</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.2.4</span> <a href='guidech19.html#spectral-type-luminosity-class' id='QQ2-25-719'><span class='ptmr8t-'>Spectral Type &amp; Luminosity
+    Class</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.2.5</span> <a href='guidech19.html#variable-stars' id='QQ2-25-723'><span class='ptmr8t-'>Variable Stars</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.3</span> <a href='guidech19.html#our-moon' id='QQ2-25-724'><span class='ptmr8t-'>Our Moon</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.3.1</span> <a href='guidech19.html#phases-of-the-moon' id='QQ2-25-725'><span class='ptmr8t-'>Phases of the Moon</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.3.2</span> <a href='guidech19.html#the-lunar-magnitude' id='QQ2-25-727'><span class='ptmr8t-'>The Lunar Magnitude</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.4</span> <a href='guidech19.html#the-major-planets' id='QQ2-25-728'><span class='ptmr8t-'>The Major Planets</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.4.1</span> <a href='guidech19.html#terrestrial-planets' id='QQ2-25-730'><span class='ptmr8t-'>Terrestrial Planets</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.4.2</span> <a href='guidech19.html#jovian-planets' id='QQ2-25-731'><span class='ptmr8t-'>Jovian Planets</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.4.3</span> <a href='guidech19.html#apparent-magnitudes-of-the-planets' id='QQ2-25-732'><span class='ptmr8t-'>Apparent Magnitudes of the
+    Planets</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.5</span> <a href='guidech19.html#the-minor-bodies' id='QQ2-25-733'><span class='ptmr8t-'>The Minor Bodies</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.5.1</span> <a href='guidech19.html#asteroids' id='QQ2-25-734'><span class='ptmr8t-'>Asteroids</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.5.2</span> <a href='guidech19.html#comets' id='QQ2-25-735'><span class='ptmr8t-'>Comets</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.6</span> <a href='guidech19.html#meteoroids' id='QQ2-25-736'><span class='ptmr8t-'>Meteoroids</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.7</span> <a href='guidech19.html#zodiacal-light-and-gegenschein' id='QQ2-25-737'><span class='ptmr8t-'>Zodiacal Light and </span><span class='ptmri8t-'>Gegenschein</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.8</span> <a href='guidech19.html#the-milky-way' id='QQ2-25-738'><span class='ptmr8t-'>The Milky Way</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.9</span> <a href='guidech19.html#nebulae' id='QQ2-25-739'><span class='ptmr8t-'>Nebulae</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.9.1</span> <a href='guidech19.html#the-messier-objects' id='QQ2-25-740'><span class='ptmr8t-'>The Messier Objects</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.9.2</span> <a href='guidech19.html#the-caldwell-catalogue' id='QQ2-25-741'><span class='ptmr8t-'>The Caldwell catalogue</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.10</span> <a href='guidech19.html#galaxies' id='QQ2-25-742'><span class='ptmr8t-'>Galaxies</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.11</span> <a href='guidech19.html#eclipses-and-transits' id='QQ2-25-743'><span class='ptmr8t-'>Eclipses and Transits</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.11.1</span> <a href='guidech19.html#solar-eclipses' id='QQ2-25-744'><span class='ptmr8t-'>Solar Eclipses</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.11.2</span> <a href='guidech19.html#lunar-eclipses' id='QQ2-25-745'><span class='ptmr8t-'>Lunar Eclipses</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.11.3</span> <a href='guidech19.html#transits' id='QQ2-25-746'><span class='ptmr8t-'>Transits</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.11.4</span> <a href='guidech19.html#contact-times' id='QQ2-25-747'><span class='ptmr8t-'>Contact Times</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.12</span> <a href='guidech19.html#observing-hints' id='QQ2-25-751'><span class='ptmr8t-'>Observing Hints</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>19.13</span> <a href='guidech19.html#atmospheric-effects' id='QQ2-25-752'><span class='ptmr8t-'>Atmospheric effects</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.13.1</span> <a href='guidech19.html#atmospheric-extinction' id='QQ2-25-753'><span class='ptmr8t-'>Atmospheric Extinction</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.13.2</span> <a href='guidech19.html#atmospheric-refraction' id='QQ2-25-755'><span class='ptmr8t-'>Atmospheric Refraction</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>19.13.3</span> <a href='guidech19.html#light-pollution2' id='QQ2-25-758'><span class='ptmr8t-'>Light Pollution</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>20</span>
+    <a href='guidech20.html#a-little-sky-guide' id='QQ2-26-759'><span class='ptmr8t-'>A Little Sky
+    Guide</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.1</span> <a href='guidech20.html#dubhe-and-merak-the-pointers' id='QQ2-26-760'><span class='ptmr8t-'>Dubhe and Merak, The Pointers</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.2</span> <a href='guidech20.html#m-messier-the-andromeda-galaxy' id='QQ2-26-761'><span class='ptmr8t-'>M31, Messier 31, The Andromeda
+    Galaxy</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.3</span> <a href='guidech20.html#the-garnet-star-cephei' id='QQ2-26-762'><span class='ptmr8t-'>The Garnet Star, </span><span class='zptmcm7m-'>μ </span><span class='ptmr8t-'>Cephei</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.4</span> <a href='guidech20.html#-and-lyrae-lyrae' id='QQ2-26-763'><span class='ptmr8t-'>4 and 5 Lyrae, </span><span class='zptmcm7m-'>𝜖 </span><span class='ptmr8t-'>Lyrae</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.5</span> <a href='guidech20.html#m-hercules-cluster' id='QQ2-26-764'><span class='ptmr8t-'>M13, Hercules Cluster</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.6</span> <a href='guidech20.html#m-the-pleiades-the-seven-sisters' id='QQ2-26-765'><span class='ptmr8t-'>M45, The Pleiades, The Seven
+    Sisters</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.7</span> <a href='guidech20.html#c-the-hyades' id='QQ2-26-766'><span class='ptmr8t-'>C41, The Hyades</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.8</span> <a href='guidech20.html#algol-the-demon-star-persei' id='QQ2-26-767'><span class='ptmr8t-'>Algol, The Demon Star, </span><span class='zptmcm7m-'>β </span><span class='ptmr8t-'>Persei</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.9</span> <a href='guidech20.html#sirius-canis-majoris' id='QQ2-26-768'><span class='ptmr8t-'>Sirius, </span><span class='zptmcm7m-'>α
+    </span><span class='ptmr8t-'>Canis Majoris</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.10</span> <a href='guidech20.html#m-the-beehive-praesepe' id='QQ2-26-769'><span class='ptmr8t-'>M44, The Beehive, Praesepe</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.11</span> <a href='guidech20.html#-cephei-cephei' id='QQ2-26-770'><span class='ptmr8t-'>27 Cephei, </span><span class='zptmcm7m-'>δ
+    </span><span class='ptmr8t-'>Cephei</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.12</span> <a href='guidech20.html#betelgeuse-orionis-orionis' id='QQ2-26-771'><span class='ptmr8t-'>Betelgeuse, </span><span class='zptmcm7m-'>α
+    </span><span class='ptmr8t-'>Orionis, 58 Orionis</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.13</span> <a href='guidech20.html#m-the-great-orion-nebula' id='QQ2-26-772'><span class='ptmr8t-'>M42, The Great Orion Nebula</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.14</span> <a href='guidech20.html#la-superba-y-canum-venaticorum-hip-' id='QQ2-26-773'><span class='ptmr8t-'>La Superba, Y Canum Venaticorum, HIP
+    62223</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.15</span> <a href='guidech20.html#-and-bootis-and-bootis' id='QQ2-26-774'><span class='ptmr8t-'>52 and 53 Bootis, </span><span class='zptmcm7m-'>ν</span><sup><span class='zptmcm7t-x-x-74'>1</span></sup> <span class='ptmr8t-'>and </span><span class='zptmcm7m-'>ν</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup> <span class='ptmr8t-'>Bootis</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.16</span> <a href='guidech20.html#almach-andromedae' id='QQ2-26-775'><span class='ptmr8t-'>Almach, </span><span class='zptmcm7m-'>γ
+    </span><span class='ptmr8t-'>Andromedae</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.17</span> <a href='guidech20.html#algieba-leonis-leonis' id='QQ2-26-776'><span class='ptmr8t-'>Algieba, </span><span class='zptmcm7m-'>γ
+    </span><span class='ptmr8t-'>Leonis, 41 Leonis</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.18</span> <a href='guidech20.html#castor-geminorum' id='QQ2-26-777'><span class='ptmr8t-'>Castor, </span><span class='zptmcm7m-'>α
+    </span><span class='ptmr8t-'>Geminorum</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.19</span> <a href='guidech20.html#pz-cas-hip-' id='QQ2-26-778'><span class='ptmr8t-'>PZ Cas, HIP 117078</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.20</span> <a href='guidech20.html#vv-cephei-hip-' id='QQ2-26-779'><span class='ptmr8t-'>VV Cephei, HIP 108317</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.21</span> <a href='guidech20.html#ah-scorpii-hip-' id='QQ2-26-780'><span class='ptmr8t-'>AH Scorpii, HIP 84071</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.22</span> <a href='guidech20.html#albireo-cygni' id='QQ2-26-781'><span class='ptmr8t-'>Albireo, </span><span class='zptmcm7m-'>β
+    </span><span class='ptmr8t-'>Cygni</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.23</span> <a href='guidech20.html#-and-cygni-and-cygni' id='QQ2-26-783'><span class='ptmr8t-'>31 and 32 Cygni, </span><span class='zptmcm7t-'>o</span><sup><span class='zptmcm7t-x-x-74'>1</span></sup> <span class='ptmr8t-'>and </span><span class='zptmcm7t-'>o</span><sup><span class='zptmcm7t-x-x-74'>2</span></sup> <span class='ptmr8t-'>Cygni</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.24</span> <a href='guidech20.html#the-coathanger-brocchis-cluster-cr-' id='QQ2-26-784'><span class='ptmr8t-'>The Coathanger, Brocchi’s Cluster, Cr
+    399</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.25</span> <a href='guidech20.html#kembles-cascade' id='QQ2-26-785'><span class='ptmr8t-'>Kemble’s Cascade</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.26</span> <a href='guidech20.html#the-double-cluster-and-h-persei-ngc-and-ngc-' id='QQ2-26-786'><span class='ptmr8t-'>The Double Cluster, </span><span class='zptmcm7m-'>χ </span><span class='ptmr8t-'>and
+    </span><span class='ptmri8t-'>h </span><span class='ptmr8t-'>Persei,
+    NGC 884 and NGC 869</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.27</span> <a href='guidech20.html#large-magellanic-cloud-pgc-' id='QQ2-26-787'><span class='ptmr8t-'>Large Magellanic Cloud, PGC
+    17223</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.28</span> <a href='guidech20.html#tarantula-nebula-c-ngc-' id='QQ2-26-789'><span class='ptmr8t-'>Tarantula Nebula, C 103, NGC
+    2070</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.29</span> <a href='guidech20.html#small-magellanic-cloud-ngc-pgc-' id='QQ2-26-790'><span class='ptmr8t-'>Small Magellanic Cloud, NGC 292, PGC
+    3085</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.30</span> <a href='guidech20.html#-centauri-cluster-c-ngc-' id='QQ2-26-791'><span class='zptmcm7m-'>ω </span><span class='ptmr8t-'>Centauri cluster, C
+    80, NGC 5139</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.31</span> <a href='guidech20.html#-tucanae-c-ngc-' id='QQ2-26-792'><span class='ptmr8t-'>47 Tucanae, C 106, NGC 104</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.32</span> <a href='guidech20.html#the-coalsack-nebula-c-' id='QQ2-26-793'><span class='ptmr8t-'>The Coalsack Nebula, C 99</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.33</span> <a href='guidech20.html#mira-ceti-cet' id='QQ2-26-795'><span class='ptmr8t-'>Mira, </span><span class='zptmcm7t-'>o
+    </span><span class='ptmr8t-'>Ceti, 68 Cet</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.34</span> <a href='guidech20.html#-persei-cluster-cr-mel-' id='QQ2-26-796'><span class='zptmcm7m-'>α </span><span class='ptmr8t-'>Persei Cluster, Cr
+    39, Mel 20</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.35</span> <a href='guidech20.html#m-the-ptolemy-cluster' id='QQ2-26-797'><span class='ptmr8t-'>M7, The Ptolemy Cluster</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.36</span> <a href='guidech20.html#m-ngc-the-great-sagittarius-cluster' id='QQ2-26-798'><span class='ptmr8t-'>M22, NGC 6656, The Great Sagittarius
+    Cluster</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.37</span> <a href='guidech20.html#m-the-sagittarius-star-cloud' id='QQ2-26-799'><span class='ptmr8t-'>M24, The Sagittarius Star Cloud</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.38</span> <a href='guidech20.html#ic-the-summer-beehive-cluster' id='QQ2-26-800'><span class='ptmr8t-'>IC 4665, The Summer Beehive
+    Cluster</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>20.39</span> <a href='guidech20.html#the-e-nebula-barnard-and-' id='QQ2-26-801'><span class='ptmr8t-'>The E Nebula, Barnard 142 and
+    143</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>21</span>
+    <a href='guidech21.html#exercises' id='QQ2-27-802'><span class='ptmr8t-'>Exercises</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.1</span> <a href='guidech21.html#find-m-in-binoculars' id='QQ2-27-803'><span class='ptmr8t-'>Find M31 in Binoculars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>21.1.1</span> <a href='guidech21.html#simulation' id='QQ2-27-804'><span class='ptmr8t-'>Simulation</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>21.1.2</span> <a href='guidech21.html#for-real' id='QQ2-27-805'><span class='ptmr8t-'>For Real</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.2</span> <a href='guidech21.html#handy-angles1' id='QQ2-27-806'><span class='ptmr8t-'>Handy Angles</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.3</span> <a href='guidech21.html#find-a-lunar-eclipse' id='QQ2-27-807'><span class='ptmr8t-'>Find a Lunar Eclipse</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.4</span> <a href='guidech21.html#find-a-solar-eclipse' id='QQ2-27-808'><span class='ptmr8t-'>Find a Solar Eclipse</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.5</span> <a href='guidech21.html#find-a-retrograde-motion-of-mars' id='QQ2-27-809'><span class='ptmr8t-'>Find a retrograde motion of
+    Mars</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.6</span> <a href='guidech21.html#analemma' id='QQ2-27-810'><span class='ptmr8t-'>Analemma</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.7</span> <a href='guidech21.html#transit-of-venus' id='QQ2-27-811'><span class='ptmr8t-'>Transit of Venus</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.8</span> <a href='guidech21.html#transit-of-mercury' id='QQ2-27-812'><span class='ptmr8t-'>Transit of Mercury</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.9</span> <a href='guidech21.html#triple-shadows-on-jupiter' id='QQ2-27-813'><span class='ptmr8t-'>Triple shadows on Jupiter</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.10</span> <a href='guidech21.html#jupiter-without-satellites' id='QQ2-27-814'><span class='ptmr8t-'>Jupiter without satellites</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.11</span> <a href='guidech21.html#mutual-occultations-of-planets' id='QQ2-27-815'><span class='ptmr8t-'>Mutual occultations of planets</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>21.12</span> <a href='guidech21.html#the-proper-motion-of-stars' id='QQ2-27-816'><span class='ptmr8t-'>The proper motion of stars</span></a></span><br />
+    <span class='partToc'><span class='ptmr8t-'>V  </span><a href='guidepa5.html#appendices' id='QQ2-28-817'><span class='ptmr8t-'>Appendices</span></a></span><br />
+    <span class='appendixToc'><span class='ptmr8t-'>A</span>
+    <a href='guideap1.html#default-hotkeys' id='QQ2-29-818'><span class='ptmr8t-'>Default
+    Hotkeys</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.1</span> <a href='guideap1.html#mouse-actions-with-combination-of-the-keyboard-keys' id='QQ2-29-819'><span class='ptmr8t-'>Mouse actions with combination of the keyboard
+    keys</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.2</span> <a href='guideap1.html#display-options' id='QQ2-29-820'><span class='ptmr8t-'>Display Options</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.3</span> <a href='guideap1.html#miscellaneous' id='QQ2-29-821'><span class='ptmr8t-'>Miscellaneous</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.4</span> <a href='guideap1.html#movement-and-selection' id='QQ2-29-822'><span class='ptmr8t-'>Movement and Selection</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.5</span> <a href='guideap1.html#date-and-time' id='QQ2-29-823'><span class='ptmr8t-'>Date and Time</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.6</span> <a href='guideap1.html#scripts' id='QQ2-29-824'><span class='ptmr8t-'>Scripts</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.7</span> <a href='guideap1.html#windows3' id='QQ2-29-825'><span class='ptmr8t-'>Windows</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.8</span> <a href='guideap1.html#plugins' id='QQ2-29-826'><span class='ptmr8t-'>Plugins</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.1</span> <a href='guideap1.html#angle-measure' id='QQ2-29-827'><span class='ptmr8t-'>Angle Measure</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.2</span> <a href='guideap1.html#archaeolines' id='QQ2-29-828'><span class='ptmr8t-'>ArchaeoLines</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.3</span> <a href='guideap1.html#calendars' id='QQ2-29-829'><span class='ptmr8t-'>Calendars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.4</span> <a href='guideap1.html#equation-of-time' id='QQ2-29-830'><span class='ptmr8t-'>Equation of Time</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.5</span> <a href='guideap1.html#exoplanets' id='QQ2-29-831'><span class='ptmr8t-'>Exoplanets</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.6</span> <a href='guideap1.html#meteor-showers' id='QQ2-29-832'><span class='ptmr8t-'>Meteor Showers</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.7</span> <a href='guideap1.html#oculars1' id='QQ2-29-833'><span class='ptmr8t-'>Oculars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.8</span> <a href='guideap1.html#pulsars' id='QQ2-29-834'><span class='ptmr8t-'>Pulsars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.9</span> <a href='guideap1.html#quasars' id='QQ2-29-835'><span class='ptmr8t-'>Quasars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.10</span> <a href='guideap1.html#satellites' id='QQ2-29-836'><span class='ptmr8t-'>Satellites</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.11</span> <a href='guideap1.html#sceneryd-d-landscapes1' id='QQ2-29-837'><span class='ptmr8t-'>Scenery3d: 3D landscapes</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.12</span> <a href='guideap1.html#solar-system-editor' id='QQ2-29-838'><span class='ptmr8t-'>Solar System Editor</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.13</span> <a href='guideap1.html#telescope-control' id='QQ2-29-839'><span class='ptmr8t-'>Telescope Control</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>A.8.14</span> <a href='guideap1.html#text-user-interface-tui' id='QQ2-29-840'><span class='ptmr8t-'>Text User Interface (TUI)</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>A.9</span> <a href='guideap1.html#special-local-keys' id='QQ2-29-841'><span class='ptmr8t-'>Special local keys</span></a></span><br />
+    <span class='appendixToc'><span class='ptmr8t-'>B</span>
+    <a href='guideap2.html#the-bortle-scale-of-light-pollution' id='QQ2-30-842'><span class='ptmr8t-'>The Bortle Scale of Light
+    Pollution</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.1</span> <a href='guideap2.html#excellent-dark-sky-site' id='QQ2-30-844'><span class='ptmr8t-'>Excellent dark sky site</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.2</span> <a href='guideap2.html#typical-truly-dark-site' id='QQ2-30-845'><span class='ptmr8t-'>Typical truly dark site</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.3</span> <a href='guideap2.html#rural-sky' id='QQ2-30-846'><span class='ptmr8t-'>Rural sky</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.4</span> <a href='guideap2.html#ruralsuburban-transition' id='QQ2-30-847'><span class='ptmr8t-'>Rural/suburban transition</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.5</span> <a href='guideap2.html#suburban-sky' id='QQ2-30-848'><span class='ptmr8t-'>Suburban sky</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.6</span> <a href='guideap2.html#bright-suburban-sky' id='QQ2-30-849'><span class='ptmr8t-'>Bright suburban sky</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.7</span> <a href='guideap2.html#suburbanurban-transition' id='QQ2-30-850'><span class='ptmr8t-'>Suburban/urban transition</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.8</span> <a href='guideap2.html#city-sky' id='QQ2-30-851'><span class='ptmr8t-'>City sky</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>B.9</span> <a href='guideap2.html#innercity-sky' id='QQ2-30-852'><span class='ptmr8t-'>Inner-city sky</span></a></span><br />
+    <span class='appendixToc'><span class='ptmr8t-'>C</span>
+    <a href='guideap3.html#star-catalogues' id='QQ2-31-853'><span class='ptmr8t-'>Star
+    Catalogues</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>C.1</span> <a href='guideap3.html#stellariums-sky-model' id='QQ2-31-854'><span class='ptmr8t-'>Stellarium’s Sky Model</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.1.1</span> <a href='guideap3.html#zones' id='QQ2-31-855'><span class='ptmr8t-'>Zones</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>C.2</span> <a href='guideap3.html#star-catalogue-file-format' id='QQ2-31-856'><span class='ptmr8t-'>Star Catalogue File Format</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.2.1</span> <a href='guideap3.html#general-description' id='QQ2-31-857'><span class='ptmr8t-'>General Description</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.2.2</span> <a href='guideap3.html#file-sections' id='QQ2-31-858'><span class='ptmr8t-'>File Sections</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.2.3</span> <a href='guideap3.html#record-types' id='QQ2-31-860'><span class='ptmr8t-'>Record Types</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>C.3</span> <a href='guideap3.html#variable-stars1' id='QQ2-31-869'><span class='ptmr8t-'>Variable Stars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.3.1</span> <a href='guideap3.html#variable-star-catalog-file-format' id='QQ2-31-870'><span class='ptmr8t-'>Variable Star Catalog File
+    Format</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.3.2</span> <a href='guideap3.html#gcvs-variability-types' id='QQ2-31-874'><span class='ptmr8t-'>GCVS Variability Types</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>C.4</span> <a href='guideap3.html#double-stars' id='QQ2-31-885'><span class='ptmr8t-'>Double Stars</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.4.1</span> <a href='guideap3.html#double-star-catalog-file-format' id='QQ2-31-886'><span class='ptmr8t-'>Double Star Catalog File Format</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.4.2</span> <a href='guideap3.html#designations' id='QQ2-31-889'><span class='ptmr8t-'>Designations</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>C.5</span> <a href='guideap3.html#crossidentification-data' id='QQ2-31-891'><span class='ptmr8t-'>Cross-Identification Data</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.5.1</span> <a href='guideap3.html#crossidentification-catalog-file-format' id='QQ2-31-892'><span class='ptmr8t-'>Cross-Identification Catalog File
+    Format</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>C.6</span> <a href='guideap3.html#binary-star-system-orbital-parameters' id='QQ2-31-895'><span class='ptmr8t-'>Binary Star System Orbital
+    Parameters</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>C.6.1</span> <a href='guideap3.html#binary-star-system-orbital-parameters-catalog-file-format' id='QQ2-31-896'><span class='ptmr8t-'>Binary Star System Orbital Parameters Catalog File
+    Format</span></a></span><br />
+    <span class='appendixToc'><span class='ptmr8t-'>D</span>
+    <a href='guideap4.html#configuration-files' id='QQ2-32-899'><span class='ptmr8t-'>Configuration
+    Files</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>D.1</span> <a href='guideap4.html#program-configuration' id='QQ2-32-900'><span class='ptmr8t-'>Program Configuration</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.1</span> <a href='guideap4.html#astro' id='QQ2-32-901'><span class='ptmr8t-'>[astro]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.2</span> <a href='guideap4.html#astrocalc' id='QQ2-32-902'><span class='ptmr8t-'>[astrocalc]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.3</span> <a href='guideap4.html#audio' id='QQ2-32-903'><span class='ptmr8t-'>[audio]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.4</span> <a href='guideap4.html#color' id='QQ2-32-904'><span class='ptmr8t-'>[color]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.5</span> <a href='guideap4.html#customselectedinfo' id='QQ2-32-905'><span class='ptmr8t-'>[custom_selected_info]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.6</span> <a href='guideap4.html#customtimecorrection' id='QQ2-32-906'><span class='ptmr8t-'>[custom_time_correction]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.7</span> <a href='guideap4.html#devel' id='QQ2-32-907'><span class='ptmr8t-'>[devel]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.8</span> <a href='guideap4.html#dsocatalogfilters' id='QQ2-32-908'><span class='ptmr8t-'>[dso_catalog_filters]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.9</span> <a href='guideap4.html#dsotypefilters' id='QQ2-32-909'><span class='ptmr8t-'>[dso_type_filters]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.10</span> <a href='guideap4.html#fov' id='QQ2-32-910'><span class='ptmr8t-'>[fov]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.11</span> <a href='guideap4.html#gui' id='QQ2-32-911'><span class='ptmr8t-'>[gui]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.12</span> <a href='guideap4.html#initlocation' id='QQ2-32-912'><span class='ptmr8t-'>[init_location]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.13</span> <a href='guideap4.html#landscape' id='QQ2-32-913'><span class='ptmr8t-'>[landscape]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.14</span> <a href='guideap4.html#localization' id='QQ2-32-914'><span class='ptmr8t-'>[localization]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.15</span> <a href='guideap4.html#main' id='QQ2-32-915'><span class='ptmr8t-'>[main]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.16</span> <a href='guideap4.html#navigation' id='QQ2-32-916'><span class='ptmr8t-'>[navigation]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.17</span> <a href='guideap4.html#pluginsloadatstartup' id='QQ2-32-917'><span class='ptmr8t-'>[plugins_load_at_startup]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.18</span> <a href='guideap4.html#projection' id='QQ2-32-918'><span class='ptmr8t-'>[projection]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.19</span> <a href='guideap4.html#proxy' id='QQ2-32-919'><span class='ptmr8t-'>[proxy]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.20</span> <a href='guideap4.html#scripts1' id='QQ2-32-920'><span class='ptmr8t-'>[scripts]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.21</span> <a href='guideap4.html#search' id='QQ2-32-921'><span class='ptmr8t-'>[search]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.22</span> <a href='guideap4.html#speech' id='QQ2-32-922'><span class='ptmr8t-'>[speech]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.23</span> <a href='guideap4.html#sphericmirror' id='QQ2-32-923'><span class='ptmr8t-'>[spheric_mirror]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.24</span> <a href='guideap4.html#stars1' id='QQ2-32-924'><span class='ptmr8t-'>[stars]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.25</span> <a href='guideap4.html#tui' id='QQ2-32-925'><span class='ptmr8t-'>[tui]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.26</span> <a href='guideap4.html#video' id='QQ2-32-926'><span class='ptmr8t-'>[video]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.27</span> <a href='guideap4.html#viewing' id='QQ2-32-927'><span class='ptmr8t-'>[viewing]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.28</span> <a href='guideap4.html#dialogpositions' id='QQ2-32-928'><span class='ptmr8t-'>[DialogPositions]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.29</span> <a href='guideap4.html#dialogsizes' id='QQ2-32-929'><span class='ptmr8t-'>[DialogSizes]</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.1.30</span> <a href='guideap4.html#hips' id='QQ2-32-930'><span class='ptmr8t-'>[hips]</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>D.2</span> <a href='guideap4.html#solar-system-configuration-files' id='QQ2-32-931'><span class='ptmr8t-'>Solar System Configuration
+    Files</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.2.1</span> <a href='guideap4.html#file-ssystemmajorini' id='QQ2-32-932'><span class='ptmr8t-'>File ssystem_major.ini</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.2.2</span> <a href='guideap4.html#file-ssystemminorini' id='QQ2-32-939'><span class='ptmr8t-'>File ssystem_minor.ini</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.2.3</span> <a href='guideap4.html#jpl-horizons' id='QQ2-32-946'><span class='ptmr8t-'>JPL Horizons</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>D.2.4</span> <a href='guideap4.html#multiple-epochs-for-minor-planets' id='QQ2-32-952'><span class='ptmr8t-'>Multiple Epochs for Minor
+    Planets</span></a></span><br />
+    <span class='appendixToc'><span class='ptmr8t-'>E</span>
+    <a href='guideap5.html#planetary-nomenclature' id='QQ2-33-955'><span class='ptmr8t-'>Planetary
+    nomenclature</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>E.1</span> <a href='guideap5.html#format-of-nomenclature-data-file' id='QQ2-33-957'><span class='ptmr8t-'>Format of nomenclature data
+    file</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>E.2</span> <a href='guideap5.html#planetary-coordinate-systems' id='QQ2-33-958'><span class='ptmr8t-'>Planetary Coordinate Systems</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>E.3</span> <a href='guideap5.html#how-names-are-approved-by-the-iau' id='QQ2-33-960'><span class='ptmr8t-'>How names are approved by the
+    IAU</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>E.4</span> <a href='guideap5.html#iau-rules-and-conventions' id='QQ2-33-961'><span class='ptmr8t-'>IAU rules and conventions</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>E.5</span> <a href='guideap5.html#naming-conventions' id='QQ2-33-962'><span class='ptmr8t-'>Naming conventions</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>E.6</span> <a href='guideap5.html#descriptor-terms-feature-types' id='QQ2-33-963'><span class='ptmr8t-'>Descriptor terms (feature
+    types)</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>E.6.1</span> <a href='guideap5.html#chart-of-landform-types' id='QQ2-33-964'><span class='ptmr8t-'>Chart of landform types</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='likesectionToc'><a href='guideap5.html#author-and-acknowledgement' id='QQ2-33-965'><span class='ptmr8t-'>Author and
+    Acknowledgement</span></a></span><br />
+    <span class='appendixToc'><span class='ptmr8t-'>F</span>
+    <a href='guideap6.html#accuracy' id='QQ2-34-966'><span class='ptmr8t-'>Accuracy</span></a></span><br />
+
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.1</span> <a href='guideap6.html#date-range' id='QQ2-34-967'><span class='ptmr8t-'>Date Range</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.2</span> <a href='guideap6.html#stellar-astrometry' id='QQ2-34-968'><span class='ptmr8t-'>Stellar Astrometry</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.3</span> <a href='guideap6.html#planetary-positions' id='QQ2-34-969'><span class='ptmr8t-'>Planetary Positions</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.4</span> <a href='guideap6.html#minor-bodies' id='QQ2-34-971'><span class='ptmr8t-'>Minor Bodies</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.5</span> <a href='guideap6.html#precession-and-nutation' id='QQ2-34-972'><span class='ptmr8t-'>Precession and Nutation</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.6</span> <a href='guideap6.html#planet-axes' id='QQ2-34-973'><span class='ptmr8t-'>Planet Axes</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.7</span> <a href='guideap6.html#eclipses' id='QQ2-34-974'><span class='ptmr8t-'>Eclipses</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.8</span> <a href='guideap6.html#the-calendar' id='QQ2-34-975'><span class='ptmr8t-'>The Calendar</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>F.9</span> <a href='guideap6.html#comparison-to-reference-data' id='QQ2-34-977'><span class='ptmr8t-'>Comparison to Reference Data</span></a></span><br />
+    <span class='appendixToc'><span class='ptmr8t-'>G</span>
+    <a href='guideap7.html#gnu-free-documentation-license' id='QQ2-35-980'><span class='ptmr8t-'>GNU Free Documentation
+    License</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.1</span> <a href='guideap7.html#preamble' id='QQ2-35-981'><span class='ptmr8t-'>PREAMBLE</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.2</span> <a href='guideap7.html#applicability-and-definitions' id='QQ2-35-982'><span class='ptmr8t-'>APPLICABILITY AND DEFINITIONS</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.3</span> <a href='guideap7.html#verbatim-copying' id='QQ2-35-983'><span class='ptmr8t-'>VERBATIM COPYING</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.4</span> <a href='guideap7.html#copying-in-quantity' id='QQ2-35-984'><span class='ptmr8t-'>COPYING IN QUANTITY</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.5</span> <a href='guideap7.html#modifications' id='QQ2-35-985'><span class='ptmr8t-'>MODIFICATIONS</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.6</span> <a href='guideap7.html#combining-documents' id='QQ2-35-986'><span class='ptmr8t-'>COMBINING DOCUMENTS</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.7</span> <a href='guideap7.html#collections-of-documents' id='QQ2-35-987'><span class='ptmr8t-'>COLLECTIONS OF DOCUMENTS</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.8</span> <a href='guideap7.html#aggregation-with-independent-works' id='QQ2-35-988'><span class='ptmr8t-'>AGGREGATION WITH INDEPENDENT
+    WORKS</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.9</span> <a href='guideap7.html#translation' id='QQ2-35-989'><span class='ptmr8t-'>TRANSLATION</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.10</span> <a href='guideap7.html#termination' id='QQ2-35-990'><span class='ptmr8t-'>TERMINATION</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.11</span> <a href='guideap7.html#future-revisions-of-this-license' id='QQ2-35-991'><span class='ptmr8t-'>FUTURE REVISIONS OF THIS
+    LICENSE</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>G.12</span> <a href='guideap7.html#relicensing' id='QQ2-35-992'><span class='ptmr8t-'>RELICENSING</span></a></span><br />
+    <span class='appendixToc'><span class='ptmr8t-'>H</span>
+    <a href='guideap8.html#acknowledgements4' id='QQ2-36-993'><span class='ptmr8t-'>Acknowledgements</span></a></span><br />
+
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>H.1</span> <a href='guideap8.html#contributors-to-this-user-guide' id='QQ2-36-994'><span class='ptmr8t-'>Contributors to this User Guide</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>H.2</span> <a href='guideap8.html#developers' id='QQ2-36-995'><span class='ptmr8t-'>Developers</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>H.2.1</span> <a href='guideap8.html#developers1' id='QQ2-36-996'><span class='ptmr8t-'>Developers</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>H.2.2</span> <a href='guideap8.html#former-developers' id='QQ2-36-997'><span class='ptmr8t-'>Former Developers</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>H.2.3</span> <a href='guideap8.html#contributors' id='QQ2-36-998'><span class='ptmr8t-'>Contributors</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>H.3</span> <a href='guideap8.html#how-you-can-help' id='QQ2-36-999'><span class='ptmr8t-'>How you can help</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>H.4</span> <a href='guideap8.html#technical-articles' id='QQ2-36-1000'><span class='ptmr8t-'>Technical Articles</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>H.5</span> <a href='guideap8.html#included-source-code' id='QQ2-36-1001'><span class='ptmr8t-'>Included Source Code</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>H.6</span> <a href='guideap8.html#data' id='QQ2-36-1002'><span class='ptmr8t-'>Data</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>H.7</span> <a href='guideap8.html#graphics' id='QQ2-36-1003'><span class='ptmr8t-'>Graphics</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>H.7.1</span> <a href='guideap8.html#full-credits-for-earthmap-texture' id='QQ2-36-1004'><span class='ptmr8t-'>Full credits for “earthmap”
+    texture</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>H.7.2</span> <a href='guideap8.html#license-for-the-jpl-planets-images' id='QQ2-36-1005'><span class='ptmr8t-'>License for the JPL planets
+    images</span></a></span><br />
+    <span class='ptmr8t-'>  </span><span class='subsectionToc'><span class='ptmr8t-'>H.7.3</span> <a href='guideap8.html#dss' id='QQ2-36-1006'><span class='ptmr8t-'>DSS</span></a></span><br />
+    <span class='likechapterToc'><a href='guideli2.html#bibliography' id='QQ2-37-1007'><span class='ptmr8t-'>Bibliography</span></a></span>
+  </div><!-- l. 196 -->
+  <p class='indent'></p><!-- l. 231 -->
+  <p class='indent'></p><!-- l. 231 -->
+  <p class='indent'></p><!-- l. 252 -->
+  <p class='indent'></p><!-- l. 270 -->
+  <p class='indent'></p><!-- l. 270 -->
+  <p class='indent'></p><!-- l. 302 -->
+  <p class='indent'></p><!-- l. 384 -->
+  <p class='noindent'><span class='next'>[<a href='guideli1.html' id='tailguide'>next</a>]</span></p>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 2 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech13.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html#tailguidepa3.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguidech12.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html#guidech12.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='chapterHead' id='plugins-an-introduction'><span class='titlemark'><span class='ptmr8t-'>12.</span></span> <a id='x17-25400012'></a><span class='ptmr8t-'>Plugins: An Introduction</span></h2><!-- l. 5 -->
+  <p class='noindent'><span class='ptmr8t-'>Starting with version
+  0.10.3, Stellarium’s packages have included a steadily growing
+  number of optional extensions called plug-ins which are presented
+  in the following chapters. All these plug-ins are “built-in” in
+  the standard Stellarium distribution and don’t need to be
+  downloaded separately.</span></p>
+  <h3 class='sectionHead' id='enabling-plugins'><span class='titlemark'><span class='ptmr8t-'>12.1</span></span> <a id='x17-25500012.1'></a><span class='ptmr8t-'>Enabling
+  plugins</span></h3><!-- l. 23 -->
+  <p class='noindent'><span class='ptmr8t-'>To enable a
+  plugin:</span></p><!-- l. 26 -->
+  <p class='indent'></p>
+  <dl class='enumerate-enumitem'>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>1.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Open
+    the </span><span class='ptmb8t-'>Configuration dialog
+    </span><span class='ptmr8t-'>(press </span><span class='fbox'><span class='pagd8t-'>F2</span></span> <span class='ptmr8t-'>or use the left tool bar button </span><span class='fbox'><img alt='PIC' height='14' src='Images//btd_config.png' width='14' /></span><span class='ptmr8t-'>)</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>2.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Select
+    the </span><span class='ptmb8t-'>Plugins </span><span class='ptmr8t-'>tab</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>3.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Select the
+    plugin you want to enable from the list</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>4.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Check
+    the </span><span class='ptmb8t-'>Load at startup
+    </span><span class='ptmr8t-'>option</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>5.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Restart
+    Stellarium</span></dd>
+  </dl><!-- l. 34 -->
+  <p class='noindent'><span class='ptmr8t-'>If the plugin has
+  configuration options, the </span><span class='ptmb8t-'>configuration </span><span class='ptmr8t-'>button will
+  be enabled when the plugin has been loaded and clicking it will
+  open the plugin’s configuration dialog. When you only just
+  activated loading of a plugin, you must restart Stellarium to
+  access the plugin’s configuration dialog. The plugin’s
+  configuration dialog is also available by right-clicking on the
+  respective plugin’s main button in the bottom button
+  bar.</span></p><!-- l. 43 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='data-for-plugins'><span class='titlemark'><span class='ptmr8t-'>12.2</span></span> <a id='x17-25600012.2'></a><span class='ptmr8t-'>Data for
+  plugins</span></h3><!-- l. 46 -->
+  <p class='noindent'><span class='ptmr8t-'>Some plugins contain
+  files with different data, e.g., catalogs. JSON is a typical
+  format for those files, and you can edit its contents manually.
+  Of course, each plugin has a specific format of data for its own
+  catalogs, and you should read the documentation for the plugin
+  before editing its catalog.</span></p><!-- l. 51 -->
+  <p class='indent'><span class='ptmr8t-'>You can read some common
+  instructions for editing catalogs of plugins below. In this
+  example we use file name </span><span class='ectt-1000'>catalog.json </span><span class='ptmr8t-'>for
+  identification of the catalog for a typical plugin.</span></p>
+  <!-- l. 55 -->
+  <p class='indent'><span class='ptmr8t-'>You can modify the
+  </span><span class='ectt-1000'>catalog.json </span><span class='ptmr8t-'>files manually using a text editor. </span><span class='ptmb8t-'>If you are using Windows, it is strongly recommended to
+  use an advanced text editor such as Notepad++</span><span class='footnote-mark'><a href='#fn1x13' id='fn1x13-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x17-256001f1'></a>
+  <span class='ptmb8t-'>to avoid problems with end-of-line
+  characters. </span><span class='ptmr8t-'>(It will also color the
+  JSON code and make it easier to read.)</span></p><!-- l. 62 -->
+  <p class='indent'><span class='ptmb8t-'>Warning</span><span class='ptmr8t-'>: Before editing
+  your </span><span class='ectt-1000'>catalog.json
+  </span><span class='ptmr8t-'>file, make a backup copy. Leaving out the
+  smallest detail (such as a comma or forgetting to close a curly
+  bracket) may prevent Stellarium from starting.</span></p>
+  <!-- l. 67 -->
+  <p class='indent'><span class='ptmr8t-'>As stated in
+  section </span><a href='guidech5.html#files-and-directories'><span class='ptmr8t-'>5</span>
+  <!-- tex4ht:ref: sec:FilesAndDirectories  --></a><span class='ptmr8t-'>, the path to the directory</span><span class='footnote-mark'><a href='#fn2x13' id='fn2x13-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x17-256002f2'></a>
+  <span class='ptmr8t-'>which contains </span><span class='ectt-1000'>catalog.json </span><span class='ptmr8t-'>file is
+  something like:</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Windows</span></dt>
+    <dd class='description'>
+      <!-- l. 74 -->
+      <p class='noindent'><span class='ptmr8t-'>C:\Users\</span><span class='ptmb8t-'>UserName</span><span class='ptmr8t-'>\AppData\Roaming\Stellarium\modules\</span><span class='ptmri8t-'>PluginName</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+     <span class='ptmb8t-'>macOS</span></dt>
+    <dd class='description'>
+      <!-- l. 76 -->
+      <p class='noindent'><span class='ptmb8t-'>HomeDirectory</span><span class='ptmr8t-'>/Library/Application
+      Support/Stellarium/modules/</span><span class='ptmri8t-'>PluginName</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>Linux and UNIX-like OS</span></dt>
+    <dd class='description'>
+      <!-- l. 78 -->
+      <p class='noindent'><span class='ptmr8t-'>~/.stellarium/modules/</span><span class='ptmri8t-'>PluginName</span></p>
+    </dd>
+  </dl>
+  <div class='footnotes'>
+    <!-- l. 59 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn1x13-bk' id='fn1x13'><sup class='textsuperscript'>1</sup></a></span> <a class='url' href='https://notepad-plus-plus.org/'><span class='ectt-0900'>https://notepad-plus-plus.org/</span></a></p>
+    <!-- l. 68 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn2x13-bk' id='fn2x13'><sup class='textsuperscript'>2</sup></a></span><span class='ptmr8t-x-x-90'>This is a hidden folder, so in order to find it
+    you may need to change your computer’s settings to display
+    hidden files and folders.</span></p>
+  </div><!-- l. 6 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech13.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html#tailguidepa3.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech12.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html#guidech12.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 6 -->
+  <p class='indent'><a id='tailguidech12.html'></a></p>
+</body>
+</html>

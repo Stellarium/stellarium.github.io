@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 2 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech11.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech9.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech9.html#tailguidech9.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguidech10.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#guidech10.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='chapterHead' id='surveys'><span class='titlemark'><span class='ptmr8t-'>10.</span></span> <a id='x14-23800010'></a><span class='ptmr8t-'>Surveys</span></h2><!-- l. 4 -->
+  <p class='noindent'><span class='ptmr8t-x-x-120'>Guillaume
+  Chéreau</span></p>
+  <h3 class='sectionHead' id='introduction1'><span class='titlemark'><span class='ptmr8t-'>10.1</span></span> <a id='x14-23900010.1'></a><span class='ptmr8t-'>Introduction</span></h3><!-- l. 10 -->
+  <p class='noindent'><span class='ptmr8t-'>A </span><span class='ptmri8t-'>sky survey </span><span class='ptmr8t-'>is a map of
+  the sky stored as a hierarchical set of a potentially large
+  number of smaller images (called tiles). The advantage compared
+  to a regular texture is that we need to render only the visible
+  tiles of a potentially gigantic image at the lowest resolution
+  needed. This is particularly interesting for rendering online
+  images that can be stored on a server, while the client only has
+  to download the parts he currently uses.</span></p><!-- l. 17 -->
+  <p class='indent'><span class='ptmr8t-'>Since version 0.18.0,
+  Stellarium added some preliminary support for loading and
+  rendering online surveys in the </span><span class='ptmri8t-'>Hierarchical Progressive Surveys </span><span class='ptmr8t-'>(HiPS) format, developed by the </span><span class='ptmri8t-'>International Virtual Observatory
+  Alliance</span><span class='ptmr8t-'>. A full description of the
+  format can be found on the IVOA website</span><span class='footnote-mark'><a href='#fn1x11' id='fn1x11-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x14-239001f1'></a><span class='ptmr8t-'>.</span></p><!-- l. 23 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='hipslist-file-and-default-surveys'><span class='titlemark'><span class='ptmr8t-'>10.2</span></span> <a id='x14-24000010.2'></a><span class='ptmr8t-'>Hipslist file and
+  default surveys</span></h3><!-- l. 26 -->
+  <p class='noindent'><span class='ptmr8t-'>Hipslist files are text
+  files used to describe catalogs of HiPS surveys. The full
+  specification is part of the HiPS format, and looks like
+  that:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x14-240001r1'></a></span><span style='color:#000000'><span class='ecit-0800'>#</span></span><span style='color:#000000'> <span class='ecit-0800'>Example</span></span><span style='color:#000000'> <span class='ecit-0800'>of</span></span><span style='color:#000000'> <span class='ecit-0800'>a</span></span><span style='color:#000000'> <span class='ecit-0800'>hipslist</span></span><span style='color:#000000'> <span class='ecit-0800'>file</span></span><span style='color:#000000'><span class='ecit-0800'>.</span></span>
+<span class='label'><a id='x14-240002r2'></a></span><span style='color:#000000'><span class='ecit-0800'>#</span></span><span style='color:#000000'> <span class='ecit-0800'>Date</span></span><span style='color:#000000'><span class='ecit-0800'>:</span></span><span style='color:#000000'> <span class='ecit-0800'>2018-03-19</span></span>
+<span class='label'><a id='x14-240003r3'></a></span>
+<span class='label'><a id='x14-240004r4'></a></span><span style='color:#000000'><span class='ectt-0800'>obs_title</span></span><span style='color:#000000'>         <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>callisto</span></span>
+<span class='label'><a id='x14-240005r5'></a></span><span style='color:#000000'><span class='ectt-0800'>hips_service_url</span></span><span style='color:#000000'>  <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>https</span></span><span style='color:#000000'><span class='ectt-0800'>://</span></span><span style='color:#000000'><span class='ectt-0800'>data</span></span><span style='color:#000000'><span class='ectt-0800'>.</span></span><span style='color:#000000'><span class='ectt-0800'>stellarium</span></span><span style='color:#000000'><span class='ectt-0800'>.</span></span><span style='color:#000000'><span class='ectt-0800'>org</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>surveys</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>callisto</span></span>
+<span class='label'><a id='x14-240006r6'></a></span><span style='color:#000000'><span class='ectt-0800'>hips_release_date</span></span><span style='color:#000000'> <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>2018-03-18</span></span><span style='color:#000000'><span class='ectt-0800'>T14</span></span><span style='color:#000000'><span class='ectt-0800'>:01</span></span><span style='color:#000000'><span class='ectt-0800'>Z</span></span>
+<span class='label'><a id='x14-240007r7'></a></span><span style='color:#000000'><span class='ectt-0800'>hips_status</span></span><span style='color:#000000'>       <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>public</span></span><span style='color:#000000'> <span class='ectt-0800'>mirror</span></span><span style='color:#000000'> <span class='ectt-0800'>clonableOnce</span></span>
+<span class='label'><a id='x14-240008r8'></a></span><span style='color:#000000'><span class='ectt-0800'>...</span></span>
+   
+<span class='label'><a id='x14-240009r9'></a></span></pre>
+<!-- l. 40 -->
+  <p class='indent'><span class='ptmr8t-'>Stellarium by default
+  tries to load HiPS from two sources:</span></p>
+  <ul class='itemize1'>
+    <li class='itemize'><a class='url' href='http://alasky.u-strasbg.fr/MocServer/query?*/P/*&amp;get=record'><span class='ectt-1000'>http://alasky.u-strasbg.fr/MocServer/query?*/P/*&amp;get=record</span></a><span class='ptmr8t-'>(deep
+      sky)</span></li>
+    <li class='itemize'><a class='url' href='https://data.stellarium.org/surveys/hipslist'><span class='ectt-1000'>https://data.stellarium.org/surveys/hipslist</span></a><span class='ptmr8t-'>(planets)</span></li>
+  </ul><!-- l. 45 -->
+  <p class='noindent'><span class='ptmr8t-'>This can be changed
+  with the </span><span class='ectt-1000'>sources
+  </span><span class='ptmr8t-'>entries in the </span><span class='ectt-1000'>[hips] </span><span class='ptmr8t-'>section of the
+  configuration file (see also section </span><a href='guideap4.html#hips'><span class='ptmr8t-'>D.1.30</span><!-- tex4ht:ref: sec:config.ini:hips  --></a><span class='ptmr8t-'>).
+  You can add your own private HiPS surveys by either running your
+  own (even machine-local) webserver, or just placing your files
+  into any directory and adding a </span><span class='ectt-1000'>file:// </span><span class='ptmr8t-'>URL:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x14-240010r1'></a></span><span style='color:#000000'><span class='ectt-0800'>[</span></span><span style='color:#000000'><span class='ectt-0800'>hips</span></span><span style='color:#000000'><span class='ectt-0800'>]</span></span>
+<span class='label'><a id='x14-240011r2'></a></span><span style='color:#000000'><span class='ectt-0800'>sources</span></span><span style='color:#000000'><span class='ectt-0800'>/1/</span></span><span style='color:#000000'><span class='ectt-0800'>url</span></span><span style='color:#000000'> <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>http</span></span><span style='color:#000000'><span class='ectt-0800'>://</span></span><span style='color:#000000'><span class='ectt-0800'>alasky</span></span><span style='color:#000000'><span class='ectt-0800'>.</span></span><span style='color:#000000'><span class='ectt-0800'>u</span></span><span style='color:#000000'><span class='ectt-0800'>-</span></span><span style='color:#000000'><span class='ectt-0800'>strasbg</span></span><span style='color:#000000'><span class='ectt-0800'>.</span></span><span style='color:#000000'><span class='ectt-0800'>fr</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>MocServer</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>query</span></span><span style='color:#000000'><span class='ectt-0800'>?*/</span></span><span style='color:#000000'><span class='ectt-0800'>P</span></span><span style='color:#000000'><span class='ectt-0800'>/*&amp;</span></span><span style='color:#000000'><span class='ectt-0800'>get</span></span><span style='color:#000000'><span class='ectt-0800'>=</span></span><span style='color:#000000'><span class='ectt-0800'>record</span></span>
+<span class='label'><a id='x14-240012r3'></a></span><span style='color:#000000'><span class='ectt-0800'>sources</span></span><span style='color:#000000'><span class='ectt-0800'>/2/</span></span><span style='color:#000000'><span class='ectt-0800'>url</span></span><span style='color:#000000'> <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>https</span></span><span style='color:#000000'><span class='ectt-0800'>://</span></span><span style='color:#000000'><span class='ectt-0800'>data</span></span><span style='color:#000000'><span class='ectt-0800'>.</span></span><span style='color:#000000'><span class='ectt-0800'>stellarium</span></span><span style='color:#000000'><span class='ectt-0800'>.</span></span><span style='color:#000000'><span class='ectt-0800'>org</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>surveys</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>hipslist</span></span>
+<span class='label'><a id='x14-240013r4'></a></span><span style='color:#000000'><span class='ectt-0800'>sources</span></span><span style='color:#000000'><span class='ectt-0800'>/3/</span></span><span style='color:#000000'><span class='ectt-0800'>url</span></span><span style='color:#000000'> <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>http</span></span><span style='color:#000000'><span class='ectt-0800'>://</span></span><span style='color:#000000'><span class='ectt-0800'>localhost</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>Stellarium</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>hips</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>hipslist</span></span>
+<span class='label'><a id='x14-240014r5'></a></span><span style='color:#000000'><span class='ectt-0800'>sources</span></span><span style='color:#000000'><span class='ectt-0800'>/4/</span></span><span style='color:#000000'><span class='ectt-0800'>url</span></span><span style='color:#000000'> <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>file</span></span><span style='color:#000000'><span class='ectt-0800'>:///</span></span><span style='color:#000000'><span class='ectt-0800'>D</span></span><span style='color:#000000'><span class='ectt-0800'>:/</span></span><span style='color:#000000'><span class='ectt-0800'>Stellarium</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>hips</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>hipslist</span></span>
+<span class='label'><a id='x14-240015r6'></a></span><span style='color:#000000'><span class='ectt-0800'>sources</span></span><span style='color:#000000'><span class='ectt-0800'>/</span></span><span style='color:#000000'><span class='ectt-0800'>size</span></span><span style='color:#000000'>  <span class='ectt-0800'>=</span></span><span style='color:#000000'> <span class='ectt-0800'>4</span></span>
+   
+<span class='label'><a id='x14-240016r7'></a></span></pre>
+<!-- l. 59 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='finetuning-hips-surveys'><span class='titlemark'><span class='ptmr8t-'>10.2.1</span></span> <a id='x14-24100010.2.1'></a><span class='ptmr8t-'>Finetuning HiPS
+  surveys</span></h4><!-- l. 60 -->
+  <p class='noindent'><span class='ptmr8t-'>Sometimes it is useful
+  to alter the rendering of sky HiPS surveys. The
+  </span><span class='ptmri8t-'>layer appearance </span><span class='ptmr8t-'>controls </span><span class='marginpar'><span class='ptmr8t-'>v 26.3</span></span> <span class='ptmr8t-'>allow users
+  to adjust gamma, saturation, contrast, brightness, opacity, and
+  the displayed color channel for each sky survey layer. Opacity is
+  especially useful when displaying more than one survey at the
+  same time, or when combining monochrome surveys in different
+  color channels.</span></p><!-- l. 67 -->
+  <p class='indent'><span class='ptmr8t-'>Users can also invert the
+  colors of a layer, which can be helpful for surveys or historical
+  sky maps with a bright background. Optionally, atmospheric
+  extinction can be applied to sky HiPS layers, making optical
+  color surveys appear more photo-like when shown together with a
+  foreground landscape. The layer appearance controls do not apply
+  to planetary HiPS textures.</span></p><!-- l. 74 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='solar-system-hips-survey'><span class='titlemark'><span class='ptmr8t-'>10.3</span></span> <a id='x14-24200010.3'></a><span class='ptmr8t-'>Solar system HiPS
+  survey</span></h3><!-- l. 76 -->
+  <p class='noindent'><span class='ptmr8t-'>Though not specified in
+  the HiPS standard, Stellarium recognises HiPS surveys
+  representing planet textures, as opposed to sky surveys. If
+  the </span><span class='ectt-1000'>obs_frame </span><span class='ptmr8t-'>property of a survey is set to the name of a planet or
+  other solar system body, Stellarium will render it in place of
+  the default texture used for the body.</span></p><!-- l. 83 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='digitized-sky-survey-toast-survey'><span class='titlemark'><span class='ptmr8t-'>10.4</span></span> <a id='x14-24300010.4'></a><span class='ptmr8t-'>Digitized Sky Survey 2
+  (TOAST Survey)</span></h3><!-- l. 84 -->
+  <p class='noindent'><span class='ptmr8t-x-x-120'>Georg Zotti,
+  Alexander Wolf</span></p><!-- l. 87 -->
+  <p class='indent'><span class='ptmr8t-'>The older way to provide
+  a tessellated all-sky survey uses the TOAST
+  encoding</span><span class='footnote-mark'><a href='#fn2x11' id='fn2x11-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x14-243001f2'></a><span class='ptmr8t-'>. Stellarium provides
+  access to the Digitized Sky Survey 2, a combination of
+  high-resolution scans of red- and blue-sensitive photographic
+  plates taken in 1983–2006 at Palomar Observatory and the
+  Anglo-Australian Observatory.</span><span class='footnote-mark'><a href='#fn3x11' id='fn3x11-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x14-243002f3'></a></p>
+  <!-- l. 96 -->
+  <p class='indent'><span class='ptmr8t-'>To enable access to the
+  DSS layer, see section </span><a href='guidech4.html#the-extras-tab'><span class='ptmr8t-'>4.3.3</span>
+  <!-- tex4ht:ref: sec:gui:configuration:extras  --></a> <span class='ptmr8t-'>and enable the DSS button. Then just press that DSS
+  button in the lower button bar, wait a moment, zoom in and
+  enjoy!</span></p>
+  <h4 class='subsectionHead' id='local-installation'><span class='titlemark'><span class='ptmr8t-'>10.4.1</span></span> <a id='x14-24400010.4.1'></a><span class='ptmr8t-'>Local
+  Installation</span></h4><!-- l. 103 -->
+  <p class='noindent'><span class='ptmr8t-'>This display normally
+  requires access to the Internet. However, in some situations like
+  frequent and extensive use in fixed observatories, or use in the
+  field when Internet connection is not possible, you can download
+  all image tiles to your local harddisk for local use. Please be
+  considerate, don’t waste bandwidth, and do this only if you
+  really need it.</span></p><!-- l. 109 -->
+  <p class='indent'><span class='ptmr8t-'>The images are stored in
+  subdirectories that increase in size and number of files (see
+  Table </span><a href='#-number-of-files-and-storage-requirements-for-local-dss-toast-installation'><span class='ptmr8t-'>10.1</span>
+  <!-- tex4ht:ref: tab:TOAST:levels  --></a><span class='ptmr8t-'>).
+  Zooming in loads the next level if available.</span></p>
+  <div class='table'>
+    <!-- l. 112 -->
+    <p class='indent' id='-number-of-files-and-storage-requirements-for-local-dss-toast-installation'><a id='x14-244001r1'></a></p>
+    <figure class='float'>
+      <div class='tabular'>
+        <table class='tabular' id='TBL-30'>
+          <colgroup id='TBL-30-1g'>
+            <col id='TBL-30-1' />
+            <col id='TBL-30-2' />
+            <col id='TBL-30-3' />
+          </colgroup>
+          <colgroup id='TBL-30-4g'>
+            <col id='TBL-30-4' />
+            <col id='TBL-30-5' />
+            <col id='TBL-30-6' />
+          </colgroup>
+          <colgroup id='TBL-30-7g'>
+            <col id='TBL-30-7' />
+            <col id='TBL-30-8' />
+            <col id='TBL-30-9' />
+          </colgroup>
+          <tr id='TBL-30-1-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-30-1-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>Level</span></td>
+            <td class='td11' id='TBL-30-1-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>No of files</span></td>
+            <td class='td11' id='TBL-30-1-3' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>Filespace (kB)</span></td>
+            <td class='td11' id='TBL-30-1-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>Level</span></td>
+            <td class='td11' id='TBL-30-1-5' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>No of files</span></td>
+            <td class='td11' id='TBL-30-1-6' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>Filespace (kB)</span></td>
+            <td class='td11' id='TBL-30-1-7' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>Level</span></td>
+            <td class='td11' id='TBL-30-1-8' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>No of files</span></td>
+            <td class='td11' id='TBL-30-1-9' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>Filespace (kB)</span></td>
+          </tr>
+          <tr class='hline' style='border-top:1px solid #000'>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+          </tr>
+          <tr id='TBL-30-2-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-30-2-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>0</span></td>
+            <td class='td11' id='TBL-30-2-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>1</span></td>
+            <td class='td11' id='TBL-30-2-3' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>32</span></td>
+            <td class='td11' id='TBL-30-2-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>4</span></td>
+            <td class='td11' id='TBL-30-2-5' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>256</span></td>
+            <td class='td11' id='TBL-30-2-6' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>7.172</span></td>
+            <td class='td11' id='TBL-30-2-7' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>8</span></td>
+            <td class='td11' id='TBL-30-2-8' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>65.536</span></td>
+            <td class='td11' id='TBL-30-2-9' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>1.661.808</span></td>
+          </tr>
+          <tr id='TBL-30-3-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-30-3-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>1</span></td>
+            <td class='td11' id='TBL-30-3-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>4</span></td>
+            <td class='td11' id='TBL-30-3-3' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>124</span></td>
+            <td class='td11' id='TBL-30-3-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>5</span></td>
+            <td class='td11' id='TBL-30-3-5' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>1.024</span></td>
+            <td class='td11' id='TBL-30-3-6' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>27.920</span></td>
+            <td class='td11' id='TBL-30-3-7' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>9</span></td>
+            <td class='td11' id='TBL-30-3-8' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>262.144</span></td>
+            <td class='td11' id='TBL-30-3-9' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>6.119.092</span></td>
+          </tr>
+          <tr id='TBL-30-4-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-30-4-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>2</span></td>
+            <td class='td11' id='TBL-30-4-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>16</span></td>
+            <td class='td11' id='TBL-30-4-3' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>472</span></td>
+            <td class='td11' id='TBL-30-4-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>6</span></td>
+            <td class='td11' id='TBL-30-4-5' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>4.096</span></td>
+            <td class='td11' id='TBL-30-4-6' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>109.628</span></td>
+            <td class='td11' id='TBL-30-4-7' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>10</span></td>
+            <td class='td11' id='TBL-30-4-8' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>1.048.576</span></td>
+            <td class='td11' id='TBL-30-4-9' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>20.250.216</span></td>
+          </tr>
+          <tr id='TBL-30-5-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-30-5-1' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>3</span></td>
+            <td class='td11' id='TBL-30-5-2' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>64</span></td>
+            <td class='td11' id='TBL-30-5-3' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>1.820</span></td>
+            <td class='td11' id='TBL-30-5-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>7</span></td>
+            <td class='td11' id='TBL-30-5-5' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>16.384</span></td>
+            <td class='td11' id='TBL-30-5-6' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>429.800</span></td>
+            <td class='td11' id='TBL-30-5-7' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>11</span></td>
+            <td class='td11' id='TBL-30-5-8' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>4.194.305</span></td>
+            <td class='td11' id='TBL-30-5-9' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-x-x-80'>83.583.724</span></td>
+          </tr>
+        </table>
+      </div>
+      <figcaption class='caption'>
+        <span class='id'>Table 10.1: </span><span class='content'>Number of files and storage requirements for
+        local DSS TOAST installation</span>
+      </figcaption><!-- tex4ht:label?: x14-244001r1  -->
+    </figure>
+  </div><!-- l. 127 -->
+  <p class='indent'><span class='ptmr8t-'>For partial downloads,
+  you can limit the maximally used level (e.g. 9 or 10). The
+  difference from level 10 to 11 is really hardly noticeable, yet
+  level 11 contains almost 75% of all data. On a small system like
+  Raspberry Pi 3, you may run into troubles with too little texture
+  memory when level is more than 7.</span></p><!-- l. 133 -->
+  <p class='indent'><span class='ptmr8t-'>Another issue: the level
+  11 subdirectory holds over 4 million files. Windows
+  </span><span class='pagd8t-'>Explorer </span><span class='ptmr8t-'>is
+  not optimized to open and display this number of files and will
+  take a long time to open. Just unpack this archive, but don’t
+  access the folder with </span><span class='pagd8t-'>Explorer</span><span class='ptmr8t-'>.</span></p>
+  <!-- l. 138 -->
+  <p class='indent'><span class='ptmr8t-'>If all that does not
+  discourage you, you can download the archives at</span> <a class='url' href='https://dss.stellarium.org/offline/'><span class='ectt-1000'>https://dss.stellarium.org/offline/</span></a><span class='ptmr8t-'>.</span></p><!-- l. 141 -->
+  <p class='indent'><span class='ptmr8t-'>Then add a few entries to
+  the </span><span class='ectt-1000'>[astro] </span><span class='ptmr8t-'>section in Stellarium’s </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>. On Windows,
+  if you have a harddisk </span><span class='ectt-1000'>T:
+  </span><span class='ptmr8t-'>with path </span><span class='ectt-1000'>T:\StelDSS </span><span class='ptmr8t-'>that contains
+  the unpacked image subdirectories 0, 1, 2, …, 10, the section may
+  look like</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x14-244002r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>astro</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x14-244003r2'></a></span><span style='color:#000000'><span class='ectt-1000'>toast_survey_directory</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>StelDSS</span></span>
+<span class='label'><a id='x14-244004r3'></a></span><span style='color:#000000'><span class='ectt-1000'>toast_survey_host</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>T</span></span><span style='color:#000000'><span class='ectt-1000'>:/</span></span>
+<span class='label'><a id='x14-244005r4'></a></span><span style='color:#000000'><span class='ectt-1000'>toast_survey_levels</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>10</span></span>
+   
+<span class='label'><a id='x14-244006r5'></a></span></pre>
+<!-- l. 151 -->
+  <p class='indent'><span class='ptmr8t-'>On Linux, with the files
+  stored in </span><span class='ectt-1000'>/usr/local/share/Stellarium/StelDSS</span><span class='ptmr8t-'>,
+  the same section could look like</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x14-244007r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>astro</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x14-244008r2'></a></span><span style='color:#000000'><span class='ectt-1000'>toast_survey_directory</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>usr</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>local</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>share</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>Stellarium</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>StelDSS</span></span>
+<span class='label'><a id='x14-244009r3'></a></span><span style='color:#000000'><span class='ectt-1000'>toast_survey_host</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>/</span></span>
+<span class='label'><a id='x14-244010r4'></a></span><span style='color:#000000'><span class='ectt-1000'>toast_survey_levels</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>10</span></span>
+   
+<span class='label'><a id='x14-244011r5'></a></span></pre>
+  <div class='footnotes'>
+    <!-- l. 20 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn1x11-bk' id='fn1x11'><sup class='textsuperscript'>1</sup></a></span> <a class='url' href='https://www.ivoa.net/documents/HiPS/20170519/REC-HIPS-1.0-20170519.pdf'><span class='ectt-0900'>https://www.ivoa.net/documents/HiPS/20170519/REC-HIPS-1.0-20170519.pdf</span></a></p><!-- l. 88 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn2x11-bk' id='fn2x11'><sup class='textsuperscript'>2</sup></a></span><span class='ptmr8t-x-x-90'>Please see</span> <a class='url' href='http://montage.ipac.caltech.edu/docs/WWT/'><span class='ectt-0900'>http://montage.ipac.caltech.edu/docs/WWT/</span></a><span class='ptmr8t-x-x-90'>for
+    details</span></p><!-- l. 93 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn3x11-bk' id='fn3x11'><sup class='textsuperscript'>3</sup></a></span><span class='ptmr8t-x-x-90'>The original data are available at</span>
+    <a class='url' href='https://archive.stsci.edu/cgi-bin/dss_form'><span class='ectt-0900'>https://archive.stsci.edu/cgi-bin/dss_form</span></a><span class='ptmr8t-x-x-90'>.</span></p>
+  </div><!-- l. 2 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech11.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech9.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech9.html#tailguidech9.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech10.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#guidech10.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 2 -->
+  <p class='indent'><a id='tailguidech10.html'></a></p>
+</body>
+</html>

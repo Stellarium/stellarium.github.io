@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 252 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech12.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech11.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech11.html#tailguidech11.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguidepa3.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guide.html#guidepa3.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h1 class='partHead' id='extending-stellarium'><span class='titlemark'><span class='ptmr8t-'>Part III</span><br /></span><a id='x16-253000III'></a><span class='ptmr8t-'>Extending
+  Stellarium</span></h1>
+  <div class='chapterTOCS'>
+    <span class='chapterToc'><span class='ptmr8t-'>12</span>
+    <a href='guidech12.html#plugins-an-introduction'><span class='ptmr8t-'>Plugins: An Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>12.1</span> <a href='guidech12.html#enabling-plugins'><span class='ptmr8t-'>Enabling
+    plugins</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>12.2</span> <a href='guidech12.html#data-for-plugins'><span class='ptmr8t-'>Data for
+    plugins</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>13</span>
+    <a href='guidech13.html#interface-extensions'><span class='ptmr8t-'>Interface Extensions</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.1</span> <a href='guidech13.html#angle-measure-plugin'><span class='ptmr8t-'>Angle
+    Measure Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.2</span> <a href='guidech13.html#equation-of-time-plugin'><span class='ptmr8t-'>Equation
+    of Time Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.3</span> <a href='guidech13.html#pointer-coordinates-plugin'><span class='ptmr8t-'>Pointer
+    Coordinates Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.4</span> <a href='guidech13.html#time-navigator-plugin'><span class='ptmr8t-'>Time
+    Navigator Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.5</span> <a href='guidech13.html#object-visibility-plugin'><span class='ptmr8t-'>Object
+    Visibility Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.6</span> <a href='guidech13.html#text-user-interface-plugin'><span class='ptmr8t-'>Text User
+    Interface Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.7</span> <a href='guidech13.html#remote-control-plugin'><span class='ptmr8t-'>Remote
+    Control Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.8</span> <a href='guidech13.html#remote-sync-plugin'><span class='ptmr8t-'>Remote
+    Sync Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.9</span> <a href='guidech13.html#onlinequeries-plugin'><span class='ptmr8t-'>OnlineQueries Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.10</span> <a href='guidech13.html#sky-culture-maker-plugin'><span class='ptmr8t-'>Sky
+    Culture Maker Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.11</span> <a href='guidech13.html#solar-system-editor-plugin'><span class='ptmr8t-'>Solar
+    System Editor Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.12</span> <a href='guidech13.html#nebula-textures-plugin'><span class='ptmr8t-'>Nebula
+    Textures Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>13.13</span> <a href='guidech13.html#calendars-plugin'><span class='ptmr8t-'>Calendars Plugin</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>14</span>
+    <a href='guidech14.html#object-catalog-plugins'><span class='ptmr8t-'>Object Catalog Plugins</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.1</span> <a href='guidech14.html#bright-novae-plugin'><span class='ptmr8t-'>Bright
+    Novae Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.2</span> <a href='guidech14.html#historical-supernovae-plugin'><span class='ptmr8t-'>Historical Supernovae Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.3</span> <a href='guidech14.html#exoplanets-plugin'><span class='ptmr8t-'>Exoplanets Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.4</span> <a href='guidech14.html#pulsars-plugin'><span class='ptmr8t-'>Pulsars
+    Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.5</span> <a href='guidech14.html#quasars-plugin'><span class='ptmr8t-'>Quasars
+    Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.6</span> <a href='guidech14.html#meteor-showers-plugin'><span class='ptmr8t-'>Meteor
+    Showers Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.7</span> <a href='guidech14.html#navigational-stars-plugin'><span class='ptmr8t-'>Navigational Stars Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.8</span> <a href='guidech14.html#satellites-plugin'><span class='ptmr8t-'>Satellites Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>14.9</span> <a href='guidech14.html#archaeolines-plugin'><span class='ptmr8t-'>ArchaeoLines Plugin</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>15</span>
+    <a href='guidech15.html#sceneryd-d-landscapes'><span class='ptmr8t-'>Scenery3d – 3D Landscapes</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.1</span> <a href='guidech15.html#introduction6'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.2</span> <a href='guidech15.html#usage'><span class='ptmr8t-'>Usage</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.3</span> <a href='guidech15.html#hardware-requirements-performance'><span class='ptmr8t-'>Hardware
+    Requirements &amp; Performance</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.4</span> <a href='guidech15.html#model-configuration'><span class='ptmr8t-'>Model
+    Configuration</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.5</span> <a href='guidech15.html#predefined-views'><span class='ptmr8t-'>Predefined views</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.6</span> <a href='guidech15.html#example1'><span class='ptmr8t-'>Example</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>15.7</span> <a href='guidech15.html#limitations'><span class='ptmr8t-'>Limitations</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='likesectionToc'><a href='guidech15.html#authors-and-acknowledgements'><span class='ptmr8t-'>Authors
+    and Acknowledgements</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>16</span>
+    <a href='guidech16.html#stellarium-at-the-telescope'><span class='ptmr8t-'>Stellarium at the Telescope</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>16.1</span> <a href='guidech16.html#oculars-plugin'><span class='ptmr8t-'>Oculars
+    Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>16.2</span> <a href='guidech16.html#telescopecontrol-plugin'><span class='ptmr8t-'>TelescopeControl Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>16.3</span> <a href='guidech16.html#observability-plugin'><span class='ptmr8t-'>Observability Plugin</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>16.4</span> <a href='guidech16.html#mosaic-camera-plugin'><span class='ptmr8t-'>Mosaic
+    Camera Plugin</span></a></span><br />
+    <span class='chapterToc'><span class='ptmr8t-'>17</span>
+    <a href='guidech17.html#scripting2'><span class='ptmr8t-'>Scripting</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.1</span> <a href='guidech17.html#introduction8'><span class='ptmr8t-'>Introduction</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.2</span> <a href='guidech17.html#the-script-console'><span class='ptmr8t-'>The
+    Script Console</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.3</span> <a href='guidech17.html#includes'><span class='ptmr8t-'>Includes</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.4</span> <a href='guidech17.html#minimal-scripts'><span class='ptmr8t-'>Minimal
+    Scripts</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.5</span> <a href='guidech17.html#light-pollution1'><span class='ptmr8t-'>Light
+    Pollution</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.6</span> <a href='guidech17.html#critical-scripting-differences-introduced-with-version-'><span class='ptmr8t-'>Critical
+    Scripting Differences introduced with version
+    1.0</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.7</span> <a href='guidech17.html#example-retrograde-motion-of-mars'><span class='ptmr8t-'>Example:
+    Retrograde motion of Mars</span></a></span><br />
+    <span class='ptmr8t-'> </span><span class='sectionToc'><span class='ptmr8t-'>17.8</span> <a href='guidech17.html#more-examples'><span class='ptmr8t-'>More
+    Examples</span></a></span>
+  </div><!-- l. 270 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech12.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech11.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech11.html#tailguidech11.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa3.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guide.html#guidepa3.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 270 -->
+  <p class='indent'><a id='tailguidepa3.html'></a></p>
+</body>
+</html>

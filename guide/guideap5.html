@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 8 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guideap6.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guideap4.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guideap4.html#tailguideap4.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguideap5.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa5.html#guideap5.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='appendixHead' id='planetary-nomenclature'><span class='titlemark'><span class='ptmr8t-'>E.</span></span> <a id='x33-762000E'></a><span class='ptmr8t-'>Planetary nomenclature</span></h2><!-- l. 11 -->
+  <p class='noindent'><span class='ptmr8t-'>Planetary nomenclature,
+  like terrestrial nomenclature, is a system of uniquely
+  identifying features on the surface of a planet or natural
+  satellite so that the features can be easily located, described,
+  and discussed. Since the invention of the telescope, astronomers
+  have given names to the surface features they have discerned,
+  especially on the Moon and Mars. To standardize planetary
+  nomenclature, the International Astronomical Union (IAU) was
+  assigned in 1919 the task of selecting official names for
+  features on solar system bodies</span><span class='footnote-mark'><a href='#fn40x29' id='fn40x29-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x33-762001f1'></a><span class='ptmr8t-'>.</span></p>
+  <figure class='figure' id='-feature-nomenclature-of-the-moon'>
+    <a id='x33-762002r1'></a> <!-- l. 21 -->
+    <p class='noindent'><img alt='PIC' height='245' src='Images//stellarium-nomenclature.jpg' width='443' /></p>
+    <figcaption class='caption'>
+      <span class='id'>Figure E.1: </span><span class='content'>Feature nomenclature of the Moon.</span>
+    </figcaption><!-- tex4ht:label?: x33-762002r1  -->
+  </figure><!-- l. 26 -->
+  <p class='indent'><span class='ptmr8t-'>Since version 0.17.0
+  Stellarium supports planetary nomenclature, which allows using
+  the planetarium for educational and informative purposes on the
+  one hand, and as tool for recognition and targeting of the
+  planetary features for advanced amateurs on the other hand,
+  avoiding the need for additional cartographic software in the
+  field.</span></p><!-- l. 31 -->
+  <p class='indent'><span class='ptmr8t-'>All planetary
+  nomenclature items are stored in a dedicated internal format, and
+  all names are translatable to provide better understanding of
+  those names by average users and newbies – for example in schools
+  or universities. Of course all nomenclature items are available
+  for finding in the Search Tool after enabling the display of
+  nomenclature (this feature is rather costly in terms of computing
+  power and therefore is by default disabled in the
+  GUI).</span></p><!-- l. 41 -->
+  <p class='indent'><span class='ptmri8t-'>The information in
+  sections</span> <a href='#how-names-are-approved-by-the-iau'><span class='ptmri8t-'>E.3</span>
+  <!-- tex4ht:ref: sec:Nomenclature:ApprovingNames  --></a><span class='ptmri8t-'>–</span><a href='#descriptor-terms-feature-types'><span class='ptmri8t-'>E.6</span><!-- tex4ht:ref: sec:Nomenclature:DescriptorTerms  --></a><span class='ptmri8t-'>,
+  included here for reference, has been taken from the “Gazetteer
+  of Planetary Nomenclature” website by the International
+  Astronomical Union (IAU) Working Group for Planetary System
+  Nomenclature (WGPSN)</span><span class='footnote-mark'><a href='#fn40x29'><sup class='textsuperscript'>2</sup></a></span><a id='x33-762003f2'></a><span class='ptmr8t-'>.</span></p>
+  <h3 class='sectionHead' id='format-of-nomenclature-data-file'><span class='titlemark'><span class='ptmr8t-'>E.1</span></span> <a id='x33-763000E.1'></a><span class='ptmr8t-'>Format of nomenclature
+  data file</span></h3><!-- l. 46 -->
+  <p class='noindent'><span class='ptmr8t-'>File
+  </span><span class='ectt-1000'>data/nomenclature.fab </span><span class='ptmr8t-'>is a plain text file in UTF-8 encoding and has a very
+  simple data format:</span></p>
+  <ul class='itemize1'>
+    <li class='itemize'><span class='ptmr8t-'>One item per
+      line;</span></li>
+    <li class='itemize'><span class='ptmr8t-'>Each item contains
+      seven elements with white space (“space” or “tab” character)
+      as delimiter.</span></li>
+  </ul><!-- l. 51 -->
+  <p class='noindent'><span class='ptmr8t-'>File
+  </span><span class='ectt-1000'>data/nomenclature.dat </span><span class='ptmr8t-'>is a zipped </span><span class='ectt-1000'>data/nomenclature.fab </span><span class='ptmr8t-'>file and used to minimize time of loading the data and
+  reduce size of the installation package.</span></p>
+  <div class='center'>
+    <!-- l. 53 -->
+    <p class='noindent'></p>
+    <table class='tabular' id='TBL-222'>
+      <colgroup id='TBL-222-1g'>
+        <col id='TBL-222-1' />
+      </colgroup>
+      <colgroup id='TBL-222-2g'>
+        <col id='TBL-222-2' />
+      </colgroup>
+      <colgroup id='TBL-222-3g'>
+        <col id='TBL-222-3' />
+      </colgroup>
+      <tr id='TBL-222-1-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-222-1-1' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Item</span></td>
+        <td class='td11' id='TBL-222-1-2' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Type</span></td>
+        <td class='td11' id='TBL-222-1-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 63 -->
+          <p class='noindent'><span class='ptmri8t-'>Comment</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-222-2-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-222-2-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>planet
+        name</span></td>
+        <td class='td11' id='TBL-222-2-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-222-2-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 63 -->
+          <p class='noindent'><span class='ptmr8t-'>English name of
+          the planet, moon or minor body carrying the named
+          feature</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-222-3-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-222-3-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>ID of
+        planetary feature</span></td>
+        <td class='td11' id='TBL-222-3-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>integer</span></td>
+        <td class='td11' id='TBL-222-3-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 63 -->
+          <p class='noindent'><span class='ptmr8t-'>unique integer,
+          equal to Feature ID obtained from Gazetteer of Planetary
+          Nomenclature</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-222-4-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-222-4-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>translatable name of planetary
+        feature</span></td>
+        <td class='td11' id='TBL-222-4-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-222-4-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 63 -->
+          <p class='noindent'><span class='ptmr8t-'>English name,
+          containing context data for translators</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-222-5-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-222-5-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>type of
+        planetary feature</span></td>
+        <td class='td11' id='TBL-222-5-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>string</span></td>
+        <td class='td11' id='TBL-222-5-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 63 -->
+          <p class='noindent'><span class='ptmr8t-'>2-char code
+          (see </span><span class='ptmri8t-'>designation
+          </span><span class='ptmr8t-'>column in table in section</span>
+          <a href='#descriptor-terms-feature-types'><span class='ptmr8t-'>E.6</span>
+          <!-- tex4ht:ref: sec:Nomenclature:DescriptorTerms  --></a><span class='ptmr8t-'>)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-222-6-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-222-6-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>center
+        latitude of planetary feature</span></td>
+        <td class='td11' id='TBL-222-6-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-222-6-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 63 -->
+          <p class='noindent'><span class='ptmr8t-'>decimal
+          degrees</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-222-7-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-222-7-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>center
+        longitude of planetary feature</span></td>
+        <td class='td11' id='TBL-222-7-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-222-7-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 63 -->
+          <p class='noindent'><span class='ptmr8t-'>decimal
+          degrees</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-222-8-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-222-8-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>size of
+        planetary feature</span></td>
+        <td class='td11' id='TBL-222-8-2' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>float</span></td>
+        <td class='td11' id='TBL-222-8-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 63 -->
+          <p class='noindent'><span class='ptmr8t-'>kilometers</span></p>
+        </td>
+      </tr>
+      
+    </table>
+  </div><!-- l. 66 -->
+  <p class='noindent'><span class='ptmr8t-'>Example:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x33-763001r1'></a></span><span style='color:#000000'><span class='ectt-1000'>Vesta</span></span><span style='color:#000000'> <span class='ectt-1000'>15201</span></span><span style='color:#000000'> <span class='ectt-1000'>_</span></span><span style='color:#000000'><span class='ectt-1000'>(</span></span><span style='color:#000000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>Caesonia</span></span><span style='color:#000000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>,</span></span><span style='color:#000000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>crater</span></span><span style='color:#000000'><span class='ectt-1000'>"</span></span><span style='color:#000000'><span class='ectt-1000'>)</span></span><span style='color:#000000'> <span class='ectt-1000'>AA</span></span><span style='color:#000000'> <span class='ectt-1000'>31.20117</span></span><span style='color:#000000'> <span class='ectt-1000'>249.93457</span></span><span style='color:#000000'> <span class='ectt-1000'>104.23</span></span>
+   
+<span class='label'><a id='x33-763002r2'></a></span></pre>
+<!-- l. 71 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='planetary-coordinate-systems'><span class='titlemark'><span class='ptmr8t-'>E.2</span></span> <a id='x33-764000E.2'></a><span class='ptmr8t-'>Planetary Coordinate
+  Systems</span></h3><!-- l. 74 -->
+  <p class='noindent'><span class='ptmr8t-'>When we observe the
+  Moon or another planet from Earth (or actually from anywhere), we
+  can see only about half of the surface of the spheroid body at
+  any time. Foreshortening further prevents us from observing
+  surface features along the planet’s visible limb. Therefore it is
+  important to know the coordinates of the center of the apparent
+  disk, given by the </span><span class='ptmri8t-'>central
+  meridian </span><span class='ptmr8t-'>and latitude. In addition,
+  we can also compute the </span><span class='ptmri8t-'>subsolar
+  point</span><span class='ptmr8t-'>, where the sun is visible in
+  the zenith, and which provides the center of the illuminated
+  hemisphere. This is not the center of the visible disk! A part of
+  the illuminated hemisphere is generally on the far side of the
+  planet.</span></p><!-- l. 86 -->
+  <p class='indent'><span class='ptmr8t-'>The north pole of the
+  planets is the pole of rotation directed towards the north of the
+  invariable plane (near the ecliptic) of the Solar system. Most
+  planets are rotating in the same sense as they are moving around
+  the sun. This is called </span><span class='ptmri8t-'>prograde</span><span class='ptmr8t-'>. Seen from the
+  north side of the ecliptic, they rotate counterclockwise. Only a
+  few objects, most notable Venus, are rotating clockwise,
+  i.e., </span><span class='ptmri8t-'>retrograde</span><span class='ptmr8t-'>.</span></p><!-- l. 95 -->
+  <p class='indent'><span class='ptmr8t-'>For historical reasons,
+  there are several ways to count longitudes. Just like the
+  terrestrial zero meridian has been defined as that one running
+  through Greenwich observatory</span><span class='footnote-mark'><a href='#fn40x29'><sup class='textsuperscript'>3</sup></a></span><a id='x33-764001f3'></a><span class='ptmr8t-'>, the zero meridian on
+  rocky bodies like the Moon or Mars is usually defined by some
+  surface feature like a small crater. For the gas planets, the
+  rotation of the magnetic field is usually given to define the
+  central meridian. Starting from this central meridian, we can
+  count longitudes in both directions. For the Moon, which shows
+  always (almost, see</span> <a href='guidech18.html#planet-coordinates'><span class='ptmr8t-'>18.2.6</span><!-- tex4ht:ref: sec:Concepts:PlanetCoordinates  --></a><span class='ptmr8t-'>)
+  the same side towards Earth, we count western and eastern
+  longitudes from the central meridian towards the trailing or
+  leading edge of its daily motion, respectively. (Seeing the Moon
+  through an unguided telescope, we first see the eastern
+  longitudes from </span><span class='zptmcm7y-'>≈</span><span class='zptmcm7t-'>90</span><sup><span class='zptmcm7y-x-x-74'>∘</span></sup><span class='ptmr8t-'>to
+  </span><span class='zptmcm7t-'>0</span><sup><span class='zptmcm7y-x-x-74'>∘</span></sup><span class='ptmr8t-'>, then the
+  western longitudes from </span><span class='zptmcm7t-'>0</span><sup><span class='zptmcm7y-x-x-74'>∘</span></sup><span class='ptmr8t-'>to
+  </span><span class='zptmcm7y-'>≈</span><span class='zptmcm7t-'>90</span><sup><span class='zptmcm7y-x-x-74'>∘</span></sup><span class='ptmr8t-'>.)
+  Alternatively we can count the western longitudes as negative.
+  The counting continues to the (invisible) far side of the Moon
+  where one meridian has an Eastern longitude of
+  </span><span class='zptmcm7t-'>+180</span><sup><span class='zptmcm7y-x-x-74'>∘</span></sup><span class='zptmcm7t-'>=
+  </span><span class='zptmcm7y-'>−</span><span class='zptmcm7t-'>180</span><sup><span class='zptmcm7y-x-x-74'>∘</span></sup><span class='ptmr8t-'>.</span></p><!-- l. 115 -->
+  <p class='indent'><span class='ptmr8t-'>For other objects,
+  historically, Mars was the first planet to be mapped with
+  cartographic coordinates. Its rotational period of just over 24.5
+  hours allows to follow its rotation and observe only a slight
+  change in appearance every day. It appeared natural to count the
+  central meridian so that central longitude increased as time
+  passed. Just like on Earth, as time passes, increasingly western
+  longitudes receive sunlight and also become visible. Therefore
+  these </span><span class='ptmri8t-'>planetographic
+  </span><span class='ptmr8t-'>longitudes are counted towards the west on
+  planets with prograde rotation. On planets with retrograde
+  rotation like Venus, these longitudes are counted
+  eastward.</span></p><!-- l. 127 -->
+  <p class='indent'><span class='ptmr8t-'>In contrast, current
+  convention on Earth is to count geographic longitudes
+  eastward.</span></p><!-- l. 130 -->
+  <p class='indent'><span class='ptmr8t-'>The information about
+  coordinates for center and subsolar points in the information
+  displayed for a planet is counted in this planetographic
+  sense.</span></p><!-- l. 134 -->
+  <p class='indent'><span class='ptmr8t-'>Another convention
+  are </span><span class='ptmri8t-'>planetocentric
+  coordinates </span><span class='ptmr8t-'>where longitudes are
+  always counted positively towards the east. East is defined as
+  going counterclockwise as seen from the north pole, which is
+  itself defined as the one pole more closely aligned with Earth’s
+  north pole. The latest maps and data for Mars are using
+  planetocentric data, i.e., eastern longitudes.</span></p>
+  <!-- l. 142 -->
+  <p class='indent'><span class='ptmr8t-'>For clarity, therefore
+  coordinates are often explicitly written with “E” and “W” instead
+  of signed numbers.</span></p><!-- l. 146 -->
+  <p class='indent'><span class='ptmr8t-'>Another difference
+  between planetographic and planetocentric coordinates is that the
+  latter model the planet as simple sphere, ignoring the (usually
+  small) flattening of the planet bodies.</span></p><!-- l. 150 -->
+  <p class='indent'><span class='ptmr8t-'>The surface coordinate
+  systems defined by the WGPSN</span><span class='footnote-mark'><a href='#fn40x29'><sup class='textsuperscript'>4</sup></a></span><a id='x33-764002f4'></a>
+  <span class='ptmr8t-'>and used in Stellarium follows are shown in
+  table</span> <a href='#-coordinate-systems-used-by-the-wgpsn'><span class='ptmr8t-'>E.1</span><!-- tex4ht:ref: tab:Nomenclature:coordinates  --></a><span class='footnote-mark'><a href='#fn40x29'><sup class='textsuperscript'>5</sup></a></span><a id='x33-764003f5'></a><span class='ptmr8t-'>.
+  However, given that the WGPSN publishes their data only with
+  planetocentric latitudes, Stellarium provides planetocentric
+  latitudes in the information panel for surface
+  features.</span></p>
+  <div class='table'>
+    <!-- l. 160 -->
+    <p class='indent' id='-coordinate-systems-used-by-the-wgpsn'><a id='x33-764004r1'></a></p>
+    <figure class='float'>
+      <div class='tabular'>
+        <div class='multicolumn' style='white-space:nowrap; text-align:center;'>
+          Coordinate Systems
+        </div>
+        <table class='tabular' id='TBL-223'>
+          <colgroup id='TBL-223-1g'>
+            <col id='TBL-223-1' />
+            <col id='TBL-223-2' />
+            <col id='TBL-223-3' />
+            <col id='TBL-223-4' />
+            <col id='TBL-223-5' />
+            <col id='TBL-223-6' />
+          </colgroup>
+          <tr id='TBL-223-1-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-1-1' style='white-space:nowrap; text-align:left;'>Target</td>
+            <td class='td11' colspan='3' id='TBL-223-1-2' style='white-space:nowrap; text-align:left;'></td>
+            <td class='td11' id='TBL-223-1-6' style='white-space:nowrap; text-align:left;'>Control Networks</td>
+          </tr>
+          <tr class='hline' style='border-top:1px solid #000'>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+            <td>
+              
+            </td>
+          </tr>
+          <tr id='TBL-223-2-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-2-1' style='white-space:nowrap; text-align:left;'>Amalthea</td>
+            <td class='td11' id='TBL-223-2-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-2-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-2-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-2-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-2-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-3-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-3-1' style='white-space:nowrap; text-align:left;'>Ariel</td>
+            <td class='td11' id='TBL-223-3-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-3-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-3-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-3-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-3-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-4-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-4-1' style='white-space:nowrap; text-align:left;'>Callisto</td>
+            <td class='td11' id='TBL-223-4-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-4-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-4-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-4-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-4-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-5-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-5-1' style='white-space:nowrap; text-align:left;'>Charon</td>
+            <td class='td11' id='TBL-223-5-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-5-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-5-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-5-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-5-6' style='white-space:nowrap; text-align:left;'>Charon</td>
+          </tr>
+          <tr id='TBL-223-6-' style='vertical-align:baseline;'>
+            <td class='td 11' id='TBL-223-6-1' style='white-space:nowrap; text-align:left;'>Deimos</td>
+            <td class='td11' id='TBL-223-6-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-6-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-6-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-6-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-6-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-7-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-7-1' style='white-space:nowrap; text-align:left;'>Dione</td>
+            <td class='td11' id='TBL-223-7-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-7-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-7-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-7-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-7-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-8-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-8-1' style='white-space:nowrap; text-align:left;'>Enceladus</td>
+            <td class='td11' id='TBL-223-8-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-8-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-8-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-8-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-8-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-9-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-9-1' style='white-space:nowrap; text-align:left;'>Epimetheus</td>
+            <td class='td11' id='TBL-223-9-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-9-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-9-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-9-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-9-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-10-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-10-1' style='white-space:nowrap; text-align:left;'>Europa</td>
+            <td class='td11' id='TBL-223-10-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-10-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-10-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-10-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-10-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-11-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-11-1' style='white-space:nowrap; text-align:left;'>Ganymede</td>
+            <td class='td11' id='TBL-223-11-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-11-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-11-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-11-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-11-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-12-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-12-1' style='white-space:nowrap; text-align:left;'>Hyperion</td>
+            <td class='td11' id='TBL-223-12-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-12-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-12-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-12-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-12-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-13-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-13-1' style='white-space:nowrap; text-align:left;'>Iapetus</td>
+            <td class='td11' id='TBL-223-13-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-13-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-13-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-13-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-13-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-14-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-14-1' style='white-space:nowrap; text-align:left;'>Io</td>
+            <td class='td11' id='TBL-223-14-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-14-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-14-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-14-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-14-6' style='white-space:nowrap; text-align:left;'>Voyager/Galileo SSI</td>
+          </tr>
+          <tr id='TBL-223-15-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-15-1' style='white-space:nowrap; text-align:left;'>Janus</td>
+            <td class='td11' id='TBL-223-15-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-15-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-15-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-15-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-15-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-16-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-16-1' style='white-space:nowrap; text-align:left;'>Mars</td>
+            <td class='td11' id='TBL-223-16-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-16-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-16-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-16-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-16-6' style='white-space:nowrap; text-align:left;'>MDIM 2.1</td>
+          </tr>
+          <tr id='TBL-223-17-' style='vertical-align:baseline;'>
+            <td class='td 11' id='TBL-223-17-1' style='white-space:nowrap; text-align:left;'>Mercury</td>
+            <td class='td11' id='TBL-223-17-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-17-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-17-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-17-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-17-6' style='white-space:nowrap; text-align:left;'>MESSENGER Team</td>
+          </tr>
+          <tr id='TBL-223-18-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-18-1' style='white-space:nowrap; text-align:left;'>Mimas</td>
+            <td class='td11' id='TBL-223-18-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-18-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-18-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-18-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-18-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-19-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-19-1' style='white-space:nowrap; text-align:left;'>Miranda</td>
+            <td class='td11' id='TBL-223-19-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-19-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-19-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-19-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-19-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-20-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-20-1' style='white-space:nowrap; text-align:left;'>Moon</td>
+            <td class='td11' id='TBL-223-20-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-20-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-20-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7y-x-x-109'>−</span><span class='zptmcm7t-x-x-109'>180</span>…</td>
+            <td class='td01' id='TBL-223-20-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+180</span></td>
+            <td class='td11' id='TBL-223-20-6' style='white-space:nowrap; text-align:left;'>LOLA 2011, ULCN 2005</td>
+          </tr>
+          <tr id='TBL-223-21-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-21-1' style='white-space:nowrap; text-align:left;'>Oberon</td>
+            <td class='td11' id='TBL-223-21-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-21-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-21-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-21-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-21-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-22-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-22-1' style='white-space:nowrap; text-align:left;'>Phobos</td>
+            <td class='td11' id='TBL-223-22-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-22-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-22-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-22-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-22-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-23-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-23-1' style='white-space:nowrap; text-align:left;'>Phoebe</td>
+            <td class='td11' id='TBL-223-23-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-23-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-23-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-23-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-23-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-24-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-24-1' style='white-space:nowrap; text-align:left;'>Pluto</td>
+            <td class='td11' id='TBL-223-24-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-24-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-24-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-24-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-24-6' style='white-space:nowrap; text-align:left;'>Pluto</td>
+          </tr>
+          <tr id='TBL-223-25-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-25-1' style='white-space:nowrap; text-align:left;'>Proteus</td>
+            <td class='td11' id='TBL-223-25-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-25-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-25-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-25-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-25-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-26-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-26-1' style='white-space:nowrap; text-align:left;'>Puck</td>
+            <td class='td11' id='TBL-223-26-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-26-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-26-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-26-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-26-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-27-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-27-1' style='white-space:nowrap; text-align:left;'>Rhea</td>
+            <td class='td11' id='TBL-223-27-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-27-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-27-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-27-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-27-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-28-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-28-1' style='white-space:nowrap; text-align:left;'>Tethys</td>
+            <td class='td11' id='TBL-223-28-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-28-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-28-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-28-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-28-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-29-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-29-1' style='white-space:nowrap; text-align:left;'>Thebe</td>
+            <td class='td11' id='TBL-223-29-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-29-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-29-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-29-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-29-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-30-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-30-1' style='white-space:nowrap; text-align:left;'>Titan</td>
+            <td class='td11' id='TBL-223-30-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-30-3' style='white-space:nowrap; text-align:left;'>+West</td>
+            <td class='td10' id='TBL-223-30-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-30-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-30-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-31-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-31-1' style='white-space:nowrap; text-align:left;'>Titania</td>
+            <td class='td11' id='TBL-223-31-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-31-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-31-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-31-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-31-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-32-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-32-1' style='white-space:nowrap; text-align:left;'>Triton</td>
+            <td class='td11' id='TBL-223-32-2' style='white-space:nowrap; text-align:left;'>Planetographic</td>
+            <td class='td11' id='TBL-223-32-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-32-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-32-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-32-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-33-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-33-1' style='white-space:nowrap; text-align:left;'>Umbriel</td>
+            <td class='td11' id='TBL-223-33-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-33-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-33-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-33-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-33-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+          <tr id='TBL-223-34-' style='vertical-align:baseline;'>
+            <td class='td11' id='TBL-223-34-1' style='white-space:nowrap; text-align:left;'>Venus</td>
+            <td class='td11' id='TBL-223-34-2' style='white-space:nowrap; text-align:left;'>Planetocentric</td>
+            <td class='td11' id='TBL-223-34-3' style='white-space:nowrap; text-align:left;'>+East</td>
+            <td class='td10' id='TBL-223-34-4' style='white-space:nowrap; text-align:right;'><span class='zptmcm7t-x-x-109'>0</span>…</td>
+            <td class='td01' id='TBL-223-34-5' style='white-space:nowrap; text-align:left;'><span class='zptmcm7t-x-x-109'>+360</span></td>
+            <td class='td11' id='TBL-223-34-6' style='white-space:nowrap; text-align:left;'></td>
+          </tr>
+        </table>
+      </div>
+      <figcaption class='caption'>
+        <span class='id'>Table E.1: </span><span class='content'>Coordinate systems used by the WGPSN</span>
+      </figcaption><!-- tex4ht:label?: x33-764004r1  -->
+    </figure>
+  </div>
+  <h3 class='sectionHead' id='how-names-are-approved-by-the-iau'><span class='titlemark'><span class='ptmr8t-'>E.3</span></span> <a id='x33-765000E.3'></a><span class='ptmr8t-'>How names are approved
+  by the IAU</span></h3><!-- l. 204 -->
+  <p class='noindent'><span class='ptmr8t-'>When images are first
+  obtained of the surface of a planet or satellite, a theme for
+  naming features is chosen and a few important features are named,
+  usually by members of the appropriate IAU task group (a commonly
+  accepted planet-naming group). Later, as higher resolution images
+  and maps become available, additional features are named at the
+  request of investigators mapping or describing specific surfaces,
+  features, or geologic formations. Anyone may suggest that a
+  specific name be considered by a task group. If the members of
+  the task group agree that the name is appropriate, it can be
+  retained for use when there is a request from a member of the
+  scientific community that a specific feature be named. Names
+  successfully reviewed by a task group are submitted to the IAU
+  Working Group for Planetary System Nomenclature (WGPSN). Upon
+  successful review by the members of the WGPSN, names are
+  considered provisionally approved and can be used on maps and in
+  publications as long as the provisional status is clearly stated.
+  Provisional names are then presented for adoption to the IAU’s
+  General Assembly, which met triennially in the past, and which
+  now adopts nomenclature for planetary surface features as
+  required. A name is not considered to be official – that is,
+  “adopted” – until the General Assembly has given its
+  approval.</span></p><!-- l. 219 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='iau-rules-and-conventions'><span class='titlemark'><span class='ptmr8t-'>E.4</span></span> <a id='x33-766000E.4'></a><span class='ptmr8t-'>IAU rules and
+  conventions</span></h3><!-- l. 221 -->
+  <p class='noindent'><span class='ptmr8t-'>Names adopted by the
+  IAU must follow various rules and conventions established and
+  amended through the years by the Union. These include:</span></p>
+  <dl class='enumerate-enumitem'>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>1.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Nomenclature is a tool and the first consideration
+    should be to make it simple, clear, and
+    unambiguous.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>2.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>In
+    general, official names will not be given to features whose
+    longest dimensions are less than 100 meters, although
+    exceptions may be made for smaller features having exceptional
+    scientific interest.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>3.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>The number
+    of names chosen for each body should be kept to a minimum.
+    Features should be named only when they have special scientific
+    interest, and when the naming of such features is useful to the
+    scientific and cartographic communities at large.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>4.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Duplication of the same surface feature name on two
+    or more bodies, and of the same name for satellites and minor
+    planets, is discouraged. Duplications may be allowed when names
+    are especially appropriate and the chances for confusion are
+    very small.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>5.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Individual
+    names chosen for each body should be expressed in the language
+    of origin. Transliteration for various alphabets should be
+    given, but there will be no translation from one language to
+    another.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>6.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Where
+    possible, the themes established in early solar system
+    nomenclature should be used and expanded on.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>7.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Solar
+    system nomenclature should be international in its choice of
+    names. Recommendations submitted to the IAU national committees
+    will be considered, but final selection of the names is the
+    responsibility of the International Astronomical Union. Where
+    appropriate, the WGPSN strongly supports an equitable selection
+    of names from ethnic groups, countries, and gender on each map;
+    however, a higher percentage of names from the country planning
+    a landing is allowed on landing site maps.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>8.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>No names
+    having political, military or religious significance may be
+    used, except for names of political figures prior to the 19th
+    century.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>9.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Commemoration of persons on planetary bodies should
+    not normally be a goal in itself, but may be employed in
+    special circumstances and is reserved for persons of high and
+    enduring international standing. Persons being so honored must
+    have been deceased for at least three years, before a proposal
+    may be submitted.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>10.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>When more
+    than one spelling of a name is extant, the spelling preferred
+    by the person, or used in an authoritative reference, should be
+    used. Diacritical marks are a necessary part of a name and will
+    be used.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>11.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Ring and
+    ring-gap nomenclature and names for newly discovered satellites
+    are developed in joint deliberation between WGPSN and IAU
+    Commission X2. Names will not be assigned to satellites until
+    their orbital elements are reasonably well known or definite
+    features have been identified on them.</span></dd>
+    <dt class='enumerate-enumitem'><span class='ptmr8t-'>12.</span></dt>
+    <dd class='enumerate-enumitem'><span class='ptmr8t-'>Accessible
+    and authoritative sources, including Internet sources, are
+    required for adopted names. Wikipedia is not sufficient as a
+    source, but may be useful for identifying appropriate
+    sources.</span></dd>
+  </dl><!-- l. 254 -->
+  <p class='noindent'><span class='ptmr8t-'>In addition to these
+  general rules, each task group develops additional conventions as
+  it formulates an interesting and meaningful nomenclature for
+  individual planetary bodies. Most of these conventions are self
+  evident from study of the appendixes that follow.</span></p>
+  <!-- l. 257 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='naming-conventions'><span class='titlemark'><span class='ptmr8t-'>E.5</span></span> <a id='x33-767000E.5'></a><span class='ptmr8t-'>Naming
+  conventions</span></h3><!-- l. 259 -->
+  <p class='noindent'><span class='ptmr8t-'>Names for all planetary
+  features include a descriptor term, with a few exceptions. For
+  craters, the descriptor term is implicit. Some features named on
+  Io and Triton do not carry a descriptor term because they are
+  ephemeral.</span></p><!-- l. 262 -->
+  <p class='indent'><span class='ptmr8t-'>In general, the naming
+  convention for a feature type remains the same regardless of its
+  size. Exceptions to this rule are channels (valles) on Mars and
+  Venus, and craters on the Moon, Mars, and Venus; naming
+  conventions for these features differ according to size. The
+  categories for naming features on each planet or satellite (and
+  the exceptions) are listed in Categories for Naming Features on
+  Planets and Satellites</span><span class='footnote-mark'><a href='#fn40x29'><sup class='textsuperscript'>6</sup></a></span><a id='x33-767001f6'></a><span class='ptmr8t-'>. One feature
+  classification, regio, was originally used on early maps of the
+  Moon and Mercury (drawn from telescopic observations) to describe
+  vague albedo features. It is now also used to delineate a broad
+  geographic region.</span></p><!-- l. 271 -->
+  <p class='indent'><span class='ptmr8t-'>Named features on bodies
+  so small that coordinates have not yet been determined are
+  identified on drawings or images of the body that are included in
+  the IAU Transactions volume of the year when the names were
+  adopted. Satellite rings and gaps in the rings are named for
+  scientists who have studied these features; drawings that show
+  these names are also included in the pertinent Transactions
+  volume. Names for atmospheric features are informal at present; a
+  formal system will be chosen in the future.</span></p>
+  <!-- l. 277 -->
+  <p class='indent'><span class='ptmr8t-'>The boundaries of many
+  large features (such as terrae, regiones, planitiae, and plana)
+  are not topographically or geomorphically distinct; the
+  coordinates of these features are identified from an arbitrarily
+  chosen center point. Boundaries (and thus coordinates) may be
+  determined more accurately from geochemical and geophysical data
+  obtained by future missions.</span></p><!-- l. 281 -->
+  <p class='indent'><span class='ptmr8t-'>During active missions,
+  small surface features are often given informal names. These may
+  include landing sites, spacecraft impact sites, and small
+  topographic features, such as craters, hills, and rocks. Such
+  names will not be given official status by the IAU, except as
+  provided for by Rule 2 above. As for the larger objects, official
+  names for any such small features would have to conform to
+  established IAU rules and categories.</span></p><!-- l. 286 -->
+  <p class='indent'><span class='ptmr8t-'>When a satellite has been
+  discovered through the efforts of a large scientific team, the
+  list of individual team members may be too long to include all
+  contributors. In such cases, credit for the discovery will go to
+  the science team.</span></p><!-- l. 290 -->
+  <p class='indent'></p>
+  <h3 class='sectionHead' id='descriptor-terms-feature-types'><span class='titlemark'><span class='ptmr8t-'>E.6</span></span> <a id='x33-768000E.6'></a><span class='ptmr8t-'>Descriptor terms
+  (feature types)</span></h3><!-- l. 293 -->
+  <p class='noindent'><span class='ptmr8t-'>Descriptor terms are
+  intended to represent morphological characteristics, not
+  geological origin. The WGPSN does not endorse any specific
+  scientific hypotheses when assigning descriptors.</span></p>
+  <!-- l. 296 -->
+  <p class='indent'><a id='x33-768001r2'></a></p><!-- l. 297 -->
+  <div class='longtable'>
+    <table class='longtable' id='TBL-224'>
+      <colgroup id='TBL-224-1g'>
+        <col id='TBL-224-1' />
+      </colgroup>
+      <colgroup id='TBL-224-2g'>
+        <col id='TBL-224-2' />
+      </colgroup>
+      <colgroup id='TBL-224-3g'>
+        <col id='TBL-224-3' />
+      </colgroup>
+      <tr id='TBL-224-1-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-1-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-2-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-2-1' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Feature</span></td>
+        <td class='td11' id='TBL-224-2-2' style='white-space:nowrap; text-align:center;'><span class='ptmri8t-'>Designation</span></td>
+        <td class='td11' id='TBL-224-2-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 297 -->
+          <p class='noindent'><span class='ptmri8t-'>Description</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-3-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-3-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-4-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-4-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Albedo
+        Feature</span></td>
+        <td class='td11' id='TBL-224-4-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>AL</span></td>
+        <td class='td11' id='TBL-224-4-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 298 -->
+          <p class='noindent'><span class='ptmr8t-'>Geographic area
+          distinguished by amount of reflected light</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-5-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-5-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Arcus,
+        arcūs</span></td>
+        <td class='td11' id='TBL-224-5-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>AR</span></td>
+        <td class='td11' id='TBL-224-5-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 299 -->
+          <p class='noindent'><span class='ptmr8t-'>Arc-shaped
+          feature</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-6-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-6-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Astrum,
+        astra</span></td>
+        <td class='td11' id='TBL-224-6-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>AS</span></td>
+        <td class='td11' id='TBL-224-6-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 300 -->
+          <p class='noindent'><span class='ptmr8t-'>Radial-patterned features on Venus</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-7-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-7-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-8-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-8-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Catena,
+        catenae</span></td>
+        <td class='td11' id='TBL-224-8-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>CA</span></td>
+        <td class='td11' id='TBL-224-8-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 301 -->
+          <p class='noindent'><span class='ptmr8t-'>Chain of
+          craters</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-9-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-9-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Cavus,
+        cavi</span></td>
+        <td class='td11' id='TBL-224-9-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>CB</span></td>
+        <td class='td11' id='TBL-224-9-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 302 -->
+          <p class='noindent'><span class='ptmr8t-'>Hollows,
+          irregular steep-sided depressions usually in arrays or
+          clusters</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-10-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-10-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Chaos,
+        chaoses</span></td>
+        <td class='td11' id='TBL-224-10-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>CH</span></td>
+        <td class='td11' id='TBL-224-10-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 303 -->
+          <p class='noindent'><span class='ptmr8t-'>Distinctive
+          area of broken terrain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-11-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-11-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Chasma,
+        chasmata</span></td>
+        <td class='td11' id='TBL-224-11-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>CM</span></td>
+        <td class='td11' id='TBL-224-11-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 304 -->
+          <p class='noindent'><span class='ptmr8t-'>A deep,
+          elongated, steep-sided depression</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-12-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-12-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Collis,
+        colles</span></td>
+        <td class='td11' id='TBL-224-12-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>CO</span></td>
+        <td class='td11' id='TBL-224-12-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 305 -->
+          <p class='noindent'><span class='ptmr8t-'>Small hills or
+          knobs</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-13-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-13-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Corona,
+        coronae</span></td>
+        <td class='td11' id='TBL-224-13-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>CR</span></td>
+        <td class='td11' id='TBL-224-13-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 306 -->
+          <p class='noindent'><span class='ptmr8t-'>Ovoid-shaped
+          feature</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-14-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-14-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Crater,
+        craters</span></td>
+        <td class='td11' id='TBL-224-14-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>AA</span></td>
+        <td class='td11' id='TBL-224-14-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 307 -->
+          <p class='noindent'><span class='ptmr8t-'>A circular
+          depression</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-15-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-15-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-16-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-16-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Dorsum,
+        dorsa</span></td>
+        <td class='td11' id='TBL-224-16-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>DO</span></td>
+        <td class='td11' id='TBL-224-16-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 308 -->
+          <p class='noindent'><span class='ptmr8t-'>Ridge</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-17-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-17-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-18-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-18-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Eruptive
+        center</span></td>
+        <td class='td11' id='TBL-224-18-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>ER</span></td>
+        <td class='td11' id='TBL-224-18-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 309 -->
+          <p class='noindent'><span class='ptmr8t-'>Active volcanic
+          centers on Io</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-19-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-19-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-20-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-20-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Facula,
+        faculae</span></td>
+        <td class='td11' id='TBL-224-20-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>FA</span></td>
+        <td class='td11' id='TBL-224-20-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 310 -->
+          <p class='noindent'><span class='ptmr8t-'>Bright
+          spot</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-21-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-21-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Farrum,
+        farra</span></td>
+        <td class='td11' id='TBL-224-21-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>FR</span></td>
+        <td class='td11' id='TBL-224-21-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 311 -->
+          <p class='noindent'><span class='ptmr8t-'>Pancake-like
+          structure, or a row of such structures</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-22-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-22-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Flexus,
+        flexūs</span></td>
+        <td class='td11' id='TBL-224-22-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>FE</span></td>
+        <td class='td11' id='TBL-224-22-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 312 -->
+          <p class='noindent'><span class='ptmr8t-'>A very low
+          curvilinear ridge with a scalloped pattern</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-23-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-23-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Fluctus,
+        fluctūs</span></td>
+        <td class='td11' id='TBL-224-23-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>FL</span></td>
+        <td class='td11' id='TBL-224-23-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 313 -->
+          <p class='noindent'><span class='ptmr8t-'>Flow
+          terrain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-24-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-24-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Flumen,
+        flumina</span></td>
+        <td class='td11' id='TBL-224-24-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>FM</span></td>
+        <td class='td11' id='TBL-224-24-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 314 -->
+          <p class='noindent'><span class='ptmr8t-'>Channel on
+          Titan that might carry liquid</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-25-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-25-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Fossa,
+        fossae</span></td>
+        <td class='td11' id='TBL-224-25-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>FO</span></td>
+        <td class='td11' id='TBL-224-25-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 315 -->
+          <p class='noindent'><span class='ptmr8t-'>Long, narrow
+          depression</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-26-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-26-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Fretum,
+        freta</span></td>
+        <td class='td11' id='TBL-224-26-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>FT</span></td>
+        <td class='td11' id='TBL-224-26-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 316 -->
+          <p class='noindent'><span class='ptmr8t-'>Strait, a
+          narrow passage of liquid connecting two larger areas of
+          liquid</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-27-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-27-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-28-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-28-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Insula,
+        insulae</span></td>
+        <td class='td11' id='TBL-224-28-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>IN</span></td>
+        <td class='td11' id='TBL-224-28-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 317 -->
+          <p class='noindent'><span class='ptmr8t-'>Island
+          (islands), an isolated land area (or group of such areas)
+          surrounded by, or nearly surrounded by, a liquid area
+          (sea or lake)</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-29-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-29-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-30-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-30-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Labes,
+        labēs</span></td>
+        <td class='td11' id='TBL-224-30-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LA</span></td>
+        <td class='td11' id='TBL-224-30-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 319 -->
+          <p class='noindent'><span class='ptmr8t-'>Landslide</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-31-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-31-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Labyrinthus, labyrinthi</span></td>
+        <td class='td11' id='TBL-224-31-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LB</span></td>
+        <td class='td11' id='TBL-224-31-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 320 -->
+          <p class='noindent'><span class='ptmr8t-'>Complex of
+          intersecting valleys or ridges</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-32-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-32-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Lacuna,
+        lacunae</span></td>
+        <td class='td11' id='TBL-224-32-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LU</span></td>
+        <td class='td11' id='TBL-224-32-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 321 -->
+          <p class='noindent'><span class='ptmr8t-'>Irregularly
+          shaped depression on Titan having the appearance of a dry
+          lake bed</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-33-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-33-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Lacus,
+        lacūs</span></td>
+        <td class='td11' id='TBL-224-33-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LC</span></td>
+        <td class='td11' id='TBL-224-33-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 322 -->
+          <p class='noindent'><span class='ptmr8t-'>“Lake” or small
+          plain; on Titan, a “lake” or small, dark plain with
+          discrete, sharp boundaries</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-34-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-34-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Landing
+        site name</span></td>
+        <td class='td11' id='TBL-224-34-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LF</span></td>
+        <td class='td11' id='TBL-224-34-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 324 -->
+          <p class='noindent'><span class='ptmr8t-'>Lunar features
+          at or near Apollo landing sites</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-35-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-35-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Large
+        ringed feature</span></td>
+        <td class='td11' id='TBL-224-35-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LG</span></td>
+        <td class='td11' id='TBL-224-35-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 325 -->
+          <p class='noindent'><span class='ptmr8t-'>Cryptic ringed
+          features</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-36-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-36-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Lenticula, lenticulae</span></td>
+        <td class='td11' id='TBL-224-36-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LE</span></td>
+        <td class='td11' id='TBL-224-36-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 326 -->
+          <p class='noindent'><span class='ptmr8t-'>Small dark
+          spots on Europa</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-37-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-37-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Linea,
+        lineae</span></td>
+        <td class='td11' id='TBL-224-37-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LI</span></td>
+        <td class='td11' id='TBL-224-37-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 327 -->
+          <p class='noindent'><span class='ptmr8t-'>A dark or
+          bright elongate marking, may be curved or
+          straight</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-38-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-38-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Lingula,
+        lingulae</span></td>
+        <td class='td11' id='TBL-224-38-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>LN</span></td>
+        <td class='td11' id='TBL-224-38-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 328 -->
+          <p class='noindent'><span class='ptmr8t-'>Extension of
+          plateau having rounded lobate or tongue-like
+          boundaries</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-39-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-39-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-40-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-40-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Macula,
+        maculae</span></td>
+        <td class='td11' id='TBL-224-40-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>MA</span></td>
+        <td class='td11' id='TBL-224-40-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 329 -->
+          <p class='noindent'><span class='ptmr8t-'>Dark spot, may
+          be irregular</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-41-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-41-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Mare,
+        maria</span></td>
+        <td class='td11' id='TBL-224-41-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>ME</span></td>
+        <td class='td11' id='TBL-224-41-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 330 -->
+          <p class='noindent'><span class='ptmr8t-'>“Sea”; on the
+          Moon, low albedo, relatively smooth plain, generally of
+          large extent; on Mars, dark albedo areas of no known
+          geological significance; on Titan, large expanses of dark
+          materials thought to be liquid hydrocarbons</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-42-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-42-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Mensa,
+        mensae</span></td>
+        <td class='td11' id='TBL-224-42-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>MN</span></td>
+        <td class='td11' id='TBL-224-42-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 333 -->
+          <p class='noindent'><span class='ptmr8t-'>A flat-topped
+          prominence with cliff-like edges</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-43-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-43-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Mons,
+        montes</span></td>
+        <td class='td11' id='TBL-224-43-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>MO</span></td>
+        <td class='td11' id='TBL-224-43-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 334 -->
+          <p class='noindent'><span class='ptmr8t-'>Mountain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-44-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-44-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-45-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-45-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Oceanus,
+        oceani</span></td>
+        <td class='td11' id='TBL-224-45-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>OC</span></td>
+        <td class='td11' id='TBL-224-45-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 335 -->
+          <p class='noindent'><span class='ptmr8t-'>A very large
+          dark area on the moon</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-46-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-46-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-47-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-47-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Palus,
+        paludes</span></td>
+        <td class='td11' id='TBL-224-47-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>PA</span></td>
+        <td class='td11' id='TBL-224-47-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 336 -->
+          <p class='noindent'><span class='ptmr8t-'>“Swamp”; small
+          plain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-48-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-48-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Patera,
+        paterae</span></td>
+        <td class='td11' id='TBL-224-48-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>PE</span></td>
+        <td class='td11' id='TBL-224-48-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 337 -->
+          <p class='noindent'><span class='ptmr8t-'>An irregular
+          crater, or a complex one with scalloped edges</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-49-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-49-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Planitia,
+        planitiae</span></td>
+        <td class='td11' id='TBL-224-49-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>PL</span></td>
+        <td class='td11' id='TBL-224-49-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 338 -->
+          <p class='noindent'><span class='ptmr8t-'>Low
+          plain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-50-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-50-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Planum,
+        plana</span></td>
+        <td class='td11' id='TBL-224-50-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>PM</span></td>
+        <td class='td11' id='TBL-224-50-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 339 -->
+          <p class='noindent'><span class='ptmr8t-'>Plateau or high
+          plain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-51-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-51-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Plume,
+        plumes</span></td>
+        <td class='td11' id='TBL-224-51-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>PU</span></td>
+        <td class='td11' id='TBL-224-51-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 340 -->
+          <p class='noindent'><span class='ptmr8t-'>Cryo-volcanic
+          features on Triton</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-52-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-52-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Promontorium, promontoria</span></td>
+        <td class='td11' id='TBL-224-52-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>PR</span></td>
+        <td class='td11' id='TBL-224-52-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 341 -->
+          <p class='noindent'><span class='ptmr8t-'>“Cape”;
+          headland promontoria</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-53-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-53-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-54-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-54-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Regio,
+        regiones</span></td>
+        <td class='td11' id='TBL-224-54-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>RE</span></td>
+        <td class='td11' id='TBL-224-54-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 342 -->
+          <p class='noindent'><span class='ptmr8t-'>A large area
+          marked by reflectivity or color distinctions from
+          adjacent areas, or a broad geographic region</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-55-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-55-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Reticulum, reticula</span></td>
+        <td class='td11' id='TBL-224-55-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>RT</span></td>
+        <td class='td11' id='TBL-224-55-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 344 -->
+          <p class='noindent'><span class='ptmr8t-'>Reticular
+          (netlike) pattern on Venus</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-56-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-56-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Rima,
+        rimae</span></td>
+        <td class='td11' id='TBL-224-56-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>RI</span></td>
+        <td class='td11' id='TBL-224-56-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 345 -->
+          <p class='noindent'><span class='ptmr8t-'>Fissure</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-57-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-57-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Rupes,
+        rupēs</span></td>
+        <td class='td11' id='TBL-224-57-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>RU</span></td>
+        <td class='td11' id='TBL-224-57-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 346 -->
+          <p class='noindent'><span class='ptmr8t-'>Scarp</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-58-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-58-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-59-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-59-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Satellite
+        Feature</span></td>
+        <td class='td11' id='TBL-224-59-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>SF</span></td>
+        <td class='td11' id='TBL-224-59-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 347 -->
+          <p class='noindent'><span class='ptmr8t-'>A feature that
+          shares the name of an associated feature. For example, on
+          the Moon the craters referred to as “Lettered Craters”
+          are classified in the gazetteer as “Satellite
+          Features”</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-60-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-60-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Saxum,
+        saxa</span></td>
+        <td class='td11' id='TBL-224-60-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>SA</span></td>
+        <td class='td11' id='TBL-224-60-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 350 -->
+          <p class='noindent'><span class='ptmr8t-'>Boulder or
+          rock</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-61-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-61-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Scopulus,
+        scopuli</span></td>
+        <td class='td11' id='TBL-224-61-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>SC</span></td>
+        <td class='td11' id='TBL-224-61-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 351 -->
+          <p class='noindent'><span class='ptmr8t-'>Lobate or
+          irregular scarp</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-62-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-62-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Serpens,
+        serpentes</span></td>
+        <td class='td11' id='TBL-224-62-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>SE</span></td>
+        <td class='td11' id='TBL-224-62-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 352 -->
+          <p class='noindent'><span class='ptmr8t-'>Sinuous feature
+          with segments of positive and negative relief along its
+          length</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-63-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-63-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Sinus,
+        sinūs</span></td>
+        <td class='td11' id='TBL-224-63-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>SI</span></td>
+        <td class='td11' id='TBL-224-63-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 353 -->
+          <p class='noindent'><span class='ptmr8t-'>“Bay”; small
+          plain; on Titan, bays within seas or lakes of liquid
+          hydrocarbons</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-64-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-64-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Sulcus,
+        sulci</span></td>
+        <td class='td11' id='TBL-224-64-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>SU</span></td>
+        <td class='td11' id='TBL-224-64-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 354 -->
+          <p class='noindent'><span class='ptmr8t-'>Subparallel
+          furrows and ridges</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-65-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-65-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-66-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-66-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Terra,
+        terrae</span></td>
+        <td class='td11' id='TBL-224-66-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>TA</span></td>
+        <td class='td11' id='TBL-224-66-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 355 -->
+          <p class='noindent'><span class='ptmr8t-'>Extensive land
+          mass</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-67-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-67-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Tessera,
+        tesserae</span></td>
+        <td class='td11' id='TBL-224-67-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>TE</span></td>
+        <td class='td11' id='TBL-224-67-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 356 -->
+          <p class='noindent'><span class='ptmr8t-'>Tile-like,
+          polygonal terrain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-68-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-68-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Tholus,
+        tholi</span></td>
+        <td class='td11' id='TBL-224-68-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>TH</span></td>
+        <td class='td11' id='TBL-224-68-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 357 -->
+          <p class='noindent'><span class='ptmr8t-'>Small domical
+          mountain or hill</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-69-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-69-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-70-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-70-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Unda,
+        undae</span></td>
+        <td class='td11' id='TBL-224-70-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>UN</span></td>
+        <td class='td11' id='TBL-224-70-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 358 -->
+          <p class='noindent'><span class='ptmr8t-'>Dunes</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-71-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-71-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-224-72-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-72-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Vallis,
+        valles</span></td>
+        <td class='td11' id='TBL-224-72-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>VA</span></td>
+        <td class='td11' id='TBL-224-72-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 359 -->
+          <p class='noindent'><span class='ptmr8t-'>Valley</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-73-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-73-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Vastitas,
+        vastitates</span></td>
+        <td class='td11' id='TBL-224-73-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>VS</span></td>
+        <td class='td11' id='TBL-224-73-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 360 -->
+          <p class='noindent'><span class='ptmr8t-'>Extensive
+          plain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-74-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-74-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>Virga,
+        virgae</span></td>
+        <td class='td11' id='TBL-224-74-2' style='white-space:nowrap; text-align:center;'><span class='ptmr8t-'>VI</span></td>
+        <td class='td11' id='TBL-224-74-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 361 -->
+          <p class='noindent'><span class='ptmr8t-'>A streak or
+          stripe of color</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-224-75-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-224-75-1' style='white-space:nowrap; text-align:left;'></td>
+      </tr>
+      
+      
+      
+      
+      <tr id='TBL-224-80-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-224-80-1' style='white-space:nowrap; text-align:left;'></td>
+        <td class='td11' id='TBL-224-80-2' style='white-space:nowrap; text-align:center;'></td>
+        <td class='td11' id='TBL-224-80-3' style='white-space:normal; text-align:left;'></td>
+      </tr>
+    </table>
+  </div><!-- l. 364 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='chart-of-landform-types'><span class='titlemark'><span class='ptmr8t-'>E.6.1</span></span> <a id='x33-769000E.6.1'></a><span class='ptmr8t-'>Chart of landform
+  types</span></h4><!-- l. 367 -->
+  <p class='noindent'><span class='ptmr8t-'>The graphical examples
+  of some landform types were taken from a chart of landform types
+  created in 1979 by Anne Gifford, then at the Air and Space
+  Museum, Smithsonian Institution, Washington, D.C.
+  </span><span class='footnote-mark'><a href='#fn40x29'><sup class='textsuperscript'>7</sup></a></span><a id='x33-769001f7'></a></p>
+  <!-- l. 371 -->
+  <p class='indent'><a id='x33-769002r3'></a></p><!-- l. 372 -->
+  <div class='longtable'>
+    <table class='longtable' id='TBL-225'>
+      <colgroup id='TBL-225-1g'>
+        <col id='TBL-225-1' />
+      </colgroup>
+      <colgroup id='TBL-225-2g'>
+        <col id='TBL-225-2' />
+      </colgroup>
+      <colgroup id='TBL-225-3g'>
+        <col id='TBL-225-3' />
+      </colgroup>
+      <tr id='TBL-225-1-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-1-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-225-2-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-2-1' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 372 -->
+            <p class='noindent'></p><!-- l. 372 -->
+            <p class='noindent'><span class='ptmb8t-'>Lacus
+            </span><span class='ptmr8t-'>[LC] and </span><span class='ptmb8t-'>Mare </span><span class='ptmr8t-'>[ME]</span></p>
+          </div><!-- l. 372 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-2-2' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 372 -->
+            <p class='noindent'></p><!-- l. 372 -->
+            <p class='noindent'><span class='ptmb8t-'>Oceanus </span><span class='ptmr8t-'>[OC]
+            and </span><span class='ptmb8t-'>Palus
+            </span><span class='ptmr8t-'>[PA]</span></p>
+          </div><!-- l. 372 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-2-3' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 372 -->
+            <p class='noindent'></p><!-- l. 372 -->
+            <p class='noindent'><span class='ptmb8t-'>Planitia </span><span class='ptmr8t-'>[PL]
+            and </span><span class='ptmb8t-'>Planum
+            </span><span class='ptmr8t-'>[PM]</span></p>
+          </div><!-- l. 373 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-3-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-3-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 373 -->
+          <p class='noindent'><img alt='PIC' height='111' src='Images//toponomy_lacus_mare.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-3-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 373 -->
+          <p class='noindent'><img alt='PIC' height='114' src='Images//toponomy_oceanus_palus.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-3-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 373 -->
+          <p class='noindent'><img alt='PIC' height='114' src='Images//toponomy_planitia_planum.jpg' width='128' /></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-4-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-4-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 374 -->
+          <p class='noindent'><span class='ptmr8t-'>“lake” (small
+          irregular patch of dark, smooth material of the Moon) and
+          “sea” (large, often circular, region of dark smooth
+          material of the Moon)</span></p>
+        </td>
+        <td class='td11' id='TBL-225-4-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 374 -->
+          <p class='noindent'><span class='ptmr8t-'>“ocean” (vast,
+          irregular, dark, smooth region – Oceanus Procellarum
+          only) and “swamp” (small irregular area, on the Moon a
+          mixture of mare and highland material)</span></p>
+        </td>
+        <td class='td11' id='TBL-225-4-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 374 -->
+          <p class='noindent'><span class='ptmr8t-'>low plain or
+          large level expanse of lowlands and high plain or a
+          plateau</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-5-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-5-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-225-6-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-6-1' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 375 -->
+            <p class='noindent'></p><!-- l. 375 -->
+            <p class='noindent'><span class='ptmb8t-'>Catena
+            </span><span class='ptmr8t-'>[CA]</span></p>
+          </div><!-- l. 375 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-6-2' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 375 -->
+            <p class='noindent'></p><!-- l. 375 -->
+            <p class='noindent'><span class='ptmb8t-'>Cavus
+            </span><span class='ptmr8t-'>[CB]</span></p>
+          </div><!-- l. 375 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-6-3' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 375 -->
+            <p class='noindent'></p><!-- l. 375 -->
+            <p class='noindent'><span class='ptmb8t-'>Chaos
+            </span><span class='ptmr8t-'>[CH]</span></p>
+          </div><!-- l. 376 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-7-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-7-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 376 -->
+          <p class='noindent'><img alt='PIC' height='66' src='Images//toponomy_catena.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-7-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 377 -->
+          <p class='noindent'><img alt='PIC' height='75' src='Images//toponomy_cavus.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-7-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 378 -->
+          <p class='noindent'><img alt='PIC' height='69' src='Images//toponomy_chaos.jpg' width='128' /></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-8-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-8-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 379 -->
+          <p class='noindent'><span class='ptmr8t-'>chain; a string
+          of closely spaced depressions</span></p>
+        </td>
+        <td class='td11' id='TBL-225-8-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 379 -->
+          <p class='noindent'><span class='ptmr8t-'>cavities;
+          irregular steep-sided depressions usually in
+          clusters</span></p>
+        </td>
+        <td class='td11' id='TBL-225-8-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 379 -->
+          <p class='noindent'><span class='ptmr8t-'>chaos; area of
+          distinctive broken or jumped terrain</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-9-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-9-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-225-10-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-10-1' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 380 -->
+            <p class='noindent'></p><!-- l. 380 -->
+            <p class='noindent'><span class='ptmb8t-'>Chasma
+            </span><span class='ptmr8t-'>[CM]</span></p>
+          </div><!-- l. 380 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-10-2' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 380 -->
+            <p class='noindent'></p><!-- l. 380 -->
+            <p class='noindent'><span class='ptmb8t-'>Crater
+            </span><span class='ptmr8t-'>[AA]</span></p>
+          </div><!-- l. 380 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-10-3' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 380 -->
+            <p class='noindent'></p><!-- l. 380 -->
+            <p class='noindent'><span class='ptmb8t-'>Dorsum
+            </span><span class='ptmr8t-'>[DO]</span></p>
+          </div><!-- l. 381 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-11-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-11-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 381 -->
+          <p class='noindent'><img alt='PIC' height='64' src='Images//toponomy_chasma.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-11-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 382 -->
+          <p class='noindent'><img alt='PIC' height='68' src='Images//toponomy_crater.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-11-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 383 -->
+          <p class='noindent'><img alt='PIC' height='68' src='Images//toponomy_dorsum.jpg' width='128' /></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-12-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-12-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 384 -->
+          <p class='noindent'><span class='ptmr8t-'>chasm;
+          steep-walled trough; large canyon</span></p>
+        </td>
+        <td class='td11' id='TBL-225-12-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 384 -->
+          <p class='noindent'><span class='ptmr8t-'>crater; any
+          roughly circular depression resulting from impact or
+          volcanic activity</span></p>
+        </td>
+        <td class='td11' id='TBL-225-12-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 384 -->
+          <p class='noindent'><span class='ptmr8t-'>ridge; elongate
+          raised structure; wrinkle ridge</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-13-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-13-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-225-14-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-14-1' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 385 -->
+            <p class='noindent'></p><!-- l. 385 -->
+            <p class='noindent'><span class='ptmb8t-'>Fossa
+            </span><span class='ptmr8t-'>[FO]</span></p>
+          </div><!-- l. 385 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-14-2' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 385 -->
+            <p class='noindent'></p><!-- l. 385 -->
+            <p class='noindent'><span class='ptmb8t-'>Labyrinthus </span><span class='ptmr8t-'>[LB]</span></p>
+          </div><!-- l. 385 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-14-3' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 385 -->
+            <p class='noindent'></p><!-- l. 385 -->
+            <p class='noindent'><span class='ptmb8t-'>Mensa
+            </span><span class='ptmr8t-'>[MN]</span></p>
+          </div><!-- l. 386 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-15-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-15-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 386 -->
+          <p class='noindent'><img alt='PIC' height='65' src='Images//toponomy_fossa.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-15-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 387 -->
+          <p class='noindent'><img alt='PIC' height='68' src='Images//toponomy_labyrinthus.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-15-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 388 -->
+          <p class='noindent'><img alt='PIC' height='68' src='Images//toponomy_mensa.jpg' width='128' /></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-16-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-16-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 389 -->
+          <p class='noindent'><span class='ptmr8t-'>ditch; narrow
+          linear trench (on the Moon called Rima)</span></p>
+        </td>
+        <td class='td11' id='TBL-225-16-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 389 -->
+          <p class='noindent'><span class='ptmr8t-'>labyrinth; an
+          expanse of intersecting canyon-like troughs</span></p>
+        </td>
+        <td class='td11' id='TBL-225-16-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 389 -->
+          <p class='noindent'><span class='ptmr8t-'>mesa;
+          flat-topped elevation with steep walls</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-17-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-17-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-225-18-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-18-1' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 390 -->
+            <p class='noindent'></p><!-- l. 390 -->
+            <p class='noindent'><span class='ptmb8t-'>Mons
+            </span><span class='ptmr8t-'>[MO]</span></p>
+          </div><!-- l. 390 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-18-2' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 390 -->
+            <p class='noindent'></p><!-- l. 390 -->
+            <p class='noindent'><span class='ptmb8t-'>Patera
+            </span><span class='ptmr8t-'>[PE]</span></p>
+          </div><!-- l. 390 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-18-3' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 390 -->
+            <p class='noindent'></p><!-- l. 390 -->
+            <p class='noindent'><span class='ptmb8t-'>Promontorium </span><span class='ptmr8t-'>[PR]</span></p>
+          </div><!-- l. 391 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-19-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-19-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 391 -->
+          <p class='noindent'><img alt='PIC' height='68' src='Images//toponomy_mons.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-19-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 392 -->
+          <p class='noindent'><img alt='PIC' height='69' src='Images//toponomy_patera.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-19-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 393 -->
+          <p class='noindent'><img alt='PIC' height='76' src='Images//toponomy_promontorium.jpg' width='128' /></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-20-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-20-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 394 -->
+          <p class='noindent'><span class='ptmr8t-'>mountain</span></p>
+        </td>
+        <td class='td11' id='TBL-225-20-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 394 -->
+          <p class='noindent'><span class='ptmr8t-'>“saucer”;
+          shallow, complex crater with scalloped walls</span></p>
+        </td>
+        <td class='td11' id='TBL-225-20-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 394 -->
+          <p class='noindent'><span class='ptmr8t-'>promontory;
+          extension of lunar mountains into mare</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-21-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-21-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-225-22-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-22-1' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 395 -->
+            <p class='noindent'></p><!-- l. 395 -->
+            <p class='noindent'><span class='ptmb8t-'>Rima
+            </span><span class='ptmr8t-'>[RI]</span></p>
+          </div><!-- l. 395 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-22-2' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 395 -->
+            <p class='noindent'></p><!-- l. 395 -->
+            <p class='noindent'><span class='ptmb8t-'>Rupes
+            </span><span class='ptmr8t-'>[RU]</span></p>
+          </div><!-- l. 395 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-22-3' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 395 -->
+            <p class='noindent'></p><!-- l. 395 -->
+            <p class='noindent'><span class='ptmb8t-'>Scopulus </span><span class='ptmr8t-'>[SC]</span></p>
+          </div><!-- l. 396 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-23-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-23-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 396 -->
+          <p class='noindent'><img alt='PIC' height='68' src='Images//toponomy_rima.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-23-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 397 -->
+          <p class='noindent'><img alt='PIC' height='65' src='Images//toponomy_rupes.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-23-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 398 -->
+          <p class='noindent'><img alt='PIC' height='65' src='Images//toponomy_scopulus.jpg' width='128' /></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-24-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-24-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 399 -->
+          <p class='noindent'><span class='ptmr8t-'>channel; long
+          narrow valley, fissure or channel on the Moon</span></p>
+        </td>
+        <td class='td11' id='TBL-225-24-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 399 -->
+          <p class='noindent'><span class='ptmr8t-'>linear scarp of
+          cliff face</span></p>
+        </td>
+        <td class='td11' id='TBL-225-24-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 399 -->
+          <p class='noindent'><span class='ptmr8t-'>cliff; lobate
+          or highly irregular scarp</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-25-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-25-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-225-26-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-26-1' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 400 -->
+            <p class='noindent'></p><!-- l. 400 -->
+            <p class='noindent'><span class='ptmb8t-'>Sinus
+            </span><span class='ptmr8t-'>[SI]</span></p>
+          </div><!-- l. 400 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-26-2' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 400 -->
+            <p class='noindent'></p><!-- l. 400 -->
+            <p class='noindent'><span class='ptmb8t-'>Sulcus
+            </span><span class='ptmr8t-'>[SU]</span></p>
+          </div><!-- l. 400 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-26-3' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 400 -->
+            <p class='noindent'></p><!-- l. 400 -->
+            <p class='noindent'><span class='ptmb8t-'>Terra
+            </span><span class='ptmr8t-'>[TA]</span></p>
+          </div><!-- l. 401 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-27-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-27-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 401 -->
+          <p class='noindent'><img alt='PIC' height='62' src='Images//toponomy_sinus.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-27-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 402 -->
+          <p class='noindent'><img alt='PIC' height='68' src='Images//toponomy_sulcus.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-27-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 403 -->
+          <p class='noindent'><img alt='PIC' height='68' src='Images//toponomy_terra.jpg' width='128' /></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-28-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-28-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 404 -->
+          <p class='noindent'><span class='ptmr8t-'>“bay”;
+          semi-enclosed dark area opening into a mare on the
+          Moon</span></p>
+        </td>
+        <td class='td11' id='TBL-225-28-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 404 -->
+          <p class='noindent'><span class='ptmr8t-'>complex area of
+          sub-parallel furrows and ridges</span></p>
+        </td>
+        <td class='td11' id='TBL-225-28-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 404 -->
+          <p class='noindent'><span class='ptmr8t-'>uplands or
+          highlands</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-29-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-29-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      <tr id='TBL-225-30-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-30-1' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 405 -->
+            <p class='noindent'></p><!-- l. 405 -->
+            <p class='noindent'><span class='ptmb8t-'>Tholus
+            </span><span class='ptmr8t-'>[TH]</span></p>
+          </div><!-- l. 405 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-30-2' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 405 -->
+            <p class='noindent'></p><!-- l. 405 -->
+            <p class='noindent'><span class='ptmb8t-'>Vallis
+            </span><span class='ptmr8t-'>[VA]</span></p>
+          </div><!-- l. 405 -->
+          <p class='noindent'></p>
+        </td>
+        <td class='td11' id='TBL-225-30-3' style='white-space:normal; text-align:left;'>
+          <div class='center'>
+            <!-- l. 405 -->
+            <p class='noindent'></p><!-- l. 405 -->
+            <p class='noindent'><span class='ptmb8t-'>Vastitas </span><span class='ptmr8t-'>[VS]</span></p>
+          </div><!-- l. 406 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-31-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-31-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 406 -->
+          <p class='noindent'><img alt='PIC' height='62' src='Images//toponomy_tholus.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-31-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 407 -->
+          <p class='noindent'><img alt='PIC' height='65' src='Images//toponomy_vallis.jpg' width='128' /></p>
+        </td>
+        <td class='td11' id='TBL-225-31-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 408 -->
+          <p class='noindent'><img alt='PIC' height='73' src='Images//toponomy_vastitas.jpg' width='128' /></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-32-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-32-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 409 -->
+          <p class='noindent'><span class='ptmr8t-'>dome; isolated
+          domical mountain or hill</span></p>
+        </td>
+        <td class='td11' id='TBL-225-32-2' style='white-space:normal; text-align:left;'>
+          <!-- l. 409 -->
+          <p class='noindent'><span class='ptmr8t-'>valley;
+          canyon-like, often sinuous trough</span></p>
+        </td>
+        <td class='td11' id='TBL-225-32-3' style='white-space:normal; text-align:left;'>
+          <!-- l. 409 -->
+          <p class='noindent'><span class='ptmr8t-'>“wasteland”;
+          extensive plains of lowlands, only on Mars</span></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-33-' style='vertical-align:baseline;'>
+        <td class='td11' colspan='3' id='TBL-225-33-1' style='white-space:normal; text-align:left;'></td>
+      </tr>
+      
+      
+      <tr id='TBL-225-36-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-36-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 410 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-37-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-37-1' style='white-space:normal; text-align:left;'>
+          <!-- l. 410 -->
+          <p class='noindent'></p>
+        </td>
+      </tr>
+      <tr id='TBL-225-38-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-225-38-1' style='white-space:normal; text-align:left;'></td>
+        <td class='td11' id='TBL-225-38-2' style='white-space:normal; text-align:left;'></td>
+        <td class='td11' id='TBL-225-38-3' style='white-space:normal; text-align:left;'></td>
+      </tr>
+    </table>
+  </div><!-- l. 412 -->
+  <p class='noindent'></p>
+  <h3 class='likesectionHead' id='author-and-acknowledgement'><a id='x33-770000E.6.1'></a><span class='ptmr8t-'>Author and
+  Acknowledgement</span></h3><!-- l. 414 -->
+  <p class='noindent'><span class='ptmr8t-'>The nomenclature
+  feature has been implemented by Teresa Huertas Roldán supported
+  by the “ESA Summer of Code in Space 2017” programme.</span></p>
+  <div class='footnotes'>
+    <!-- l. 17 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x29-bk' id='fn40x29'><sup class='textsuperscript'>1</sup></a></span><span class='ptmr8t-x-x-90'>History of Planetary Nomenclature –</span>
+    <a class='url' href='https://planetarynames.wr.usgs.gov/Page/History'><span class='ectt-0900'>https://planetarynames.wr.usgs.gov/Page/History</span></a></p><!-- l. 41 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x29-bk'><sup class='textsuperscript'>2</sup></a></span>
+    <a class='url' href='https://planetarynames.wr.usgs.gov'><span class='ectt-0900'>https://planetarynames.wr.usgs.gov</span></a><span class='ptmr8t-x-x-90'>,
+    visited on 2022-04-04</span></p><!-- l. 97 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x29-bk'><sup class='textsuperscript'>3</sup></a></span><span class='ptmr8t-x-x-90'>In earlier times, at least each seafaring
+    nation had its own zero meridian, usually running through an
+    official observatory.</span></p><!-- l. 150 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x29-bk'><sup class='textsuperscript'>4</sup></a></span><span class='ptmr8t-x-x-90'>IAU Working Group for Planetary System
+    Nomenclature –</span> <a class='url' href='https://planetarynames.wr.usgs.gov/'><span class='ectt-0900'>https://planetarynames.wr.usgs.gov/</span></a></p>
+    <!-- l. 154 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x29-bk'><sup class='textsuperscript'>5</sup></a></span>
+    <a class='url' href='https://planetarynames.wr.usgs.gov/TargetCoordinates'><span class='ectt-0900'>https://planetarynames.wr.usgs.gov/TargetCoordinates</span></a><span class='ptmr8t-x-x-90'>,
+    visited Jan.5, 2022</span></p><!-- l. 266 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x29-bk'><sup class='textsuperscript'>6</sup></a></span><span class='ptmr8t-x-x-90'>Surface Feature Categories –</span> <a class='url' href='https://planetarynames.wr.usgs.gov/Page/Categories'><span class='ectt-0900'>https://planetarynames.wr.usgs.gov/Page/Categories</span></a></p><!-- l. 369 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn40x29-bk'><sup class='textsuperscript'>7</sup></a></span>
+    <a class='url' href='https://planetarynames.wr.usgs.gov/images/Farouk_drawings_composite.pdf'><span class='ectt-0900'>https://planetarynames.wr.usgs.gov/images/Farouk_drawings_composite.pdf</span></a></p>
+  </div><!-- l. 11 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guideap6.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guideap4.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guideap4.html#tailguideap4.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guideap5.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa5.html#guideap5.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 11 -->
+  <p class='indent'><a id='tailguideap5.html'></a></p>
+</body>
+</html>

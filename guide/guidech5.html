@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 10 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech6.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#tailguidepa2.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguidech5.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#guidech5.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='chapterHead' id='files-and-directories'><span class='titlemark'><span class='ptmr8t-'>5.</span></span> <a id='x9-1140005'></a><span class='ptmr8t-'>Files and Directories</span></h2>
+  <h3 class='sectionHead' id='directories'><span class='titlemark'><span class='ptmr8t-'>5.1</span></span> <a id='x9-1150005.1'></a><span class='ptmr8t-'>Directories</span></h3><!-- l. 16 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium has many
+  data files containing such things as star catalogue data, nebula
+  images, button icons, font files and configuration files. When
+  Stellarium looks for a file, it looks in two places. First, it
+  looks in the </span><span class='ptmri8t-'>user
+  directory</span><span class='footnote-mark'><a href='#fn1x6' id='fn1x6-bk'><sup class='textsuperscript'>1</sup></a></span><a id='x9-115001f1'></a> <span class='ptmr8t-'>for the account which is
+  running Stellarium. If the file is not found there, Stellarium
+  looks in the </span><span class='ptmri8t-'>installation
+  directory</span><span class='footnote-mark'><a href='#fn2x6' id='fn2x6-bk'><sup class='textsuperscript'>2</sup></a></span><a id='x9-115002f2'></a><span class='ptmr8t-'>. Thus it is possible for
+  Stellarium to be installed by an administrative user and yet have
+  a writable configuration file for non-administrative users.
+  Another benefit of this method is on multi-user systems:
+  Stellarium can be installed by the administrator, and different
+  users can maintain their own configuration and other files in
+  their personal user accounts.</span></p><!-- l. 30 -->
+  <p class='indent'><span class='ptmr8t-'>In addition to the main
+  search path, Stellarium saves some files in other locations, for
+  example screens shots and recorded scripts.</span></p>
+  <!-- l. 33 -->
+  <p class='indent'><span class='ptmr8t-'>The locations of the user
+  directory, installation directory, </span><span class='ptmri8t-'>screenshot save directory </span><span class='ptmr8t-'>and </span><span class='ptmri8t-'>script save
+  directory </span><span class='ptmr8t-'>vary according to the
+  operating system and installation options used. The following
+  sections describe the locations for various operating
+  systems.</span></p><!-- l. 38 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='windows2'><span class='titlemark'><span class='ptmr8t-'>5.1.1</span></span> <a id='x9-1160005.1.1'></a><span class='ptmr8t-'>Windows</span></h4>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>installation directory</span></dt>
+    <dd class='description'>
+      <!-- l. 42 -->
+      <p class='noindent'><span class='ptmr8t-'>By default this
+      is </span><span class='ectt-1000'>C:\Program Files\Stellarium\</span><span class='ptmr8t-'>,
+      although this can be adjusted during the installation
+      process.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>user directory</span></dt>
+    <dd class='description'>
+      <!-- l. 45 -->
+      <p class='noindent'><span class='ptmr8t-'>This is the
+      Stellarium sub-folder in the Application Data folder for the
+      user account which is used to run Stellarium. Depending on
+      the version of Windows and its configuration, this could be
+      any of the following (each of these is tried, if it fails,
+      the next in the list if tried).</span></p>
+      <pre class='listings'>
+<span class='label'><a id='x9-116001r1'></a></span><span style='color:#000000'><span class='ectt-1000'>%</span></span><span style='color:#000000'><span class='ectt-1000'>APPDATA</span></span><span style='color:#000000'><span class='ectt-1000'>%\</span></span><span style='color:#000000'><span class='ectt-1000'>Stellarium</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span>
+<span class='label'><a id='x9-116002r2'></a></span><span style='color:#000000'><span class='ectt-1000'>%</span></span><span style='color:#000000'><span class='ectt-1000'>USERPROFILE</span></span><span style='color:#000000'><span class='ectt-1000'>%\</span></span><span style='color:#000000'><span class='ectt-1000'>Stellarium</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span>
+<span class='label'><a id='x9-116003r3'></a></span><span style='color:#000000'><span class='ectt-1000'>%</span></span><span style='color:#000000'><span class='ectt-1000'>HOMEDRIVE</span></span><span style='color:#000000'><span class='ectt-1000'>%\%</span></span><span style='color:#000000'><span class='ectt-1000'>HOMEPATH</span></span><span style='color:#000000'><span class='ectt-1000'>%\</span></span><span style='color:#000000'><span class='ectt-1000'>Stellarium</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span>
+<span class='label'><a id='x9-116004r4'></a></span><span style='color:#000000'><span class='ectt-1000'>%</span></span><span style='color:#000000'><span class='ectt-1000'>HOME</span></span><span style='color:#000000'><span class='ectt-1000'>%\</span></span><span style='color:#000000'><span class='ectt-1000'>Stellarium</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span>
+<span class='label'><a id='x9-116005r5'></a></span><span style='color:#000000'><span class='ectt-1000'>Stellarium</span></span><span style='color:#000000'><span class='ectt-1000'>’</span></span><span style='color:#000000'><span class='ectt-1000'>s</span></span><span style='color:#000000'> <span class='ectt-1000'>installation</span></span><span style='color:#000000'> <span class='ectt-1000'>directory</span></span>
+     
+<span class='label'><a id='x9-116006r6'></a></span></pre>
+<!-- l. 59 -->
+      <p class='noindent'><span class='ptmr8t-'>Thus, on a typical
+      Windows Vista/7/10 system with user “Bob Dobbs”, the user
+      directory will be:</span></p>
+      <pre class='listings'>
+<span class='label'><a id='x9-116007r1'></a></span><span style='color:#000000'><span class='ectt-1000'>C</span></span><span style='color:#000000'><span class='ectt-1000'>:\</span></span><span style='color:#000000'><span class='ectt-1000'>Users</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span><span style='color:#000000'><span class='ectt-1000'>Bob</span></span><span style='color:#000000'> <span class='ectt-1000'>Dobbs</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span><span style='color:#000000'><span class='ectt-1000'>AppData</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span><span style='color:#000000'><span class='ectt-1000'>Roaming</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span><span style='color:#000000'><span class='ectt-1000'>Stellarium</span></span><span style='color:#000000'><span class='ectt-1000'>\</span></span>
+     
+<span class='label'><a id='x9-116008r2'></a></span></pre>
+<!-- l. 66 -->
+      <p class='noindent'><span class='ptmr8t-'>The user data
+      directory is unfortunately hidden by default. To make it
+      accessible in the Windows file explorer, open an
+      </span><span class='pagd8t-'>Explorer </span><span class='ptmr8t-'>window and select </span><span class='fbox'><span class='pagk8t-'>Organize... &gt; Folder and
+      search options</span></span><span class='ptmr8t-'>. Make sure
+      folders marked as hidden are now displayed. Also, deselect
+      the checkbox to “hide known file name
+      endings”.</span><span class='footnote-mark'><a href='#fn3x6' id='fn3x6-bk'><sup class='textsuperscript'>3</sup></a></span><a id='x9-116009f3'></a></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>screenshot save directory</span></dt>
+    <dd class='description'>
+      <!-- l. 78 -->
+      <p class='noindent'><span class='ptmr8t-'>Screenshots will be
+      saved to the </span><span class='ectt-1000'>Pictures/Stellarium </span><span class='ptmr8t-'>directory, although this can be changed in the GUI
+      (see section </span><a href='guidech4.html#the-tools-tab'><span class='ptmr8t-'>4.3.5</span><!-- tex4ht:ref: sec:gui:configuration:tools  --></a><span class='ptmr8t-'>)
+      or with a command line option (see
+      section </span><a href='guidech6.html#command-line-options'><span class='ptmr8t-'>6.1</span><!-- tex4ht:ref: sec:CommandLineOptions  --></a><span class='ptmr8t-'>).</span></p>
+    </dd>
+  </dl><!-- l. 84 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='macos2'><span class='titlemark'><span class='ptmr8t-'>5.1.2</span></span> <a id='x9-1170005.1.2'></a><span class='ptmr8t-'>macOS</span></h4>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>installation directory</span></dt>
+    <dd class='description'>
+      <!-- l. 88 -->
+      <p class='noindent'><span class='ptmr8t-'>This is found
+      inside the application bundle, </span><span class='ectt-1000'>Stellarium.app</span><span class='ptmr8t-'>.
+      See </span><span class='ptmri8t-'>The Anatomy of macOS App
+      Bundles</span><span class='footnote-mark'><a href='#fn4x6' id='fn4x6-bk'><sup class='textsuperscript'>4</sup></a></span><a id='x9-117001f4'></a>
+      <span class='ptmr8t-'>or </span><span class='ptmri8t-'>Bundle
+      Programming Guide</span><span class='footnote-mark'><a href='#fn5x6' id='fn5x6-bk'><sup class='textsuperscript'>5</sup></a></span><a id='x9-117002f5'></a>
+      <span class='ptmr8t-'>for more information.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>user directory</span></dt>
+    <dd class='description'>
+      <!-- l. 93 -->
+      <p class='noindent'><span class='ptmr8t-'>This is the
+      sub-directory </span><span class='ectt-1000'>~/Library/Application Support/Stellarium
+      </span><span class='ptmr8t-'>of the user’s home
+      directory.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>screenshot save directory</span></dt>
+    <dd class='description'>
+      <!-- l. 96 -->
+      <p class='noindent'><span class='ptmr8t-'>Screenshots are
+      saved to the user’s Desktop.</span></p>
+    </dd>
+  </dl><!-- l. 100 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='linux2'><span class='titlemark'><span class='ptmr8t-'>5.1.3</span></span> <a id='x9-1180005.1.3'></a><span class='ptmr8t-'>Linux</span></h4>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>installation directory</span></dt>
+    <dd class='description'>
+      <!-- l. 104 -->
+      <p class='noindent'><span class='ptmr8t-'>This is in
+      the </span><span class='ectt-1000'>share/stellarium
+      </span><span class='ptmr8t-'>sub-directory of the installation
+      prefix, i.e., usually </span><span class='ectt-1000'>/usr/share/stellarium</span><span class='ptmr8t-'>.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>user directory</span></dt>
+    <dd class='description'>
+      <!-- l. 107 -->
+      <p class='noindent'><span class='ptmr8t-'>This is the
+      </span><span class='ectt-1000'>.stellarium </span><span class='ptmr8t-'>sub-directory of user’s home directory,
+      i.e., </span><span class='ectt-1000'>~/.stellarium/</span><span class='ptmr8t-'>. This
+      is a hidden folder, so if you are using a graphical file
+      browser, you may want to change its settings to “display
+      hidden folders”.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>screenshot save directory</span></dt>
+    <dd class='description'>
+      <!-- l. 112 -->
+      <p class='noindent'><span class='ptmr8t-'>Screenshots are
+      saved to the user’s home directory.</span></p>
+    </dd>
+  </dl><!-- l. 116 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='bsdsolarisopenindiana2'><span class='titlemark'><span class='ptmr8t-'>5.1.4</span></span> <a id='x9-1190005.1.4'></a><span class='ptmr8t-'>*BSD/Solaris/OpenIndiana</span></h4>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>installation directory</span></dt>
+    <dd class='description'>
+      <!-- l. 120 -->
+      <p class='noindent'><span class='ptmr8t-'>This is in
+      the </span><span class='ectt-1000'>share/stellarium
+      </span><span class='ptmr8t-'>sub-directory of the installation
+      prefix, i.e., usually </span><span class='ectt-1000'>/usr/local/share/stellarium/</span><span class='ptmr8t-'>.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>user directory</span></dt>
+    <dd class='description'>
+      <!-- l. 123 -->
+      <p class='noindent'><span class='ptmr8t-'>This is the
+      </span><span class='ectt-1000'>.stellarium </span><span class='ptmr8t-'>sub-directory of user’s home directory,
+      i.e., </span><span class='ectt-1000'>~/.stellarium/</span><span class='ptmr8t-'>. This
+      is a hidden folder, so if you are using a graphical file
+      browser, you may want to change its settings to “display
+      hidden folders”.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>screenshot save directory</span></dt>
+    <dd class='description'>
+      <!-- l. 128 -->
+      <p class='noindent'><span class='ptmr8t-'>Screenshots are
+      saved to the user’s home directory.</span></p>
+    </dd>
+  </dl><!-- l. 132 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='haiku2'><span class='titlemark'><span class='ptmr8t-'>5.1.5</span></span> <a id='x9-1200005.1.5'></a><span class='ptmr8t-'>Haiku</span></h4>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>installation directory</span></dt>
+    <dd class='description'>
+      <!-- l. 136 -->
+      <p class='noindent'><span class='ptmr8t-'>This is in
+      the </span><span class='ectt-1000'>/boot/system/data/stellarium/ </span><span class='ptmr8t-'>sub-directory.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>user directory</span></dt>
+    <dd class='description'>
+      <!-- l. 138 -->
+      <p class='noindent'><span class='ptmr8t-'>This is in the
+      user’s home directory, i.e., </span><span class='ectt-1000'>~/config/settings/Stellarium/ </span><span class='ptmr8t-'>or the sub-directory </span><span class='ectt-1000'>/boot/home/config/settings/Stellarium/</span><span class='ptmr8t-'>.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ptmb8t-'>screenshot save directory</span></dt>
+    <dd class='description'>
+      <!-- l. 141 -->
+      <p class='noindent'><span class='ptmr8t-'>Screenshots are
+      saved to the user’s home directory.</span></p>
+    </dd>
+  </dl><!-- l. 146 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='customized-location'><span class='titlemark'><span class='ptmr8t-'>5.1.6</span></span> <a id='x9-1210005.1.6'></a><span class='ptmr8t-'>Customized
+  Location</span></h4><!-- l. 149 -->
+  <p class='noindent'><span class='ptmr8t-'>Some users may prefer
+  non-standard locations for their own data, for example when the
+  Windows </span><span class='ectt-1000'>C: </span><span class='ptmr8t-'>drive (which usually contains user data), or the
+  Linux </span><span class='ectt-1000'>/home </span><span class='ptmr8t-'>partition has become too small to hold tens of
+  high-resolution landscapes or detailed 3D sceneries. You can move
+  the entire directory elsewhere and use an environment
+  variable </span><span class='ectt-1000'>STEL_USERDIR
+  </span><span class='ptmr8t-'>that contains the pathname.</span></p>
+  <!-- l. 157 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='directory-structure'><span class='titlemark'><span class='ptmr8t-'>5.2</span></span> <a id='x9-1220005.2'></a><span class='ptmr8t-'>Directory Structure</span></h3><!-- l. 160 -->
+  <p class='noindent'><span class='ptmr8t-'>Within the
+  </span><span class='ptmri8t-'>installation directory </span><span class='ptmr8t-'>and </span><span class='ptmri8t-'>user directory
+  </span><span class='ptmr8t-'>defined in section </span><a href='#directories'><span class='ptmr8t-'>5.1</span>
+  <!-- tex4ht:ref: sec:Directories  --></a><span class='ptmr8t-'>,
+  files are arranged in the following sub-directories.</span></p>
+  <dl class='description'>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>landscapes/</span></dt>
+    <dd class='description'>
+      <!-- l. 165 -->
+      <p class='noindent'><span class='ptmr8t-'>contains data files
+      and textures used for Stellarium’s various landscapes. Each
+      landscape has its own sub-directory. The name of this
+      sub-directory is called the </span><span class='ptmri8t-'>landscape ID</span><span class='ptmr8t-'>, which
+      is used to specify the default landscape in the main
+      configuration file, or in script commands.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>skycultures/</span></dt>
+    <dd class='description'>
+      <!-- l. 170 -->
+      <p class='noindent'><span class='ptmr8t-'>contains
+      constellations, common star names and constellation artwork
+      for Stellarium’s many sky cultures. Each culture has its own
+      sub-directory in the </span><span class='ectt-1000'>skycultures </span><span class='ptmr8t-'>directory.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>scripts/</span></dt>
+    <dd class='description'>
+      <!-- l. 173 -->
+      <p class='noindent'><span class='ptmr8t-'>contains your own
+      scripts. These can be used to create complex demonstrations
+      (see ch. </span><a href='guidech17.html#scripting2'><span class='ptmr8t-'>17</span>
+      <!-- tex4ht:ref: ch:scripting  --></a><span class='ptmr8t-'>).</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>nebulae/</span></dt>
+    <dd class='description'>
+      <!-- l. 175 -->
+      <p class='noindent'><span class='ptmr8t-'>contains data and
+      image files for nebula textures. In the future Stellarium may
+      be able to support multiple sets of nebula images and switch
+      between them at runtime. This feature is not implemented for
+      version 26.4, although the directory structure is in
+      place – each set of nebula textures has its own sub-directory
+      in the nebulae directory.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>stars/</span></dt>
+    <dd class='description'>
+      <!-- l. 182 -->
+      <p class='noindent'><span class='ptmr8t-'>contains
+      Stellarium’s star catalogues. In the future Stellarium may be
+      able to support multiple star catalogues and switch between
+      them at runtime. This feature is not implemented for
+      version 26.4, although the directory structure is in
+      place – each star catalogue has its own sub-directory in the
+      stars directory.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>data/</span></dt>
+    <dd class='description'>
+      <!-- l. 189 -->
+      <p class='noindent'><span class='ptmr8t-'>contains
+      miscellaneous data files including fonts, solar system data,
+      city locations, etc.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>textures/</span></dt>
+    <dd class='description'>
+      <!-- l. 191 -->
+      <p class='noindent'><span class='ptmr8t-'>contains
+      miscellaneous texture files, such as the graphics for the
+      toolbar buttons, planet texture maps, etc.</span></p>
+    </dd>
+    <dt class='description'><!--  -->
+    <span class='ectt-1000'>ephem/</span></dt>
+    <dd class='description'>
+      <!-- l. 193 -->
+      <p class='noindent'><span class='ptmr8t-'>(optional) may
+      contain data files for planetary ephemerides DE430, DE431,
+      DE440 and DE441 (see </span><a href='#alternative-planet-ephemerides-de-de-de-de'><span class='ptmr8t-'>5.5.3</span>
+      <!-- tex4ht:ref: sec:ExtraData:ephemerides  --></a><span class='ptmr8t-'>).</span></p>
+    </dd>
+  </dl><!-- l. 197 -->
+  <p class='indent'><span class='ptmr8t-'>If any file exists in
+  both the installation directory and user directory, the version
+  in the user directory will be used. Thus it is possible to
+  override settings which are part of the main Stellarium
+  installation by copying the relevant file to the user area and
+  modifying it there.</span></p><!-- l. 203 -->
+  <p class='indent'><span class='ptmr8t-'>It is recommended to add
+  new landscapes or sky cultures by creating the relevant files and
+  directories within the user directory, leaving the installation
+  directory unchanged. In this manner different users on a
+  multi-user system can customise Stellarium without affecting the
+  other users, and updating Stellarium will not risk the loss of
+  your own data.</span></p><!-- l. 210 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='the-logfile'><span class='titlemark'><span class='ptmr8t-'>5.3</span></span> <a id='x9-1230005.3'></a><span class='ptmr8t-'>The Logfile</span></h3><!-- l. 213 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium reports
+  various events and confirmations to a </span><span class='ptmri8t-'>logfile</span><span class='ptmr8t-'>,
+  </span><span class='ectt-1000'>log.txt</span><span class='ptmr8t-'>, in
+  the </span><span class='ptmri8t-'>user
+  directory</span><span class='ptmr8t-'>. This has the same content
+  as you can see on the console on Linux when you start Stellarium
+  on the command line. Normally you don’t need to bother with its
+  contents, however, if Stellarium behaves unexpectedly, crashes,
+  or shows other problems, a quick look into this file may help to
+  identify the problem. Also when you report a problem to the
+  developers in the hope that they (we) can ’fix’ anything, this
+  logfile is an essential ingredient to your report. The logfile
+  can also be displayed within the program: press
+  </span><span class='fbox'><span class='pagd8t-'>F1</span></span>
+  <span class='ptmr8t-'>to call the help panel, and select the
+  Logfile tab.</span></p><!-- l. 222 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='the-main-configuration-file'><span class='titlemark'><span class='ptmr8t-'>5.4</span></span> <a id='x9-1240005.4'></a><span class='ptmr8t-'>The Main Configuration File</span></h3><!-- l. 225 -->
+  <p class='noindent'><span class='ptmr8t-'>The main
+  </span><span class='ptmri8t-'>configuration file </span><span class='ptmr8t-'>is read each time Stellarium starts, and settings such
+  as the observer’s location and display preferences are taken from
+  it. Ideally this mechanism should be totally transparent to the
+  user – anything that is configurable should be configured “in”
+  the program GUI. However, at time of writing Stellarium isn’t
+  quite complete in this respect, despite improvements in each
+  version. Some settings, esp. color values for some lines,
+  grids, etc. can only be changed by directly editing the
+  configuration file.</span><span class='footnote-mark'><a href='#fn6x6' id='fn6x6-bk'><sup class='textsuperscript'>6</sup></a></span><a id='x9-124001f6'></a>
+  <span class='ptmr8t-'>This section describes some of the settings
+  a user may wish to modify in this way, and how to do
+  it.</span></p><!-- l. 238 -->
+  <p class='indent'><span class='ptmr8t-'>The name of the
+  configuration file is </span><span class='ectt-1000'>config.ini</span><span class='footnote-mark'><a href='#fn7x6' id='fn7x6-bk'><sup class='textsuperscript'>7</sup></a></span><a id='x9-124002f7'></a><span class='ptmr8t-'>. If the configuration
+  file does not exist in the </span><span class='ptmri8t-'>user
+  directory </span><span class='ptmr8t-'>when Stellarium is started
+  (e.g., the first time the user starts the program), one will be
+  created with default values for all settings (refer to
+  section </span><a href='#files-and-directories'><span class='ptmr8t-'>5</span><!-- tex4ht:ref: sec:FilesAndDirectories  --></a>
+  <span class='ptmr8t-'>Files and Directories for the location of
+  the user directory on your operating system).</span></p>
+  <!-- l. 251 -->
+  <p class='indent'><span class='ptmr8t-'>The configuration file is
+  a regular text file, so all you need to edit it is a text editor
+  like </span><span class='pagd8t-'>Notepad </span><span class='ptmr8t-'>on Windows, </span><span class='pagd8t-'>Text
+  Edit </span><span class='ptmr8t-'>on the Mac, or
+  </span><span class='pagd8t-'>nano</span><span class='ptmr8t-'>/</span><span class='pagd8t-'>vi</span><span class='ptmr8t-'>/</span><span class='pagd8t-'>gedit</span><span class='ptmr8t-'>/</span><span class='pagd8t-'>emacs</span><span class='ptmr8t-'>/</span><span class='pagd8t-'>leafpad
+  </span><span class='ptmr8t-'>etc. on Linux.</span></p><!-- l. 257 -->
+  <p class='indent'><span class='ptmr8t-'>A complete list of
+  configuration file options and values may be found in
+  appendix </span><a href='guideap4.html#program-configuration'><span class='ptmr8t-'>D.1</span>
+  <!-- tex4ht:ref: sec:config.ini  --></a><span class='ptmr8t-'>.</span></p><!-- l. 261 -->
+  <p class='noindent'></p>
+  <h3 class='sectionHead' id='getting-extra-data'><span class='titlemark'><span class='ptmr8t-'>5.5</span></span> <a id='x9-1250005.5'></a><span class='ptmr8t-'>Getting Extra Data</span></h3><!-- l. 264 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='more-stars'><span class='titlemark'><span class='ptmr8t-'>5.5.1</span></span> <a id='x9-1260005.5.1'></a><span class='ptmr8t-'>More Stars</span></h4>
+  <!-- l. 266 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium is packaged
+  with over 600 thousand stars in the normal program download, but
+  much larger star catalogues may be downloaded in the
+  </span><span class='ptmri8t-'>Tools </span><span class='ptmr8t-'>tab of
+  the </span><span class='ptmri8t-'>Configuration
+  </span><span class='ptmr8t-'>dialog (</span><span class='fbox'><img alt='PIC' height='10' src='Images//btd_config.png' width='10' /></span>
+  <span class='ptmr8t-'>or </span><span class='fbox'><span class='pagd8t-'>F2</span></span><span class='ptmr8t-'>).</span></p>
+  <!-- l. 271 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='more-deepsky-objects'><span class='titlemark'><span class='ptmr8t-'>5.5.2</span></span> <a id='x9-1270005.5.2'></a><span class='ptmr8t-'>More Deep-Sky
+  Objects</span></h4><!-- l. 274 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium is packaged
+  with over 94 thousand deep-sky objects</span><span class='footnote-mark'><a href='#fn8x6' id='fn8x6-bk'><sup class='textsuperscript'>8</sup></a></span><a id='x9-127001f8'></a>
+  <span class='ptmr8t-'>in the normal program download (the
+  </span><span class='ptmri8t-'>standard edition </span><span class='ptmr8t-'>of Stellarium DSO catalog</span><span class='footnote-mark'><a href='#fn9x6' id='fn9x6-bk'><sup class='textsuperscript'>9</sup></a></span><a id='x9-127002f9'></a><span class='ptmr8t-'>, see section</span>
+  <a href='guidech8.html#stellarium-dso-catalog'><span class='ptmr8t-'>8.1</span><!-- tex4ht:ref: sec:dso:catalog  --></a><span class='ptmr8t-'>),
+  but an </span><span class='ptmri8t-'>extended edition
+  </span><span class='ptmr8t-'>of DSO catalog with over one million
+  objects (up to </span><span class='zptmcm7t-'>20</span><span class='zptmcm7m-'>.</span><span class='zptmcm7t-'>0</span><sup><span class='zptmcm7m-x-x-74'>m</span></sup> <span class='ptmr8t-'>for
+  galaxies) may be downloaded from Stellarium’s Github
+  website</span><span class='footnote-mark'><a href='#fn10x6' id='fn10x6-bk'><sup class='textsuperscript'>10</sup></a></span><a id='x9-127003f10'></a><span class='ptmr8t-'>:</span></p><!-- l. 282 -->
+  <p class='noindent'><!-- tex4ht:inline --></p>
+  <div class='tabular'>
+    <table class='tabular' id='TBL-12'>
+      <colgroup id='TBL-12-1g'>
+        <col id='TBL-12-1' />
+        <col id='TBL-12-2' />
+        <col id='TBL-12-3' />
+        <col id='TBL-12-4' />
+      </colgroup>
+      <tr id='TBL-12-1-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-12-1-1' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Version;
+        Edition</span></td>
+        <td class='td11' id='TBL-12-1-2' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Filename</span></td>
+        <td class='td11' id='TBL-12-1-3' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>MD5
+        hash</span></td>
+        <td class='td11' id='TBL-12-1-4' style='white-space:nowrap; text-align:right;'><span class='ptmri8t-'>Size</span></td>
+      </tr>
+      <tr id='TBL-12-2-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-12-2-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>3.23;
+        extended</span></td>
+        <td class='td11' id='TBL-12-2-2' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>catalog-3.23.dat</span></td>
+        <td class='td11' id='TBL-12-2-3' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>56dfcdcedc3bfc18ce730984ab039308</span></td>
+        <td class='td11' id='TBL-12-2-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>28MB</span></td>
+      </tr>
+      
+    </table>
+  </div><!-- l. 288 -->
+  <p class='indent'><span class='ptmr8t-'>The file can be placed in
+  a folder named </span><span class='ectt-1000'>nebulae/default </span><span class='ptmr8t-'>inside
+  the </span><span class='ptmri8t-'>user directory
+  </span><span class='ptmr8t-'>(see section </span><a href='#directory-structure'><span class='ptmr8t-'>5.2</span>
+  <!-- tex4ht:ref: sec:FilesAndDirectories:DirectoryStructure  --></a><span class='ptmr8t-'>).</span></p><!-- l. 291 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='alternative-planet-ephemerides-de-de-de-de'><span class='titlemark'><span class='ptmr8t-'>5.5.3</span></span> <a id='x9-1280005.5.3'></a><span class='ptmr8t-'>Alternative Planet
+  Ephemerides: DE430, DE431, DE440, DE441</span></h4><!-- l. 294 -->
+  <p class='noindent'><span class='ptmr8t-'>By default, Stellarium
+  uses the </span><span class='ptmri8t-'>VSOP87 </span><span class='ptmr8t-'>planetary theory, an analytical solution which is able
+  to deliver planetary positions for any input
+  date (</span><a id='x9-128001'></a><span class='ptmr8t-'>P.
+  Bretagnon and Francou,</span> <a href='guideli2.html#cite.0@1988A&amp;A...202..309B'><span class='ptmr8t-'>1988</span></a><span class='ptmr8t-'>). However, its
+  use is recommended only for the year range </span><span class='zptmcm7y-'>−</span><span class='zptmcm7t-'>4000</span><span class='zptmcm7m-'>…</span><span class='zptmcm7t-'>+8000</span><span class='ptmr8t-'>. Outside this
+  range, it seems to be usable for a few more millennia without too
+  great errors, but with degrading accuracy. Likewise for the moon,
+  Stellarium by default uses ELP 2000-82B (</span><a id='x9-128002'></a><span class='ptmr8t-'>Chapront-Touze,</span>
+  <a href='guideli2.html#cite.0@1982CeMec..26...63C'><span class='ptmr8t-'>1982</span></a><span class='ptmr8t-'>;</span> <a id='x9-128003'></a><span class='ptmr8t-'>Chapront-Touzé and
+  Chapront,</span> <a href='guideli2.html#cite.0@1983A&amp;A...124...50C'><span class='ptmr8t-'>1983</span></a><span class='ptmr8t-'>;</span> <a id='x9-128004'></a><span class='ptmr8t-'>Chapront-Touzé and
+  Chapront,</span> <a href='guideli2.html#cite.0@ELP2000-82B'><span class='ptmr8t-'>1988b</span></a><span class='ptmr8t-'>).</span></p>
+  <!-- l. 301 -->
+  <p class='indent'><span class='ptmr8t-'>Since v0.15.0 you can
+  install extra data files which allow access to the numerical
+  integration runs </span><span class='ptmri8t-'>DE430
+  </span><span class='ptmr8t-'>and </span><span class='ptmri8t-'>DE431 </span><span class='ptmr8t-'>(</span><a id='x9-128005'></a><span class='ptmr8t-'>Folkner et al.,</span>
+  <a href='guideli2.html#cite.0@DE43x'><span class='ptmr8t-'>2014</span></a><span class='ptmr8t-'>), and meanwhile
+  also </span><span class='ptmri8t-'>DE440 </span><span class='ptmr8t-'>and </span><span class='ptmri8t-'>DE441
+  </span><span class='ptmr8t-'>(</span><a id='x9-128006'></a><span class='ptmr8t-'>Park et al.,</span> <a href='guideli2.html#cite.0@DE44x'><span class='ptmr8t-'>2021</span></a><span class='ptmr8t-'>), from NASA’s Jet
+  Propulsion Laboratory (JPL). The data files have to be downloaded
+  separately, and most users will likely not need them. DE430 and
+  DE440 provide highly accurate data for the years
+  </span><span class='zptmcm7t-'>+1550</span><span class='zptmcm7m-'>…</span><span class='zptmcm7t-'>+2650</span><span class='ptmr8t-'>, while DE431 and
+  DE441 covers years </span><span class='zptmcm7y-'>−</span><span class='zptmcm7t-'>13000</span><span class='zptmcm7m-'>…</span><span class='zptmcm7t-'>+17000</span><span class='ptmr8t-'>, which allows
+  e.g. archaeoastronomical research on Mesolithic landscapes.
+  (But see Appendix </span><a href='guideap6.html#accuracy'><span class='ptmr8t-'>F</span>
+  <!-- tex4ht:ref: ch:Accuracy  --></a><span class='ptmr8t-'>!)
+  Outside these year ranges, positional computation falls back to
+  VSOP87.</span></p><!-- l. 311 -->
+  <p class='indent'><span class='ptmr8t-'>Some current
+  approximations may still lead to numerical data which differ
+  slightly from best possible ephemerides. Please at least compare
+  with JPL Horizons</span><span class='footnote-mark'><a href='#fn11x6' id='fn11x6-bk'><sup class='textsuperscript'>11</sup></a></span><a id='x9-128007f11'></a>
+  <span class='ptmr8t-'>for dependable results.</span></p>
+  <!-- l. 314 -->
+  <p class='indent'><span class='ptmr8t-'>To enable use of these
+  data, download the files from JPL</span><span class='footnote-mark'><a href='#fn12x6' id='fn12x6-bk'><sup class='textsuperscript'>12</sup></a></span><a id='x9-128008f12'></a><span class='ptmr8t-'>:</span></p>
+  <!-- l. 318 -->
+  <p class='noindent'><!-- tex4ht:inline --></p>
+  <div class='tabular'>
+    <table class='tabular' id='TBL-13'>
+      <colgroup id='TBL-13-1g'>
+        <col id='TBL-13-1' />
+        <col id='TBL-13-2' />
+        <col id='TBL-13-3' />
+        <col id='TBL-13-4' />
+      </colgroup>
+      <tr id='TBL-13-1-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-13-1-1' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Ephemeris</span></td>
+        <td class='td11' id='TBL-13-1-2' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>Filename</span></td>
+        <td class='td11' id='TBL-13-1-3' style='white-space:nowrap; text-align:left;'><span class='ptmri8t-'>MD5
+        hash</span></td>
+        <td class='td11' id='TBL-13-1-4' style='white-space:nowrap; text-align:right;'><span class='ptmri8t-'>Size</span></td>
+      </tr>
+      <tr id='TBL-13-2-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-13-2-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>DE430</span></td>
+        <td class='td11' id='TBL-13-2-2' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>linux_p1550p2650.430</span></td>
+        <td class='td11' id='TBL-13-2-3' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>707c4262533d52d59abaaaa5e69c5738</span></td>
+        <td class='td11' id='TBL-13-2-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>97.5
+        MB</span></td>
+      </tr>
+      <tr id='TBL-13-3-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-13-3-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>DE431</span></td>
+        <td class='td11' id='TBL-13-3-2' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>lnxm13000p17000.431</span></td>
+        <td class='td11' id='TBL-13-3-3' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>fad0f432ae18c330f9e14915fbf8960a</span></td>
+        <td class='td11' id='TBL-13-3-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>2.59
+        GB</span></td>
+      </tr>
+      <tr id='TBL-13-4-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-13-4-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>DE440</span></td>
+        <td class='td11' id='TBL-13-4-2' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>linux_p1550p2650.440</span></td>
+        <td class='td11' id='TBL-13-4-3' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>9dc8a9cefd32b0090002407847e718ba</span></td>
+        <td class='td11' id='TBL-13-4-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>97.5
+        MB</span></td>
+      </tr>
+      <tr id='TBL-13-5-' style='vertical-align:baseline;'>
+        <td class='td11' id='TBL-13-5-1' style='white-space:nowrap; text-align:left;'><span class='ptmr8t-'>DE441</span></td>
+        <td class='td11' id='TBL-13-5-2' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>linux_m13000p17000.441</span></td>
+        <td class='td11' id='TBL-13-5-3' style='white-space:nowrap; text-align:left;'><span class='ectt-1000'>4e3b924463d17b68ec9c4a18240300cd</span></td>
+        <td class='td11' id='TBL-13-5-4' style='white-space:nowrap; text-align:right;'><span class='ptmr8t-'>2.59
+        GB</span></td>
+      </tr>
+      
+    </table>
+  </div><!-- l. 328 -->
+  <p class='indent'><span class='ptmr8t-'>The files can be placed
+  in a folder named </span><span class='ectt-1000'>ephem
+  </span><span class='ptmr8t-'>inside either the </span><span class='ptmri8t-'>installation directory </span><span class='ptmr8t-'>or
+  the </span><span class='ptmri8t-'>user directory
+  </span><span class='ptmr8t-'>(see</span> <a href='#directory-structure'><span class='ptmr8t-'>5.2</span>
+  <!-- tex4ht:ref: sec:FilesAndDirectories:DirectoryStructure  --></a><span class='ptmr8t-'>).
+  Alternatively, if you have them already stored elsewhere, you may
+  add the path to </span><span class='ectt-1000'>config.ini
+  </span><span class='ptmr8t-'>like:</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x9-128009r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>astro</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x9-128010r2'></a></span><span style='color:#000000'><span class='ectt-1000'>de430_path</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>C</span></span><span style='color:#000000'><span class='ectt-1000'>:/</span></span><span style='color:#000000'><span class='ectt-1000'>Astrodata</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>JPL_DE43x</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>linux_p1550p2650</span></span><span style='color:#000000'><span class='ectt-1000'>.430</span></span>
+<span class='label'><a id='x9-128011r3'></a></span><span style='color:#000000'><span class='ectt-1000'>de431_path</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>C</span></span><span style='color:#000000'><span class='ectt-1000'>:/</span></span><span style='color:#000000'><span class='ectt-1000'>Astrodata</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>JPL_DE43x</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>lnxm13000p17000</span></span><span style='color:#000000'><span class='ectt-1000'>.431</span></span>
+<span class='label'><a id='x9-128012r4'></a></span><span style='color:#000000'><span class='ectt-1000'>de440_path</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>C</span></span><span style='color:#000000'><span class='ectt-1000'>:/</span></span><span style='color:#000000'><span class='ectt-1000'>Astrodata</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>JPL_DE44x</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>linux_p1550p2650</span></span><span style='color:#000000'><span class='ectt-1000'>.440</span></span>
+<span class='label'><a id='x9-128013r5'></a></span><span style='color:#000000'><span class='ectt-1000'>de441_path</span></span><span style='color:#000000'> <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>C</span></span><span style='color:#000000'><span class='ectt-1000'>:/</span></span><span style='color:#000000'><span class='ectt-1000'>Astrodata</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>JPL_DE44x</span></span><span style='color:#000000'><span class='ectt-1000'>/</span></span><span style='color:#000000'><span class='ectt-1000'>linux_m13000p17000</span></span><span style='color:#000000'><span class='ectt-1000'>.441</span></span>
+   
+<span class='label'><a id='x9-128014r6'></a></span></pre>
+<!-- l. 341 -->
+  <p class='indent'><span class='ptmr8t-'>For fast access avoid
+  storing them on a network drive or USB pendrive!</span></p>
+  <!-- l. 343 -->
+  <p class='indent'><span class='ptmr8t-'>You activate use of
+  either ephemeris in the </span><span class='ptmri8t-'>Configuration </span><span class='ptmr8t-'>panel
+  (</span><span class='fbox'><span class='pagd8t-'>F2</span></span><span class='ptmr8t-'>). If you
+  activate more than one, preference will be given for DE440 over
+  DE441 if the simulation time allows it. Only if DE44x are not
+  enabled, DE430 is given preference over DE431 if simulation time
+  allows it. Outside of the valid times, VSOP87 will always be
+  used.</span></p><!-- l. 350 -->
+  <p class='noindent'><span class='paragraphHead' id='acknowledgement'><a id='x9-1290005.5.3'></a><span class='ptmb8t-'>Acknowledgement</span></span> <span class='ptmr8t-'>The
+  optional use of DE430/431 has been supported by the ESA Summer of
+  Code in Space 2015 initiative.</span></p><!-- l. 354 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='gps-position'><span class='titlemark'><span class='ptmr8t-'>5.5.4</span></span> <a id='x9-1300005.5.4'></a><span class='ptmr8t-'>GPS
+  Position</span></h4><!-- l. 357 -->
+  <p class='noindent'><span class='ptmr8t-'>In the
+  </span><span class='ptmri8t-'>Location </span><span class='ptmr8t-'>panel (see section </span><a href='guidech4.html#setting-your-location'><span class='ptmr8t-'>4.2</span>
+  <!-- tex4ht:ref: sec:gui:location  --></a><span class='ptmr8t-'>)
+  you can receive your location from a </span><span class='ptmri8t-'>GPS </span><span class='ptmr8t-'>device. The exact way
+  to receive GPS location depends on your operating
+  system.</span></p><!-- l. 362 -->
+  <p class='noindent'></p>
+  <h5 class='subsubsectionHead' id='gpsd-linux-macos-only'><span class='titlemark'><span class='ptmr8t-'>5.5.4.1</span></span> <a id='x9-1310005.5.4.1'></a><span class='ptmr8t-'>GPSD (Linux, macOS
+  only)</span></h5><!-- l. 365 -->
+  <p class='noindent'><span class='ptmr8t-'>On Linux, Mac-OS X and
+  other Unixoid platforms, Stellarium preferably should not connect
+  directly to a GPS USB device, serial device, bluetooth device,
+  etc., but use a connection to the </span><span class='pagd8t-'>gpsd </span><span class='ptmr8t-'>daemon running on a
+  computer in your network which provides GPS services concurrently
+  for any interested application. In most cases, this will be
+  a </span><span class='pagd8t-'>gpsd </span><span class='ptmr8t-'>running on your localhost, receiving data from some GPS
+  device plugged in via USB. Please follow instructions by
+  the </span><span class='pagd8t-'>gpsd </span><span class='ptmr8t-'>authors</span><span class='footnote-mark'><a href='#fn13x6' id='fn13x6-bk'><sup class='textsuperscript'>13</sup></a></span><a id='x9-131001f13'></a>
+  <span class='ptmr8t-'>to properly configure this system daemon. A
+  few hints:</span></p>
+  <ul class='itemize1'>
+    <li class='itemize'><span class='ptmr8t-'>On Ubuntu 16.04 and
+      likely other systems, USB hotplug devices are handled by
+      the </span><span class='pagd8t-'>udev </span><span class='ptmr8t-'>daemon which detects newly plugged-in devices and
+      creates device files in the </span><span class='ectt-1000'>/dev </span><span class='ptmr8t-'>directory.
+      Unfortunately, most GPS devices use the Prolific 2303 chipset
+      in their serial-to-USB converter and are identified as such,
+      without other unique information like serial numbers. This
+      chipset is also used in other Serial-to-USB converter cables,
+      and to avoid conflicts the according rule has been disabled
+      by the release managers of Ubuntu. In </span><span class='ectt-1000'>/lib/udev/60-gpsd.rules</span><span class='ptmr8t-'>, find the commented line and re-activate
+      it.</span></li>
+    <li class='itemize'><span class='ptmr8t-'>If you have such an
+      USB GPS mouse and USB-to-serial converters for other purposes
+      like for your telescope control, you must solve the
+      “</span><span class='pagd8t-'>udev </span><span class='ptmr8t-'>crisis” in some other way to get
+      </span><span class='pagd8t-'>gpsd </span><span class='ptmr8t-'>running. You may be able to find some property in
+      your device to uniquely identify this device and write
+      an </span><span class='pagd8t-'>udev </span><span class='ptmr8t-'>rule to create the symlink in </span><span class='ectt-1000'>/dev/gps0 </span><span class='ptmr8t-'>to
+      which </span><span class='pagd8t-'>gpsd </span><span class='ptmr8t-'>can then connect.</span></li>
+    <li class='itemize'>
+      <!-- l. 396 -->
+      <p class='noindent'><span class='ptmr8t-'>You can also
+      connect to another computer which runs </span><span class='pagd8t-'>gpsd</span><span class='ptmr8t-'>. This could be a
+      little Raspberry Pi computer which happens to be in your WiFi
+      to allow localisation and time service. To configure this,
+      you must manually edit </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>. Find
+      the </span><span class='ectt-1000'>[gui] </span><span class='ptmr8t-'>section and edit</span></p>
+      <pre class='listings'>
+<span class='label'><a id='x9-131002r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>gui</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x9-131003r2'></a></span><span style='color:#000000'><span class='ecit-1000'>#</span></span><span style='color:#000000'> <span class='ecit-1000'>These</span></span><span style='color:#000000'> <span class='ecit-1000'>values</span></span><span style='color:#000000'> <span class='ecit-1000'>are</span></span><span style='color:#000000'> <span class='ecit-1000'>used</span></span><span style='color:#000000'> <span class='ecit-1000'>on</span></span><span style='color:#000000'> <span class='ecit-1000'>non</span></span><span style='color:#000000'><span class='ecit-1000'>-</span></span><span style='color:#000000'><span class='ecit-1000'>Windows</span></span><span style='color:#000000'> <span class='ecit-1000'>systems</span></span>
+<span class='label'><a id='x9-131004r3'></a></span><span style='color:#000000'><span class='ecit-1000'>#</span></span><span style='color:#000000'> <span class='ecit-1000'>supporting</span></span><span style='color:#000000'> <span class='ecit-1000'>GPSD</span></span>
+<span class='label'><a id='x9-131005r4'></a></span><span style='color:#000000'><span class='ectt-1000'>gpsd_hostname</span></span><span style='color:#000000'>   <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>localhost</span></span>
+<span class='label'><a id='x9-131006r5'></a></span><span style='color:#000000'><span class='ectt-1000'>gpsd_port</span></span><span style='color:#000000'>       <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>2947</span></span>
+     
+<span class='label'><a id='x9-131007r6'></a></span></pre>
+<!-- l. 408 -->
+      <p class='noindent'><span class='ptmr8t-'>Also,
+      </span><span class='pagd8t-'>gpsd </span><span class='ptmr8t-'>must
+      be started with the </span><span class='ectt-1000'>-G
+      </span><span class='ptmr8t-'>parameter to enable this.</span></p>
+    </li>
+    <li class='itemize'>
+      <!-- l. 410 -->
+      <p class='noindent'><span class='ptmr8t-'>Even your
+      smartphone can be used as GPS data source</span><span class='footnote-mark'><a href='#fn14x6' id='fn14x6-bk'><sup class='textsuperscript'>14</sup></a></span><a id='x9-131008f14'></a><span class='ptmr8t-'>: Apps like
+      </span><span class='pagd8t-'>BlueNMEA </span><span class='ptmr8t-'>can provide these data for </span><span class='pagd8t-'>gpsd</span><span class='ptmr8t-'>, but you must
+      make sure to configure hostname/IP Address and port number
+      correctly, for example</span></p>
+      <pre class='listings'>
+<span class='label'><a id='x9-131009r1'></a></span><span style='color:#000000'> <span class='ectt-1000'>sudo</span></span><span style='color:#000000'> <span class='ectt-1000'>gpsd</span></span><span style='color:#000000'> <span class='ectt-1000'>-</span></span><span style='color:#000000'><span class='ectt-1000'>n</span></span><span style='color:#000000'> <span class='ectt-1000'>-</span></span><span style='color:#000000'><span class='ectt-1000'>D8</span></span><span style='color:#000000'> <span class='ectt-1000'>-</span></span><span style='color:#000000'><span class='ectt-1000'>S</span></span><span style='color:#000000'> <span class='ectt-1000'>1001</span></span><span style='color:#000000'> <span class='ectt-1000'>tcp</span></span><span style='color:#000000'><span class='ectt-1000'>://192.168.1.101:4352</span></span>
+<span class='label'><a id='x9-131010r2'></a></span><span style='color:#000000'>  
+     
+</span><span class='label'><a id='x9-131011r3'></a></span></pre>
+<!-- l. 418 -->
+      <p class='noindent'><span class='ptmr8t-'>which
+      means</span></p>
+      <dl class='description'>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>-n</span></dt>
+        <dd class='description'>
+          <!-- l. 420 -->
+          <p class='noindent'><span class='ptmr8t-'>to start
+          without a device connection</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>-D8</span></dt>
+        <dd class='description'>
+          <!-- l. 421 -->
+          <p class='noindent'><span class='ptmr8t-'>maximum debug
+          level. When it works, use what suits you</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>-S 1001</span></dt>
+        <dd class='description'>
+          <!-- l. 422 -->
+          <p class='noindent'><span class='ptmr8t-'>provide service
+          on port 1001</span></p>
+        </dd>
+        <dt class='description'><!--  -->
+         <span class='ptmb8t-'>tcp</span></dt>
+        <dd class='description'>
+          <!-- l. 423 -->
+          <p class='noindent'><span class='ptmr8t-'>Use this
+          address:port combination to receive data from (IP of your
+          smartphone, port shown on </span><span class='pagd8t-'>BlueNMEA </span><span class='ptmr8t-'>screen).</span></p>
+        </dd>
+      </dl>
+    </li>
+    <li class='itemize'><span class='ptmr8t-'>In case you really
+      don’t want to use the </span><span class='pagd8t-'>gpsd</span><span class='ptmr8t-'>, you can use a
+      directly connected device, see below. This is however not
+      recommended when you have </span><span class='pagd8t-'>gpsd </span><span class='ptmr8t-'>available.</span></li>
+  </ul><!-- l. 432 -->
+  <p class='noindent'></p>
+  <h5 class='subsubsectionHead' id='nmea-device'><span class='titlemark'><span class='ptmr8t-'>5.5.4.2</span></span> <a id='x9-1320005.5.4.2'></a><span class='ptmr8t-'>NMEA
+  Device</span></h5><!-- l. 435 -->
+  <p class='noindent'><span class='ptmr8t-'>This mode is primarily
+  for Windows users, but also for Linux and Mac users who don’t
+  want to use </span><span class='pagd8t-'>gpsd</span><span class='ptmr8t-'>.</span></p><!-- l. 438 -->
+  <p class='indent'><span class='ptmr8t-'>Virtually all GPS
+  receivers are able to emit the standardized </span><span class='ptmri8t-'>NMEA</span><span class='ptmr8t-'>-0183 messages which
+  encode time, position, speed, satellite information and other
+  data. The standard originally required connection settings of
+  4800 baud, 8 bit, no parity, one stop bit (8N1), however some
+  devices come with faster transfer.</span></p><!-- l. 444 -->
+  <p class='indent'><span class='ptmr8t-'>Compatible devices today
+  are connected on a “virtual COM port” via USB. Unfortunately the
+  COM number seems to depend on the USB plug where you attach the
+  receiver. You can identify the port name (COM3, COM4, …) in the
+  Windows system configuration (Device Manager) or with the
+  software that came with your device.</span><span class='footnote-mark'><a href='#fn15x6' id='fn15x6-bk'><sup class='textsuperscript'>15</sup></a></span><a id='x9-132001f15'></a></p><!-- l. 451 -->
+  <p class='indent'><span class='ptmr8t-'>If this is the only
+  serial device, Stellarium should automatically connect to it
+  regardless of configuration entries. If you have a device with
+  non-standard baudrate or several serial devices on serial ports
+  (e.g., your telescope?), you must find out which serial port is
+  used by the GPS device and manually edit </span><span class='ectt-1000'>config.ini</span><span class='ptmr8t-'>. Find
+  the </span><span class='ectt-1000'>[gui] </span><span class='ptmr8t-'>section and edit</span></p>
+  <pre class='listings'>
+<span class='label'><a id='x9-132002r1'></a></span><span style='color:#000000'><span class='ectt-1000'>[</span></span><span style='color:#000000'><span class='ectt-1000'>gui</span></span><span style='color:#000000'><span class='ectt-1000'>]</span></span>
+<span class='label'><a id='x9-132003r2'></a></span><span style='color:#000000'><span class='ecit-1000'>#</span></span><span style='color:#000000'> <span class='ecit-1000'>These</span></span><span style='color:#000000'> <span class='ecit-1000'>values</span></span><span style='color:#000000'> <span class='ecit-1000'>are</span></span><span style='color:#000000'> <span class='ecit-1000'>used</span></span><span style='color:#000000'> <span class='ecit-1000'>on</span></span><span style='color:#000000'> <span class='ecit-1000'>Windows</span></span><span style='color:#000000'> <span class='ecit-1000'>primarily</span></span><span style='color:#000000'><span class='ecit-1000'>.</span></span>
+<span class='label'><a id='x9-132004r3'></a></span><span style='color:#000000'><span class='ectt-1000'>gps_interface</span></span><span style='color:#000000'>     <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>COM3</span></span>
+<span class='label'><a id='x9-132005r4'></a></span><span style='color:#000000'><span class='ectt-1000'>gps_baudrate</span></span><span style='color:#000000'>      <span class='ectt-1000'>=</span></span><span style='color:#000000'> <span class='ectt-1000'>4800</span></span>
+   
+<span class='label'><a id='x9-132006r5'></a></span></pre>
+<!-- l. 463 -->
+  <p class='indent'><span class='ptmr8t-'>From now on, always use
+  the same USB plug configuration to connect GPS and
+  telescope.</span><span class='footnote-mark'><a href='#fn16x6' id='fn16x6-bk'><sup class='textsuperscript'>16</sup></a></span><a id='x9-132007f16'></a></p><!-- l. 471 -->
+  <p class='indent'><span class='ptmr8t-'>If GPS lookup fails, see
+  section </span><a href='guidech6.html#logfile-tweaks'><span class='ptmr8t-'>6.2.1</span><!-- tex4ht:ref: sec:Environment:Logfile  --></a>
+  <span class='ptmr8t-'>to enable more diagnostic messages in the
+  logfile.</span></p><!-- l. 473 -->
+  <p class='noindent'><span class='paragraphHead' id='bluetooth-gps'><a id='x9-1330005.5.4.2'></a><span class='ptmb8t-'>Bluetooth
+  GPS</span></span> <span class='ptmr8t-'>Most smartphones provide
+  GPS and Bluetooth hardware. You can install a virtual COM port in
+  your Windows Bluetooth settings and use a smartphone app
+  like </span><span class='pagd8t-'>Share GPS</span><span class='footnote-mark'><a href='#fn17x6' id='fn17x6-bk'><sup class='textsuperscript'>17</sup></a></span><a id='x9-133001f17'></a>
+  <span class='ptmr8t-'>to provide the NMEA strings.</span></p>
+  <!-- l. 479 -->
+  <p class='noindent'><span class='paragraphHead' id='windows-location-service'><a id='x9-1340005.5.4.2'></a><span class='ptmb8t-'>Windows location
+  service</span></span> <span class='ptmr8t-'>On Windows devices,
+  you can get your location using the Windows location service. The
+  result depends on available hardware and other settings, e.g.
+  real GPS sensor or network and WiFi detection.</span><span class='footnote-mark'><a href='#fn18x6' id='fn18x6-bk'><sup class='textsuperscript'>18</sup></a></span><a id='x9-134001f18'></a></p><!-- l. 485 -->
+  <p class='noindent'></p>
+  <h4 class='subsectionHead' id='modernized-mesad-libraries-software-opengl-on-windows'><span class='titlemark'><span class='ptmr8t-'>5.5.5</span></span> <a id='x9-1350005.5.5'></a><span class='ptmr8t-'>Modernized MESA3D
+  libraries (Software OpenGL on Windows)</span></h4><!-- l. 488 -->
+  <p class='noindent'><span class='ptmr8t-'>Stellarium uses
+  hardware-accelerated OpenGL for rendering. On very old Windows
+  systems without dedicated graphics hardware, or in special
+  circumstances like virtual machines, hardware accelerated
+  graphics may not be available, and the </span><span class='pagd8t-'>Mesa3D </span><span class='ptmr8t-'>software
+  implementation of OpenGL is used. This can also be forced by the
+  command-line option </span><span class='ectt-1000'>--mesa-mode</span><span class='ptmr8t-'>. Rendering
+  the graphics without hardware acceleration is of course much
+  slower than accelerated graphics, but it’s surely better than
+  nothing.</span></p><!-- l. 493 -->
+  <p class='indent'><span class='ptmr8t-'>Qt’s default Mesa library
+  (Mesa 11) provides support for OpenGL 3.0 only. This
+  prevents users of all versions from applying dithering in Mesa
+  mode. Also the </span><span class='pagd8t-'>ShowMySky
+  </span><span class='ptmr8t-'>skylight model (see
+  section </span><a href='guidech11.html#advanced-mode-the-showmysky-skylight-model'><span class='ptmr8t-'>11.2.2</span><!-- tex4ht:ref: sec:skylight:ShowMySky  --></a><span class='ptmr8t-'>)
+  is then not available.</span></p><!-- l. 496 -->
+  <p class='indent'><span class='ptmr8t-'>We have
+  replaced</span><span class='marginpar'><span class='ptmr8t-'>v
+  23.4</span></span> <span class='ptmr8t-'>this by a version of
+  Mesa 20 compiled by Federico Dossena</span><span class='footnote-mark'><a href='#fn19x6' id='fn19x6-bk'><sup class='textsuperscript'>19</sup></a></span><a id='x9-135001f19'></a>
+  <span class='ptmr8t-'>which appears to be even a bit
+  faster.</span></p><!-- l. 498 -->
+  <p class='indent'><span class='ptmr8t-'>The </span><span class='pagd8t-'>Mesa3D </span><span class='ptmr8t-'>project
+  </span><span class='footnote-mark'><a href='#fn20x6' id='fn20x6-bk'><sup class='textsuperscript'>20</sup></a></span><a id='x9-135002f20'></a>
+  <span class='ptmr8t-'>meanwhile (2023) provides at least
+  OpenGL 4.5. If you wish to use more “up to date” precompiled
+  binaries and have Administrator privileges on your Windows
+  system, you can replace this library using the following steps to
+  install unofficial builds</span><span class='footnote-mark'><a href='#fn21x6' id='fn21x6-bk'><sup class='textsuperscript'>21</sup></a></span><a id='x9-135003f21'></a><span class='ptmr8t-'>. Note however that
+  after this upgrade, the program runs with considerably
+  (</span><span class='zptmcm7y-'>≈</span><span class='ptmr8t-'>35%?) lower framerate. You must decide whether this is
+  really beneficial in your situation. The libraries don’t provide
+  any additional graphics features that Stellarium makes use
+  of.</span></p>
+  <ul class='itemize1'>
+    <li class='itemize'><span class='ptmr8t-'>Download the latest
+      “release-msvc” package as you need from</span> <a class='url' href='https://github.com/pal1000/mesa-dist-win/releases'><span class='ectt-1000'>https://github.com/pal1000/mesa-dist-win/releases</span></a><span class='ptmr8t-'>and
+      unpack it somewhere.</span></li>
+    <li class='itemize'><span class='ptmr8t-'>Copy
+      </span><span class='ectt-1000'>(x86|x64)/libglapi.dll,libgallium_wgl.dll,opengl32.dll
+      </span><span class='ptmr8t-'>to where the executable
+      </span><span class='ectt-1000'>stellarium.exe </span><span class='ptmr8t-'>is.</span></li>
+    <li class='itemize'><span class='ptmr8t-'>Delete the
+      existing </span><span class='ectt-1000'>opengl32sw.dll</span></li>
+    <li class='itemize'><span class='ptmr8t-'>Rename the
+      just-copied </span><span class='ectt-1000'>opengl32.dll </span><span class='ptmr8t-'>to </span><span class='ectt-1000'>opengl32sw.dll</span><span class='ptmr8t-'>.</span></li>
+  </ul><!-- l. 511 -->
+  <p class='noindent'><span class='ptmr8t-'>Now running Stellarium
+  in Mesa mode (with link from program menu or command line) should
+  report to provide OpenGL 4.5.</span></p>
+  <div class='footnotes'>
+    <!-- l. 19 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn1x6-bk' id='fn1x6'><sup class='textsuperscript'>1</sup></a></span><span class='ptmr8t-x-x-90'>also called </span><span class='ptmri8t-x-x-90'>user data directory</span></p><!-- l. 21 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn2x6-bk' id='fn2x6'><sup class='textsuperscript'>2</sup></a></span><span class='ptmr8t-x-x-90'>The installation directory was referred to as
+    the config root directory in previous versions of this
+    guide</span></p><!-- l. 70 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn3x6-bk' id='fn3x6'><sup class='textsuperscript'>3</sup></a></span><span class='ptmr8t-x-x-90'>This is a very confusing default setting and in
+    fact a security risk: Consider you receive an email with some
+    file </span><span class='ectt-0900'>funny.png.exe
+    </span><span class='ptmr8t-x-x-90'>attached. Your explorer displays
+    this as </span><span class='ectt-0900'>funny.png</span><span class='ptmr8t-x-x-90'>. You
+    double-click it, expecting to open some image browser with a
+    funny image. However, you start some unknown program instead,
+    and running this </span><span class='ectt-0900'>.exe
+    </span><span class='ptmr8t-x-x-90'>executable program may turn out to
+    be anything but funny!</span></p><!-- l. 90 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn4x6-bk' id='fn4x6'><sup class='textsuperscript'>4</sup></a></span> <a class='url' href='https://www.maketecheasier.com/anatomy-macos-app-bundles/'><span class='ectt-0900'>https://www.maketecheasier.com/anatomy-macos-app-bundles/</span></a></p><!-- l. 91 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn5x6-bk' id='fn5x6'><sup class='textsuperscript'>5</sup></a></span> <a class='url' href='https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/Introduction/Introduction.html'><span class='ectt-0900'>https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/Introduction/Introduction.html</span></a></p><!-- l. 232 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn6x6-bk' id='fn6x6'><sup class='textsuperscript'>6</sup></a></span><span class='ptmr8t-x-x-90'>Color values can be edited interactively by the
+    Text User Interface plugin (see </span><a href='guidech13.html#text-user-interface-plugin'><span class='ptmr8t-x-x-90'>13.6</span><!-- tex4ht:ref: sec:plugins:TextUserInterface  --></a><span class='ptmr8t-x-x-90'>).</span></p><!-- l. 239 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn7x6-bk' id='fn7x6'><sup class='textsuperscript'>7</sup></a></span><span class='ptmr8t-x-x-90'>It is possible to specify a different name for
+    the main configuration file using the </span><span class='ectt-0900'>--config-file </span><span class='ptmr8t-x-x-90'>command line option. See
+    section </span><a href='guidech6.html#command-line-options'><span class='ptmr8t-x-x-90'>6.1</span><!-- tex4ht:ref: sec:CommandLineOptions  --></a>
+    <span class='ptmr8t-x-x-90'>Command Line Options for
+    details.</span></p><!-- l. 275 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn8x6-bk' id='fn8x6'><sup class='textsuperscript'>8</sup></a></span><span class='ptmr8t-x-x-90'>Over 83 thousand deep-sky objects in version
+    0.16.0.</span></p><!-- l. 276 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn9x6-bk' id='fn9x6'><sup class='textsuperscript'>9</sup></a></span><span class='ptmr8t-x-x-90'>The first number in the version of Stellarium
+    DSO catalog means version of catalog structure, and the second
+    number means version of data.</span></p><!-- l. 280 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn10x6-bk' id='fn10x6'><sup class='textsuperscript'>10</sup></a></span> <a class='url' href='https://github.com/Stellarium/stellarium-data/releases/tag/dso-3.23'><span class='ectt-0900'>https://github.com/Stellarium/stellarium-data/releases/tag/dso-3.23</span></a></p><!-- l. 312 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn11x6-bk' id='fn11x6'><sup class='textsuperscript'>11</sup></a></span> <a class='url' href='https://ssd.jpl.nasa.gov/horizons.cgi'><span class='ectt-0900'>https://ssd.jpl.nasa.gov/horizons.cgi</span></a></p><!-- l. 315 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn12x6-bk' id='fn12x6'><sup class='textsuperscript'>12</sup></a></span> <a class='url' href='https://ssd.jpl.nasa.gov/ftp/eph/planets/Linux/'><span class='ectt-0900'>https://ssd.jpl.nasa.gov/ftp/eph/planets/Linux/</span></a><span class='ptmr8t-x-x-90'>(Also
+    download from this directory if you are not running
+    Linux!)</span></p><!-- l. 373 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn13x6-bk' id='fn13x6'><sup class='textsuperscript'>13</sup></a></span> <a class='url' href='https://gpsd.gitlab.io/gpsd/index.html'><span class='ectt-0900'>https://gpsd.gitlab.io/gpsd/index.html</span></a></p><!-- l. 411 -->
+    <p class='noindent'><span class='footnote-mark'><a href='#fn14x6-bk' id='fn14x6'><sup class='textsuperscript'>14</sup></a></span><span class='ptmr8t-x-x-90'>Thanks to user Caysho for this hint.</span></p>
+    <!-- l. 448 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn15x6-bk' id='fn15x6'><sup class='textsuperscript'>15</sup></a></span><span class='ptmr8t-x-x-90'>On Linux, this may read </span><span class='ectt-0900'>/dev/ttyUSB0</span><span class='ptmr8t-x-x-90'>, </span><span class='ectt-0900'>/dev/gps0 </span><span class='ptmr8t-x-x-90'>or
+    similar.</span></p><!-- l. 464 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn16x6-bk' id='fn16x6'><sup class='textsuperscript'>16</sup></a></span><span class='ptmr8t-x-x-90'>Again, for Linux the port number is defined in
+    order of hotplugging by </span><span class='pagd8t-x-x-90'>udev</span><span class='ptmr8t-x-x-90'>. You
+    should develop an </span><span class='pagd8t-x-x-90'>udev </span><span class='ptmr8t-x-x-90'>rule
+    which adds a unique name and use this. In this case, you may
+    also need to add your user to the </span><span class='ectt-0900'>dialout </span><span class='ptmr8t-x-x-90'>group
+    (or whichever group owns your serial port). Better yet,
+    use </span><span class='pagd8t-x-x-90'>gpsd </span><span class='ptmr8t-x-x-90'>(see above).</span></p><!-- l. 476 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn17x6-bk' id='fn17x6'><sup class='textsuperscript'>17</sup></a></span> <a class='url' href='https://play.google.com/store/apps/details?id=com.jillybunch.shareGPS'><span class='ectt-0900'>https://play.google.com/store/apps/details?id=com.jillybunch.shareGPS</span></a></p><!-- l. 482 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn18x6-bk' id='fn18x6'><sup class='textsuperscript'>18</sup></a></span> <a class='url' href='https://support.microsoft.com/en-us/windows/windows-location-service-and-privacy-3a8eee0a-5b0b-dc07-eede-2a5ca1c49088'><span class='ectt-0900'>https://support.microsoft.com/en-us/windows/windows-location-service-and-privacy-3a8eee0a-5b0b-dc07-eede-2a5ca1c49088</span></a></p><!-- l. 496 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn19x6-bk' id='fn19x6'><sup class='textsuperscript'>19</sup></a></span> <a class='url' href='https://fdossena.com/?p=mesa/index.frag'><span class='ectt-0900'>https://fdossena.com/?p=mesa/index.frag</span></a></p><!-- l. 498 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn20x6-bk' id='fn20x6'><sup class='textsuperscript'>20</sup></a></span> <a class='url' href='https://www.mesa3d.org/'><span class='ectt-0900'>https://www.mesa3d.org/</span></a></p><!-- l. 500 -->
+    <p class='indent'><span class='footnote-mark'><a href='#fn21x6-bk' id='fn21x6'><sup class='textsuperscript'>21</sup></a></span> <a class='url' href='https://github.com/pal1000/mesa-dist-win/'><span class='ectt-0900'>https://github.com/pal1000/mesa-dist-win/</span></a></p>
+  </div><!-- l. 518 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidech6.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#tailguidepa2.html'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidech5.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guidepa2.html#guidech5.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 518 -->
+  <p class='indent'><a id='tailguidech5.html'></a></p>
+</body>
+</html>

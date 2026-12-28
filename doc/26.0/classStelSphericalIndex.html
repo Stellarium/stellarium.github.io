@@ -21,7 +21,7 @@
   <td id="projectlogo"><img alt="Logo" src="stellarium-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Stellarium
-   &#160;<span id="projectnumber">26.3</span>
+   &#160;<span id="projectnumber">26.4</span>
    </div>
   </td>
  </tr>
@@ -59,10 +59,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aac7d5c9983afa66b18ef9ff4c8ed697c"><td class="memItemLeft" align="right" valign="top"><a id="aac7d5c9983afa66b18ef9ff4c8ed697c"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>StelSphericalIndex</b> (int maxObjectsPerNode=100, int maxLevel=7)</td></tr>
 <tr class="separator:aac7d5c9983afa66b18ef9ff4c8ed697c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c965f383cf1383d4e64938cfc326032"><td class="memItemLeft" align="right" valign="top"><a id="a3c965f383cf1383d4e64938cfc326032"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelSphericalIndex.html#a3c965f383cf1383d4e64938cfc326032">insert</a> (StelRegionObjectP obj)</td></tr>
-<tr class="memdesc:a3c965f383cf1383d4e64938cfc326032"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert the given object in the <a class="el" href="classStelSphericalIndex.html" title="Container allowing to store and query SphericalRegion.">StelSphericalIndex</a>. <br /></td></tr>
-<tr class="separator:a3c965f383cf1383d4e64938cfc326032"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79f88e6291280b6b2f1fb40ba92c368c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelSphericalIndex.html#a79f88e6291280b6b2f1fb40ba92c368c">insert</a> (StelRegionObjectP obj, float threshold=0.f)</td></tr>
+<tr class="memdesc:a79f88e6291280b6b2f1fb40ba92c368c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert the given object in the <a class="el" href="classStelSphericalIndex.html" title="Container allowing to store and query SphericalRegion.">StelSphericalIndex</a>.  <a href="classStelSphericalIndex.html#a79f88e6291280b6b2f1fb40ba92c368c">More...</a><br /></td></tr>
+<tr class="separator:a79f88e6291280b6b2f1fb40ba92c368c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a920f0190ba48028bc09daf7a4d753453"><td class="memTemplParams" colspan="2">template&lt;class ThresholdFunc &gt; </td></tr>
+<tr class="memitem:a920f0190ba48028bc09daf7a4d753453"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classStelSphericalIndex.html#a920f0190ba48028bc09daf7a4d753453">updateThresholds</a> (const ThresholdFunc &amp;thresholdFunc)</td></tr>
+<tr class="memdesc:a920f0190ba48028bc09daf7a4d753453"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recompute the threshold of every element as thresholdFunc(const StelRegionObject*).  <a href="classStelSphericalIndex.html#a920f0190ba48028bc09daf7a4d753453">More...</a><br /></td></tr>
+<tr class="separator:a920f0190ba48028bc09daf7a4d753453"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a17d300c92d00f6030708241a9a735152"><td class="memTemplParams" colspan="2"><a id="a17d300c92d00f6030708241a9a735152"></a>
 template&lt;class FuncObject &gt; </td></tr>
 <tr class="memitem:a17d300c92d00f6030708241a9a735152"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classStelSphericalIndex.html#a17d300c92d00f6030708241a9a735152">processIntersectingRegions</a> (const <a class="el" href="classSphericalRegion.html">SphericalRegion</a> *region, FuncObject &amp;func) const</td></tr>
@@ -73,6 +76,10 @@ template&lt;class FuncObject &gt; </td></tr>
 <tr class="memitem:aa4fbe7356bf4f28c16c11df85d1ce01d"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classStelSphericalIndex.html#aa4fbe7356bf4f28c16c11df85d1ce01d">processIntersectingPointInRegions</a> (const <a class="el" href="classSphericalRegion.html">SphericalRegion</a> *region, FuncObject &amp;func) const</td></tr>
 <tr class="memdesc:aa4fbe7356bf4f28c16c11df85d1ce01d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process all the objects intersecting the given region using the passed function object. <br /></td></tr>
 <tr class="separator:aa4fbe7356bf4f28c16c11df85d1ce01d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6dfdfb4054f11f71c18212b2a396e50"><td class="memTemplParams" colspan="2">template&lt;class FuncObject &gt; </td></tr>
+<tr class="memitem:ac6dfdfb4054f11f71c18212b2a396e50"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classStelSphericalIndex.html#ac6dfdfb4054f11f71c18212b2a396e50">processIntersectingPointInRegions</a> (const <a class="el" href="classSphericalRegion.html">SphericalRegion</a> *region, float maxThreshold, FuncObject &amp;func) const</td></tr>
+<tr class="memdesc:ac6dfdfb4054f11f71c18212b2a396e50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="classStelSphericalIndex.html#aa4fbe7356bf4f28c16c11df85d1ce01d" title="Process all the objects intersecting the given region using the passed function object.">processIntersectingPointInRegions()</a>, but only for the objects whose threshold is &lt;= maxThreshold.  <a href="classStelSphericalIndex.html#ac6dfdfb4054f11f71c18212b2a396e50">More...</a><br /></td></tr>
+<tr class="separator:ac6dfdfb4054f11f71c18212b2a396e50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a30be694d6738e759aeba668b7bf6a769"><td class="memTemplParams" colspan="2"><a id="a30be694d6738e759aeba668b7bf6a769"></a>
 template&lt;class FuncObject &gt; </td></tr>
 <tr class="memitem:a30be694d6738e759aeba668b7bf6a769"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classStelSphericalIndex.html#a30be694d6738e759aeba668b7bf6a769">processBoundingCapIntersectingRegions</a> (const <a class="el" href="classSphericalCap.html">SphericalCap</a> &amp;cap, FuncObject &amp;func) const</td></tr>
@@ -99,10 +106,125 @@ unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" hr
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Container allowing to store and query <a class="el" href="classSphericalRegion.html" title="Abstract class defining a region of the sphere.">SphericalRegion</a>. </p>
-</div></div><!-- contents -->
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a79f88e6291280b6b2f1fb40ba92c368c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79f88e6291280b6b2f1fb40ba92c368c">&#9670;&nbsp;</a></span>insert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StelSphericalIndex::insert </td>
+          <td>(</td>
+          <td class="paramtype">StelRegionObjectP&#160;</td>
+          <td class="paramname"><em>obj</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>threshold</em> = <code>0.f</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert the given object in the <a class="el" href="classStelSphericalIndex.html" title="Container allowing to store and query SphericalRegion.">StelSphericalIndex</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">threshold</td><td>an optional filtering threshold: the overloads taking a maxThreshold only process the elements whose threshold is &lt;= maxThreshold, and skip whole subtrees above it without visiting them. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac6dfdfb4054f11f71c18212b2a396e50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6dfdfb4054f11f71c18212b2a396e50">&#9670;&nbsp;</a></span>processIntersectingPointInRegions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class FuncObject &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StelSphericalIndex::processIntersectingPointInRegions </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classSphericalRegion.html">SphericalRegion</a> *&#160;</td>
+          <td class="paramname"><em>region</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxThreshold</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">FuncObject &amp;&#160;</td>
+          <td class="paramname"><em>func</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Same as <a class="el" href="classStelSphericalIndex.html#aa4fbe7356bf4f28c16c11df85d1ce01d" title="Process all the objects intersecting the given region using the passed function object.">processIntersectingPointInRegions()</a>, but only for the objects whose threshold is &lt;= maxThreshold. </p>
+<p>Subtrees in which all thresholds are above maxThreshold are not visited at all. The remaining objects are processed in the same order as by <a class="el" href="classStelSphericalIndex.html#aa4fbe7356bf4f28c16c11df85d1ce01d" title="Process all the objects intersecting the given region using the passed function object.">processIntersectingPointInRegions()</a>. </p>
+
+</div>
+</div>
+<a id="a920f0190ba48028bc09daf7a4d753453"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a920f0190ba48028bc09daf7a4d753453">&#9670;&nbsp;</a></span>updateThresholds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class ThresholdFunc &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StelSphericalIndex::updateThresholds </td>
+          <td>(</td>
+          <td class="paramtype">const ThresholdFunc &amp;&#160;</td>
+          <td class="paramname"><em>thresholdFunc</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Recompute the threshold of every element as thresholdFunc(const StelRegionObject*). </p>
+<p>The tree structure, and hence the processing order, is left unchanged. </p>
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Sep 28 2026 22:15:28 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Mon Dec 28 2026 21:25:51 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

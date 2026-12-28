@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>Stellarium User Guide</title>
+  <meta charset='utf-8' />
+  <meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' />
+  <meta content='width=device-width,initial-scale=1' name='viewport' />
+  <link href='guide.css' rel='stylesheet' type='text/css' />
+  <meta content='guide.tex' name='src' />
+  <link href='http://stellarium.org' rel='profile' />
+  <link href='css/images/favicon.ico' rel='shortcut icon' />
+</head>
+<body>
+  <!-- l. 4 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidepa1.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guide.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guide.html#tailguide'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='#tailguideli1.html'><span class='ptmr8t-'>tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guide.html#guideli1.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div>
+  <h2 class='likechapterHead' id='foreword-for-stellarium-'><a id='x2-1000'></a><span class='ptmr8t-'>Foreword for Stellarium 26.1</span></h2><p><a id='x2-1000doc'></a></p> <!-- l. 7 -->
+  <p class='noindent'><span class='ptmr8t-'>Welcome to the latest
+  edition of this software.</span></p><!-- l. 9 -->
+  <p class='indent'><span class='ptmr8t-'>Over its project history
+  of over 25 years, Stellarium has grown better every year as an
+  easy to use simulator that shows on screen what you would see if
+  the night sky outside was void from clouds but else filled with
+  the quietly shining stars which have inspired humans around the
+  globe from time immemorial with their unbreakable solemnity. The
+  past decades have however challenged this “unbreakable” state.
+  Light pollution from excessive artificial light at night has
+  diminished the number of stars and especially visibility of the
+  Milky Way for large parts of the population, and it is getting
+  worse every year. And another technical development acts as
+  solemnity breaker. The first artificial satellites were greeted
+  as signs of technical progress, and nobody would doubt that
+  telecommunication, navigation, weather observation, or general
+  earth observation and other remote sensing satellites are useful.
+  The International Space Station, once established as a bright
+  beacon of international collaboration for the benefit of
+  humankind, is still always a spectacle to observe. Unfortunately
+  it seems to be already a monument of a better past.</span></p>
+  <!-- l. 18 -->
+  <p class='indent'><span class='ptmr8t-'>Observing the once-solemn
+  starry skies nowadays appears to be permanently disturbed by some
+  moving dot of light, or even several dots, crossing the field of
+  view. Whenever I ask Stellarium’s Satellites plugin for
+  identification, almost every time it is a member of always the
+  same “satellite constellation” which is still permanently growing
+  and — simply has taken the joy out of one-shot astrophotography.
+  Yes, “just make a hundred exposures and let the AI remove the
+  criss-cross scratches while stacking”. Did I then experience this
+  artificially restored view into the great solemn awe-inspiring
+  infinity? Is it still “my photo” then? How would I stack
+  wide-angle photos including a foreground landscape without evil
+  tricks? And generally, it’s not really about pretty pictures.
+  Scientific astronomy is highly concerned, especially about newly
+  announced projects like mirrors in space illuminating the ground
+  where nature wanted to give darkness and allow recreation, or
+  data centers in space where they just don’t belong. (The
+  envisioned benefit of free radiative cooling is inefficient and
+  needs large radiators – how does a million of moving dots in
+  permanent sunlight sound to your observing plan?) All this is
+  connected with a spectrum of environmental problems you can
+  surely find discussed elsewhere. It does not help to look away.
+  Also climate change is happening despite irresponsible world
+  leaders ignoring it.</span></p><!-- l. 29 -->
+  <p class='indent'><span class='ptmr8t-'>Back to the wonders of
+  the night sky and how to enjoy them while we still can. When you
+  take a laptop under the skies, battery life is often a concern.
+  The latest ARM based processors allow much longer battery life
+  than previous CPU gemerations. Thanks to a laptop donation from
+  Microsoft we now could finalize our adoption of the Windows for
+  Arm64 platform. Especially telescope support should now work
+  stable together with the ASCOM7 platform. You may be able to work
+  with a lighter battery pack and less cables now. A little caveat:
+  currently the build pipelines available to us do not provide the
+  latest Qt versions, so the Arm64 build lacks support for the
+  internal webbrowser of the OnlineQueries plugin (section</span>
+  <a href='guidech13.html#onlinequeries-plugin'><span class='ptmr8t-'>13.9</span><!-- tex4ht:ref: sec:plugins:OnlineQueries  --></a><span class='ptmr8t-'>)
+  and also speech output (section </span><a href='guidech4.html#the-speech-tab'><span class='ptmr8t-'>4.3.6</span>
+  <!-- tex4ht:ref: sec:gui:configuration:speech  --></a><span class='ptmr8t-'>). We hope this issue will go away in the next
+  months.</span></p><!-- l. 35 -->
+  <p class='indent'><span class='ptmr8t-'>On the desktop,
+  Stellarium has become the de-facto most relevant simulation
+  environment for cultural astronomy, be it archaeoastronomical
+  simulation of old standing stone rows under simulated skies of
+  yesteryear, or explaining the constellations and how they can be
+  used in the lives of the many cultures living on our
+  planet.</span></p><!-- l. 40 -->
+  <p class='indent'><span class='ptmr8t-'>After a year with many
+  changes: Star catalog, skyculture file format, mosaic camera,
+  restored ASCOM telescope support, speech output, …, this first
+  version in 2026 is mostly about consolidating. Speech output is
+  more complete and should have become more translator friendly,
+  but surely is a challenge for our translation teams. We hope
+  speech output in your language and your operating system is
+  becoming usable, but there are factors which we surely have
+  missed. If you know something better, please fix it and tell
+  us.</span></p><!-- l. 45 -->
+  <p class='indent'><span class='ptmr8t-'>The new skyculture file
+  format looks at least almost finished, closing the deficiencies
+  of the old system that we and some of you had identified in the
+  last years. Stellarium can now display multiple linguistic
+  variants of constellation and star labels, can show “single star
+  constellations” and “dark constellations” formed by dust clouds
+  in the Milky Way, can properly identify Morning and Evening star,
+  and for those cultures where it is relevant, illustrate the
+  zodiac and lunar stations or lunar mansions in various
+  culture-dependent versions, and some more.</span></p><!-- l. 50 -->
+  <p class='indent'><span class='ptmr8t-'>The creation of new
+  skycultures is supported by a new plugin created by a student
+  team around our skyculture researcher Susanne M. Hoffmann, the
+  Sky Culture Maker (SCM) described in section </span><a href='guidech13.html#sky-culture-maker-plugin'><span class='ptmr8t-'>13.10</span><!-- tex4ht:ref: sec:plugins:SCM  --></a><span class='ptmr8t-'>,
+  which guides you through the process in wizard style. Authors can
+  now define skyculture regions as polygons on a map. Moritz Rätz
+  finalized the plugin and also developed a new map-based
+  skyculture selection interface that sorts skycultures by
+  geographic regions. (We aim at supplying the map polygons for the
+  existing skycultures over the next few releases.) All details of
+  the new format can be found in chapter </span><a href='guidech9.html#sky-cultures'><span class='ptmr8t-'>9</span>
+  <!-- tex4ht:ref: ch:SkyCultures  --></a><span class='ptmr8t-'>.</span></p><!-- l. 57 -->
+  <p class='indent'><span class='ptmr8t-'>The advanced format for
+  sky cultures however poses a new challenge around font display.
+  So far we don’t see need for installation of additional fonts,
+  but some platforms (esp. Windows) have to get “nudged” somewhat
+  to show the more exotic characters. Please report errors when you
+  see boxes instead of character glyphs. The “Gravity Labels” which
+  are useful in planetarium domes do not work well for Arab and
+  certain Asiatic fonts. While we can see that, we have no easy fix
+  in sight. If you know what to do, please feel invited to get
+  involved.</span></p><!-- l. 63 -->
+  <p class='indent'><span class='ptmr8t-'>And we welcome another
+  new contributor who finally got involved! Atque developed a
+  simple plugin which shows a window full of buttons four our many
+  time stepping commands which were previously only accessible when
+  assigned to hotkeys (section </span><a href='guidech13.html#time-navigator-plugin'><span class='ptmr8t-'>13.4</span>
+  <!-- tex4ht:ref: sec:plugins:TimeNavigator  --></a><span class='ptmr8t-'>). We have so many of these commands that it is hard to
+  find a good key layout, though, so until now it was up to you to
+  configure your favourite subset. For easy access to these
+  functions, this plugin is very welcome. He also implemented
+  dynamic scaling for the Moon, which means a visually enlarged
+  Moon which is so useful for wide-angle views eventually takes its
+  natural size when zooming in, and has started fixing
+  long-standing bugs.</span></p><!-- l. 71 -->
+  <p class='indent'><span class='ptmr8t-'>Developing and
+  maintaining a project of this size needs dedication, especially
+  when done as unpaid side occupation. Large progress needs funding
+  which is sometimes hard to find. We want to thank all sponsors
+  and backers of the project as by last year we had collected
+  substantial funds to support this development also in work hours.
+  We like working on this project and would like to be able to run
+  future similar focused improvements, but also must pay our bills,
+  so please keep up your kind support!</span></p><!-- l. 79 -->
+  <p class='indent'><span class='ptmr8t-'>In the name of all prior
+  and current developers we wish you much enjoyment with this and
+  future versions of the Stellarium desktop planetarium!</span></p>
+  <div class='flushright'>
+    <!-- l. 82 -->
+    <p class='noindent'><span class='ptmr8t-'>Georg Zotti and
+    Alexander Wolf, March 2026</span></p>
+  </div>
+  <h3 class='likesectionHead' id='version-'><a id='x2-2000'></a><span class='ptmr8t-'>Version 26.4</span></h3><!-- l. 87 -->
+  <p class='noindent'><span class='ptmr8t-'>What a year! We could
+  update our build pipeline for Windows on Arm64, making all
+  features available on this platform. In our skycultures,
+  asterisms can now be selected and described.</span></p>
+  <!-- l. 90 -->
+  <p class='indent'><span class='ptmr8t-'>You may like it or not,
+  but AI assisted development has arrived, in the team and also
+  from external contributors. Some contributions are solid, others
+  need more work before we can accept them. This version comes with
+  a huge extension of the RemoteControl plugin by kutaibaa which
+  provides extended scripting capabilities from your web browser.
+  And telescope users will certainly welcome another contribution
+  by r0msmith: a native Alpaca client for telescope
+  control.</span></p><!-- l. 95 -->
+  <p class='indent'><span class='ptmr8t-'>Some users have
+  experienced disruptions with retrieval of satellite data. Our
+  main data source, Celestrak, has a new policy which we had to
+  forward to you: Time between updates must be at least two hours,
+  and repeatedly ignoring warning messages can lead to permanent
+  blocking.</span></p><!-- l. 98 -->
+  <p class='indent'><span class='ptmr8t-'>For those of you who want
+  to use screenshots like scientific images, we have added the
+  option to store metadata tags (EXIF, AVM). This is still
+  experimental, and we will be happy to read your suggestions which
+  tags are needed out there.</span></p>
+  <div class='flushright'>
+    <!-- l. 101 -->
+    <p class='noindent'><span class='ptmr8t-'>Georg Zotti and
+    Alexander Wolf, December 2026</span></p>
+  </div><!-- l. 196 -->
+  <div class='crosslinks'>
+    <p class='noindent'><span class='ptmr8t-'>[</span><a href='guidepa1.html'><span class='ptmr8t-'>next</span></a><span class='ptmr8t-'>]
+    [</span><a href='guide.html'><span class='ptmr8t-'>prev</span></a><span class='ptmr8t-'>]
+    [</span><a href='guide.html#tailguide'><span class='ptmr8t-'>prev-tail</span></a><span class='ptmr8t-'>]
+    [</span><a href='guideli1.html'><span class='ptmr8t-'>front</span></a><span class='ptmr8t-'>]
+    [</span><a href='guide.html#guideli1.html'><span class='ptmr8t-'>up</span></a><span class='ptmr8t-'>]</span></p>
+  </div><!-- l. 196 -->
+  <p class='indent'><a id='tailguideli1.html'></a></p>
+</body>
+</html>

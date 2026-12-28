@@ -21,7 +21,7 @@
   <td id="projectlogo"><img alt="Logo" src="stellarium-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Stellarium
-   &#160;<span id="projectnumber">26.3</span>
+   &#160;<span id="projectnumber">26.4</span>
    </div>
   </td>
  </tr>
@@ -42,6 +42,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
 <a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a> &#124;
@@ -54,6 +55,12 @@ $(function() {
 <p>Namespace containing some OpenGL helpers.  
 <a href="namespaceStelOpenGL.html#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structStelOpenGL_1_1BufferPart"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceStelOpenGL.html#structStelOpenGL_1_1BufferPart">BufferPart</a></td></tr>
+<tr class="memdesc:structStelOpenGL_1_1BufferPart"><td class="mdescLeft">&#160;</td><td class="mdescRight">An array of <code>size</code> bytes, for <a class="el" href="namespaceStelOpenGL.html#adac673a6220c49c1dc418a66c20dc2b5" title="Fill the bound GL_ARRAY_BUFFER with the parts, one after another, with a single glBufferData() (strea...">uploadToArrayBuffer()</a>.  <a href="namespaceStelOpenGL.html#structStelOpenGL_1_1BufferPart">More...</a><br /></td></tr>
+<tr class="separator:structStelOpenGL_1_1BufferPart"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:ae933b10d6cb2150f50adfd8436011a4a"><td class="memItemLeft" align="right" valign="top"><a id="ae933b10d6cb2150f50adfd8436011a4a"></a>
@@ -93,6 +100,9 @@ QByteArray&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href
 HighGraphicsFunctions *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceStelOpenGL.html#a4e3175ae7ed4ac3f8666229f879cfd84">highGraphicsFunctions</a> ()</td></tr>
 <tr class="memdesc:a4e3175ae7ed4ac3f8666229f879cfd84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns high-graphics OpenGL functions, for use in non-ANGLE/CompatProfile/etc. modes. <br /></td></tr>
 <tr class="separator:a4e3175ae7ed4ac3f8666229f879cfd84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adac673a6220c49c1dc418a66c20dc2b5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceStelOpenGL.html#adac673a6220c49c1dc418a66c20dc2b5">uploadToArrayBuffer</a> (QOpenGLFunctions *gl, std::vector&lt; char &gt; &amp;staging, std::initializer_list&lt; <a class="el" href="namespaceStelOpenGL.html#structStelOpenGL_1_1BufferPart">BufferPart</a> &gt; parts)</td></tr>
+<tr class="memdesc:adac673a6220c49c1dc418a66c20dc2b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill the bound GL_ARRAY_BUFFER with the parts, one after another, with a single glBufferData() (stream draw).  <a href="namespaceStelOpenGL.html#adac673a6220c49c1dc418a66c20dc2b5">More...</a><br /></td></tr>
+<tr class="separator:adac673a6220c49c1dc418a66c20dc2b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
 Variables</h2></td></tr>
@@ -103,10 +113,79 @@ QOpenGLContext *&#160;</td><td class="memItemRight" valign="bottom"><a class="el
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Namespace containing some OpenGL helpers. </p>
-</div></div><!-- contents -->
+</div><hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structStelOpenGL_1_1BufferPart" id="structStelOpenGL_1_1BufferPart"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structStelOpenGL_1_1BufferPart">&#9670;&nbsp;</a></span>StelOpenGL::BufferPart</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct StelOpenGL::BufferPart</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>An array of <code>size</code> bytes, for <a class="el" href="namespaceStelOpenGL.html#adac673a6220c49c1dc418a66c20dc2b5" title="Fill the bound GL_ARRAY_BUFFER with the parts, one after another, with a single glBufferData() (strea...">uploadToArrayBuffer()</a>. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a2f7d8d2c04c3eca4c9a688083232bc07"></a>const void *</td>
+<td class="fieldname">
+data</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="af479f3f60942442798fd00c4f605a9a9"></a>GLsizeiptr</td>
+<td class="fieldname">
+size</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="adac673a6220c49c1dc418a66c20dc2b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adac673a6220c49c1dc418a66c20dc2b5">&#9670;&nbsp;</a></span>uploadToArrayBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StelOpenGL::uploadToArrayBuffer </td>
+          <td>(</td>
+          <td class="paramtype">QOpenGLFunctions *&#160;</td>
+          <td class="paramname"><em>gl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; char &gt; &amp;&#160;</td>
+          <td class="paramname"><em>staging</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="namespaceStelOpenGL.html#structStelOpenGL_1_1BufferPart">BufferPart</a> &gt;&#160;</td>
+          <td class="paramname"><em>parts</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fill the bound GL_ARRAY_BUFFER with the parts, one after another, with a single glBufferData() (stream draw). </p>
+<p>They are copied into <code>staging</code> first, which the caller keeps between calls to avoid reallocations. Don't use glBufferSubData() instead: Apple's OpenGL on Metal then flushes the command buffer each time. </p>
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Sep 28 2026 22:15:28 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Mon Dec 28 2026 21:25:51 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>

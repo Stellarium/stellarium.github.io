@@ -21,7 +21,7 @@
   <td id="projectlogo"><img alt="Logo" src="stellarium-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Stellarium
-   &#160;<span id="projectnumber">26.3</span>
+   &#160;<span id="projectnumber">26.4</span>
    </div>
   </td>
  </tr>
@@ -274,6 +274,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setArrays</b> (const 
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
+<tr class="memitem:af1f279988ee59abd7de6f6549e08de85"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelPainter.html#af1f279988ee59abd7de6f6549e08de85">mayDrawSphericalRegion</a> (const <a class="el" href="classSphericalCap.html">SphericalCap</a> &amp;viewportCap, const <a class="el" href="classSphericalRegion.html">SphericalRegion</a> &amp;region)</td></tr>
+<tr class="memdesc:af1f279988ee59abd7de6f6549e08de85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return false if <a class="el" href="classStelPainter.html#a1abccc1bb022f27b5b20c5cffd24e7d6" title="Draw the given SphericalRegion.">drawSphericalRegion()</a> draws nothing of <code>region</code> with a projector whose bounding cap (see <a class="el" href="classStelProjector.html#a42209bdf29fb7766f934700608f95e75" title="Return a SphericalCap containing the whole viewport.">StelProjector::getBoundingCap()</a>) is <code>viewportCap</code>, true if it may draw some of it.  <a href="classStelPainter.html#af1f279988ee59abd7de6f6549e08de85">More...</a><br /></td></tr>
+<tr class="separator:af1f279988ee59abd7de6f6549e08de85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a58b3596bd39a8883bb9d6db7d29e435c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structStelVertexArray.html">StelVertexArray</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStelPainter.html#a58b3596bd39a8883bb9d6db7d29e435c">computeSphereNoLight</a> (double radius, double oneMinusOblateness, unsigned int slices, unsigned int stacks, int orientInside=0, bool flipTexture=false, float topAngle=0.0f, float bottomAngle=M_PIf)</td></tr>
 <tr class="memdesc:a58b3596bd39a8883bb9d6db7d29e435c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a <a class="el" href="structStelVertexArray.html">StelVertexArray</a> for a sphere.  <a href="classStelPainter.html#a58b3596bd39a8883bb9d6db7d29e435c">More...</a><br /></td></tr>
 <tr class="separator:a58b3596bd39a8883bb9d6db7d29e435c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1375,6 +1378,45 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>StelTexture</b></td>
 
 </div>
 </div>
+<a id="af1f279988ee59abd7de6f6549e08de85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1f279988ee59abd7de6f6549e08de85">&#9670;&nbsp;</a></span>mayDrawSphericalRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool StelPainter::mayDrawSphericalRegion </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classSphericalCap.html">SphericalCap</a> &amp;&#160;</td>
+          <td class="paramname"><em>viewportCap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSphericalRegion.html">SphericalRegion</a> &amp;&#160;</td>
+          <td class="paramname"><em>region</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return false if <a class="el" href="classStelPainter.html#a1abccc1bb022f27b5b20c5cffd24e7d6" title="Draw the given SphericalRegion.">drawSphericalRegion()</a> draws nothing of <code>region</code> with a projector whose bounding cap (see <a class="el" href="classStelProjector.html#a42209bdf29fb7766f934700608f95e75" title="Return a SphericalCap containing the whole viewport.">StelProjector::getBoundingCap()</a>) is <code>viewportCap</code>, true if it may draw some of it. </p>
+<p>Code that prepares a region for drawing (e.g. loads its texture) can use it to skip regions out of view. </p>
+
+</div>
+</div>
 <a id="a7770dc07b2815aa3814d247595c3373b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7770dc07b2815aa3814d247595c3373b">&#9670;&nbsp;</a></span>setArrays()</h2>
 
@@ -1458,7 +1500,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>StelTexture</b></td>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Mon Sep 28 2026 22:15:28 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+Generated on Mon Dec 28 2026 21:25:51 for Stellarium by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
 </small></address>
 </body>
 </html>
